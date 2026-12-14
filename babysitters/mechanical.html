@@ -1,12 +1,79 @@
-<!DOCTYPE HTML>
-<html>
-    <head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marker Drum Iteration Process</title>
+<style>
+  .mdip-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin: 1rem 0; }
+  .mdip-row img { max-width: 100%; height: auto; }
+  .mdip-row.photos img { width: 260px; }
+  .mdip-row img.cad { width: 420px; }
+  .mdip-split { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-start; margin: 1rem 0; }
+  .mdip-split table { flex: 1 1 420px; }
+  .mdip-split .cads { flex: 0 1 320px; display: flex; flex-direction: column; gap: 1rem; }
+  .mdip-split .cads img { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
 
-    </head>
-    <body>
-        <p>NOT SET UP YET!</p>
-        <a href="./index.html">Return to Homepage</a>
-        <br>
-        <img src="images/mechanical_diagram.png" width="70%">
-    </body>
+<h1>Marker Drum Iteration Process</h1>
+
+<p>Mechanically to change the markers and deploy them we decided on two mechanisms. After a lot of brainstorming on the whiteboard we landed on a cam to deploy a single marker at a time, directly driven by a servo, and a drum with several markers driven by a continuous servo to change between markers. In order to easily get markers in and out of the robot we designed marker sleeves that fit into the drum. To get this system to be smooth it took three iterations.</p>
+
+<div class="mdip-row photos">
+  <img src="images/drawing.jpeg" alt="Whiteboard sketch of the drawing robot">
+</div>
+
+<p>The first prototype acted more as a testing rig. We wanted to get the drum spinning and the cam spinning, something we could program. With this prototype we found that it would be best to have a continuous motor on the drum. We also found that things needed more support, such as the drum and motors.</p>
+
+<div class="mdip-row photos">
+  <img src="images/test_rig_1.jpeg" alt="Prototype 1">
+  <img src="images/test_rig_2.jpeg" alt="Prototype 1, cam side">
+  <img src="images/test_rig_cad.png" alt="Prototype 1 with a marker sleeve">
+</div>
+
+<p>In the second prototype we implemented this and also improved the geometry. Another feature that was added were holes at the center of gravity for the wires to connect to. We learned this did not work as expected, so for the final prototype we devised a way to attach the wire to bearings so that the attachment point could rotate, allowing the device to align better with its predicted mathematical location. For the final prototype we also added a caster wheel in the center of the drum to touch the board at all times.</p>
+
+<div class="mdip-row photos">
+  <img src="images/proto_2.jpeg" alt="Prototype 2">
+  <img src="images/proto_2_1.jpeg" alt="Prototype 2, second angle">
+</div>
+
+<div class="mdip-row photos">
+  <img class="cad" src="images/proto_3_CAD.png" alt="CAD of prototype 2">
+  <img src="images/proto_3.jpeg" alt="Final prototype">
+  <img src="images/proto_3_1.jpeg" alt="Final prototype, close-up">
+</div>
+
+<p>What we initially hoped would be our final prototype, when tested, had friction somewhere in the system that made the drum rotate inconsistently halfway around the drum. We fixed this by implementing a lot of small changes.</p>
+
+<div class="mdip-split">
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr><th scope="col">Change</th><th scope="col">Reason for change</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Supporting the continuous servo on both sides by adding a hub to put on a metal shaft</td><td>Ensure gear engagement and rigidity</td></tr>
+      <tr><td>Making the small gear thicker and changing the gear ratio to be 5:1 instead of 5.5:1</td><td>To increase speed slightly and increase the engagement of the gears</td></tr>
+      <tr><td>Increasing the thickness of the wood to ¼” for all the parts of the box</td><td>To decrease flexing</td></tr>
+      <tr><td>Creating a 3D brace to hold the box together</td><td>To decrease flexing while still allowing for easy disassembly and access to components</td></tr>
+      <tr><td>Increasing the height of the support wall by the continuous servo</td><td>To decrease flexing</td></tr>
+      <tr><td>Decreasing the holders of the drum to 1</td><td>To decrease friction and tolerance stack up</td></tr>
+      <tr><td>Adding frictionless tape around the drum where the support was</td><td>To decrease friction</td></tr>
+    </tbody>
+  </table>
+</div>
+  <div class="mdip-row photos">
+    <img src="images/drum_final_CAD.png" alt="CAD of the final prototype">
+    <img src="images/proto_final.jpeg" alt="Photo of the final prototype">
+  </div>
+<div>
+  <img src="images/mechanical_diagram.png" width="70%">
+</div>
+
+<p>The final prototype has a lot of improvements that can still be made, the center of gravity is a bit off from our predictions affecting marker contact with the board. If we had more time to continue working on this we would find a way to keep the contact with the board more consistent, exploring other methods like suction, fans, etc.</p>
+
+<h1>Corner Motors Iteration Process</h1>
+</body>
 </html>
