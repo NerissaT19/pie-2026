@@ -208,11 +208,9 @@ renderer.setAnimationLoop(() => {
 
   updateStrings();
 
-  // Camera swings with the mouse and leans toward the robot
+  // Camera
   const ease = 1 - Math.exp(-3 * dt);
-  want.set(mouse.x * distance * .07, mouse.y * distance * .05 - distance * .05, distance);
-  camera.position.lerp(want, ease);
-  look.lerp(want.set(robot.position.x * .03, robot.position.y * .03, 0), ease);
+  camera.position.set(0, 0, distance);
   camera.lookAt(look);
   renderer.render(scene, camera);
 });
