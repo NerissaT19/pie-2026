@@ -23,14 +23,14 @@
 				<div class="inner">
 					<img src="images/Pie_Logo.png" alt="Description" style="width: 350px; height: auto;">
 					<h1>Read about our <strong>Mechanical Design Process</strong></h1>
-					<p>This shows our thought process throughout design and iteration of our subsystems.</p>
+					<p>Our thought process through design and iteration of our subsystems.</p>
 					<ul class="actions special">
 						<li><a href="#three" class="button scrolly">View</a></li>
 					</ul>
 				</div>
 			</section>
 
-<section id="three">
+<section id="three" class="main style2 special">
 <h1>Marker Drum Iteration Process</h1>
 
 <p>Mechanically to change the markers and deploy them we decided on two mechanisms. After a lot of brainstorming on the whiteboard we landed on a cam to deploy a single marker at a time, directly driven by a servo, and a drum with several markers driven by a continuous servo to change between markers. In order to easily get markers in and out of the robot we designed marker sleeves that fit into the drum. To get this system to be smooth it took four iterations.</p>
@@ -39,7 +39,7 @@
   <img src="images/drawing.jpeg" alt="Whiteboard sketch of the drawing robot">
 </div>
 
-<p>The first prototype acted more as a testing rig. We wanted to get the drum spinning and the cam spinning, something we could program. With this prototype we found that it would be best to have a continuous motor on the drum. We also found that things needed more support, such as the drum and motors.</p>
+<p>The first prototype acted more as a testing rig. We wanted to get the drum spinning and the cam spinning, something we could program in arduino. With this prototype we found that it would be best to have a continuous motor on the drum, which meant finding a way to support the drum while not blocking the front. We also found that things needed more support, such as the drum and motors.</p>
 
 <div class="mdip-row photos">
   <img src="images/test_rig_cad.png" alt="Prototype 1 with a marker sleeve">
@@ -47,20 +47,23 @@
   <img src="images/test_rig_2.jpeg" alt="Prototype 1, cam side">
 </div>
 
-<p>In the second prototype we implemented this and also improved the geometry. Another feature that was added were holes at the center of gravity for the wires to connect to. We learned this did not work as expected, so for the final prototype we devised a way to attach the wire to bearings so that the attachment point could rotate, allowing the device to align better with its predicted mathematical location. For the final prototype we also added a caster wheel in the center of the drum to touch the board at all times.</p>
+<p>In the second prototype we implemented these changes and also improved the geometry. Another feature that was added were holes at the center of gravity for the wires to connect to. We learned this did not work as expected, so for the final prototype we devised a way to attach the wire to bearings so that the attachment point could rotate, allowing the device to align better with its predicted mathematical location. For the next prototype we also added a caster wheel in the center of the drum to touch the board at all times.</p>
 
 <div class="mdip-row photos">
   <img src="images/proto_2.jpeg" alt="Prototype 2">
   <img src="images/proto_2_1.jpeg" alt="Prototype 2, second angle">
 </div>
+</section>
 
+<section id = "four" class="main style1">
+<h2>Final Iteration</h2>
 <div class="mdip-row photos">
   <img class="cad" src="images/proto_3_CAD.png" alt="CAD of prototype 2">
   <img src="images/proto_3.jpeg" alt="Final prototype">
   <img src="images/proto_3_1.jpeg" alt="Final prototype, close-up">
 </div>
 
-<p>What we initially hoped would be our final prototype, when tested, had friction somewhere in the system that made the drum rotate inconsistently halfway around the drum. We fixed this by implementing a lot of small changes.</p>
+<p>What we initially hoped would be our final prototype, when tested, had friction somewhere in the system that made the drum rotate inconsistently halfway around. We fixed this by implementing a lot of small changes since we couldn't isolate one.</p>
 
 <div class="mdip-split">
   <table border="1" cellpadding="8" cellspacing="0">
@@ -86,8 +89,10 @@
   <img src="images/mechanical_diagram.png" width="70%">
 </div>
 
-<p>The final prototype has a lot of improvements that can still be made, the center of gravity is a bit off from our predictions affecting marker contact with the board. If we had more time to continue working on this we would find a way to keep the contact with the board more consistent, exploring other methods like suction, fans, etc.</p>
+<p>The final prototype has a lot of improvements that can still be made, the center of gravity is a bit off from our predictions affecting marker contact with the board. If we had more time to continue working on this we would find a way to keep the contact with the board more consistent, exploring other methods like suction or fans.</p>
+</section>
 
+<section class = "main style2">
 <h1>Corner Motors Iteration Process</h1>
 </section>
 
