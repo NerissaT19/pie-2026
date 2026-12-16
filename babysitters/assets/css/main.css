@@ -2829,7 +2829,7 @@ input, select, textarea {
 			background-image: url(images/overlay1.png), 
         	linear-gradient(#e48de5, #da88dc), 
         	url(../../images/header.jpg);
-    		background-size: auto, cover, cover;							cover;
+    		background-size: auto, cover, cover;
 		}
 
 			.main.style2 a {
