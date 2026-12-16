@@ -21,8 +21,21 @@ const placeholderText =
 const introText =
   "This final project was executed over the course of 9 weeks. Through this time, we worked up from concept to product in three distinct phases: concept, cardboard, and validation; first draft; and integration. Below we describe how each of those phases went and what we learned from each.";
 
-const objectiveText = "One of our objectives was to do this that and these. ".repeat(6).trim();
-const statement = "Statement ".repeat(7).trim();
+const objective_text = "Hello ".repeat(7).trim();
+
+const social_good_objective_text = `With this project, we aimed to create something that can build towards a product that can 
+                                    be used to create good in this world. One area that we focused on was disaster relief. With 
+                                    the recent uptick in natural disasters, we've heard many storied of people stuck in unsafe 
+                                    areas that people may not be able to safely enter. With this problem in mind, we wanted to 
+                                    create a robot that could navigate difficult terrain with the objective of assessing 
+                                    environments and finding people.`;
+
+const tan_statement = "I'm tan. ".repeat(7).trim();
+const avani_statement = "Statement ".repeat(7).trim();
+const ben_statement = "Statement ".repeat(7).trim();
+const sofia_statement = "Statement ".repeat(7).trim();
+const yoh_statement = `Mechanical Engineer, interested in robotics and renewable energies. I love working 
+                        at the intersection of mechanical and electrical engineering.`;
 
 window.SITE = {
 
@@ -46,9 +59,9 @@ window.SITE = {
     ],
 
     objectives: [
-      { title: "Objective 1", text: objectiveText },
-      { title: "Objective 2", text: objectiveText },
-      { title: "Objective 3", text: objectiveText },
+      { title: "Social Good", text: social_good_objective_text },
+      { title: "Objective 2", text: objective_text },
+      { title: "Objective 3", text: objective_text },
     ],
 
     photosTitle: "Project Photos",
@@ -65,11 +78,11 @@ window.SITE = {
 
     teamTitle: "The Team Behind the Robot",
     team: [
-      { name: "Benjamin Rha", statement: statement, src: "", caption: "", alt: "" },
-      { name: "Sofia Ramos",  statement: statement, src: "", caption: "", alt: "" },
-      { name: "Avani Patil",  statement: statement, src: "", caption: "", alt: "" },
-      { name: "Tan Vu",       statement: statement, src: "", caption: "", alt: "" },
-      { name: "Yoh Morita",   statement: "I'm a mechanical engineering student", src: "", caption: "", alt: "" },
+      { name: "Benjamin Rha", statement: ben_statement, src: "", caption: "", alt: "" },
+      { name: "Sofia Ramos",  statement: sofia_statement, src: "", caption: "", alt: "" },
+      { name: "Avani Patil",  statement: avani_statement, src: "", caption: "", alt: "" },
+      { name: "Tan Vu",       statement: tan_statement, src: "", caption: "", alt: "" },
+      { name: "Yoh Morita",   statement: yoh_statement, src: "", caption: "", alt: "" },
     ],
   },
 
