@@ -3522,3 +3522,7 @@ input, select, textarea {
 		color: black;
 		font-weight: bold;
 	}
+
+	#two .row:last-child {
+    justify-content: center;
+	}
