@@ -21,14 +21,17 @@ const placeholderText =
 const introText =
   "This final project was executed over the course of 9 weeks. Through this time, we worked up from concept to product in three distinct phases: concept, cardboard, and validation; first draft; and integration. Below we describe how each of those phases went and what we learned from each.";
 
+const social_good_objective_text = `With this project, we aimed to create something that can build towards a product that can 
+                                      be used to create good in this world. One area that we focused on was disaster relief. With 
+                                      the recent uptick in natural disasters, we've heard many storied of people stuck in unsafe 
+                                      areas that people may not be able to safely enter. With this problem in mind, we wanted to 
+                                      create a robot that could navigate difficult terrain with the objective of assessing 
+                                      environments and finding people.`;
+
+const p_objective_text = "Hello ".repeat(7).trim();
+
 const objective_text = "Hello ".repeat(7).trim();
 
-const social_good_objective_text = `With this project, we aimed to create something that can build towards a product that can 
-                                    be used to create good in this world. One area that we focused on was disaster relief. With 
-                                    the recent uptick in natural disasters, we've heard many storied of people stuck in unsafe 
-                                    areas that people may not be able to safely enter. With this problem in mind, we wanted to 
-                                    create a robot that could navigate difficult terrain with the objective of assessing 
-                                    environments and finding people.`;
 
 const tan_statement = "I'm tan. ".repeat(7).trim();
 const avani_statement = "Statement ".repeat(7).trim();
