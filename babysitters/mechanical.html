@@ -106,8 +106,13 @@
 <section class = "main style2">
 <div class="container">
 <h1>Corner Motors Iteration Process</h1>
-<p>The corner motors feed wire to the the marker drum using repurposed 3D print extruder motors. They track the angle of the wire with encoders to determine the location of the marker drum on the board.</p>
+<p>The corner motors feed wire to the marker drum using repurposed 3D print extruder motors. They track the angle of the wire with encoders to determine the location of the marker drum on the board. They attach to the board with a bent piece of aluminum L-extrusion that slides behind the whiteboard holding the motors securely in the corners.</p>
 <img src="images/motor_exploded.png">
+<p>When running tests we found that the cables vibrated a lot as the carriage moved which caused errors in our tracking system, we tried to dampen this mechanically by stacking o-rings on the shaft of the encoder but struggled to find a balance that dampened the vibrations without causing enough friction to cause the encoder measurements to fall behind the actual position. We pivoted to fixing this issue with software instead of hardware.<br></p>
+<p>We 3D printed the arms that connects the encoders to the wire out of nylon on an SLS printer, they are designed to only use flex to help them grab the cable. As we were unsure how tightly we wanted to grab the cable we printed multiple versions with different arm thicknesses and angles to find the one that worked best for us.</p>
+<img src="images/encoder_arms.jpg" width="60%">
+<p>At first we planned to measure the angle of the cables from the carriage, this initially seemed logical as we wanted to consolidate the electronics, our first motor mount was smaller and fully 3D printed as we had not realized how much tension there would be in the strings when the carriage moved higher up on the board, because of this we later chose to strengthen them.</p>
+<img src="images/winch_v1_explosion.png">
 </div>
 </section>
 <section class = "main style1">
