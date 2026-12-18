@@ -216,3 +216,17 @@ footer p { max-width: 72rem; margin: 0 auto; }
   .demo-videos figure:last-child { max-width: 20rem; }
   .photos.fea { grid-template-columns: 1fr; }
 }
+
+/* Full-width text in single-column sections */
+.prose { max-width: none; }
+.split .prose { max-width: 62ch; }
+
+/* Horizontal media slider */
+.slider-wrap { position: relative; margin: 2rem 0; }
+.gallery { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.75rem; scrollbar-width: thin; }
+.gallery figure { flex: 0 0 auto; scroll-snap-align: start; }
+.gallery img, .gallery video { height: clamp(16rem, 42vh, 26rem); width: auto; max-width: 85vw; object-fit: cover; display: block; background: #000; border-radius: 4px; }
+.gallery figcaption { max-width: 22rem; }
+.gallery-nav { display: flex; gap: 0.5rem; justify-content: flex-end; margin-top: 0.5rem; }
+.gallery-nav button { font: inherit; font-size: 1.25rem; width: 2.75rem; height: 2.75rem; border: 1px solid var(--line); background: var(--paper); border-radius: 50%; cursor: pointer; }
+.gallery-nav button:hover { border-color: var(--ink); }

@@ -23,6 +23,7 @@
   <nav aria-label="Sections">
     <a href="#demo">Demo</a>
     <a href="#design-process">Design</a>
+    <a href="#gallery">Gallery</a>
     <a href="#prototype">MVP</a>
     <a href="#mechanical">Mechanical</a>
     <a href="#electrical">Electrical</a>
@@ -63,6 +64,33 @@
       <video src="media/tracking-external.mp4" poster="media/tracking-external.jpg" width="540" height="960" controls muted loop playsinline autoplay preload="metadata"></video>
       <figcaption>The gimbal from the outside.</figcaption>
     </figure>
+  </div>
+</section>
+
+<section id="gallery">
+  <h2>Gallery</h2>
+  <div class="slider-wrap">
+    <div class="gallery" tabindex="0" role="region" aria-label="Project photos and videos">
+      <figure><video src="media/v-tracking-pia.mp4" poster="media/v-tracking-pia.jpg" width="1280" height="720" controls muted loop playsinline preload="none"></video><figcaption>Tracking a teammate, seen from the camera.</figcaption></figure>
+      <figure><video src="media/v-another-tracking.mp4" poster="media/v-another-tracking.jpg" width="540" height="960" controls muted loop playsinline preload="none"></video><figcaption>Following a subject, seen from the outside.</figcaption></figure>
+      <figure><video src="media/v-hugo-rough.mp4" poster="media/v-hugo-rough.jpg" width="1280" height="720" controls muted loop playsinline preload="none"></video><figcaption>Camera footage of the same run before smoothing.</figcaption></figure>
+      <figure><video src="media/v-swinging.mp4" poster="media/v-swinging.jpg" width="540" height="960" controls muted loop playsinline preload="none"></video><figcaption>The gimbal swinging to follow its target.</figcaption></figure>
+      <figure><video src="media/v-resist-forcing.mp4" poster="media/v-resist-forcing.jpg" width="540" height="960" controls muted loop playsinline preload="none"></video><figcaption>Pushing on the arm while the motors hold position.</figcaption></figure>
+      <figure><video src="media/v-side-profile.mp4" poster="media/v-side-profile.jpg" width="540" height="960" controls muted loop playsinline preload="none"></video><figcaption>Side profile of the gimbal in motion.</figcaption></figure>
+      <figure><img src="media/g-pla-side-profile.jpg" width="1200" height="1600" loading="lazy" alt="The first three-axis iteration, printed in PLA."><figcaption>The first three-axis iteration, printed in PLA.</figcaption></figure>
+      <figure><img src="media/g-ui.jpg" width="1600" height="1200" loading="lazy" alt="The touchscreen interface for picking a target."><figcaption>The touchscreen interface for picking a target.</figcaption></figure>
+      <figure><img src="media/g-rotor.jpg" width="1200" height="1600" loading="lazy" alt="A gimbal motor rotor."><figcaption>A gimbal motor rotor.</figcaption></figure>
+      <figure><img src="media/g-stator.jpg" width="1200" height="1600" loading="lazy" alt="A gimbal motor stator and its windings."><figcaption>A gimbal motor stator and its windings.</figcaption></figure>
+      <figure><img src="media/g-imu.jpg" width="1600" height="1200" loading="lazy" alt="The MPU-6050 IMU."><figcaption>The MPU-6050 IMU.</figcaption></figure>
+      <figure><img src="media/g-protoboard.jpg" width="1600" height="1200" loading="lazy" alt="The Teensy motor-control protoboard, wired up."><figcaption>The Teensy motor-control protoboard, wired up.</figcaption></figure>
+      <figure><img src="media/g-cooked-teensy.jpg" width="1200" height="1600" loading="lazy" alt="A Teensy that burned out during testing."><figcaption>A Teensy that burned out during testing.</figcaption></figure>
+      <figure><img src="media/g-another-cooked-teensy.jpg" width="1200" height="1600" loading="lazy" alt="Another view of the burned-out Teensy."><figcaption>Another view of the burned-out Teensy.</figcaption></figure>
+      <figure><img src="media/g-mvp-setup.jpg" width="1200" height="1600" loading="lazy" alt="The one-axis MVP setup on the bench."><figcaption>The one-axis MVP setup on the bench.</figcaption></figure>
+      <figure><video src="media/v-one-axis.mp4" poster="media/v-one-axis.jpg" width="1280" height="720" controls muted loop playsinline preload="none"></video><figcaption>The one-axis MVP tracking a basketball.</figcaption></figure>
+      <figure><video src="media/v-ball-square.mp4" poster="media/v-ball-square.jpg" width="1280" height="720" controls muted loop playsinline preload="none"></video><figcaption>MVP footage: a ball moved around a square.</figcaption></figure>
+      <figure><video src="media/v-moving-camera.mp4" poster="media/v-moving-camera.jpg" width="1280" height="720" controls muted loop playsinline preload="none"></video><figcaption>MVP footage: the camera moving while the ball stays still.</figcaption></figure>
+    </div>
+    <div class="gallery-nav"><button type="button" data-dir="-1" aria-label="Previous">&larr;</button><button type="button" data-dir="1" aria-label="Next">&rarr;</button></div>
   </div>
 </section>
 
@@ -112,42 +140,59 @@
       <figcaption>Testing yaw with the camera mounted, driven from an STM32 board.</figcaption>
     </figure>
   </div>
+  <div class="slider-wrap">
+    <div class="gallery" tabindex="0" role="region" aria-label="MVP videos">
+      <figure><video src="media/v-one-axis.mp4" poster="media/v-one-axis.jpg" width="1280" height="720" controls muted loop playsinline preload="none"></video><figcaption>The one-axis MVP tracking a basketball.</figcaption></figure>
+      <figure><video src="media/v-ball-square.mp4" poster="media/v-ball-square.jpg" width="1280" height="720" controls muted loop playsinline preload="none"></video><figcaption>Camera view: a ball moved around a square.</figcaption></figure>
+      <figure><video src="media/v-moving-camera.mp4" poster="media/v-moving-camera.jpg" width="1280" height="720" controls muted loop playsinline preload="none"></video><figcaption>Camera view: the camera moving while the ball stays still.</figcaption></figure>
+      <figure><img src="media/g-mvp-setup.jpg" width="1200" height="1600" loading="lazy" alt="The MVP setup on the bench."><figcaption>The MVP setup on the bench.</figcaption></figure>
+    </div>
+    <div class="gallery-nav"><button type="button" data-dir="-1" aria-label="Previous">&larr;</button><button type="button" data-dir="1" aria-label="Next">&rarr;</button></div>
+  </div>
 </section>
 
 <section id="mechanical">
   <h2>Mechanical</h2>
-  <ol class="versions">
-    <li>
-      <h3>PLA</h3>
-      <p>We developed a side-arm gimbal made from plastic. Our first iteration of the three-axis design was printed in PLA, with adjustable arms, and secured to our table. It had motor cowling and a fixed camera mount. During some drive experiments, we found that the gimbal's inertia severely affected tracking speed, so we investigated weight-saving approaches.</p>
-    </li>
-    <li>
-      <h3>Engineering resin</h3>
-      <p>Our second design used Formlabs’ engineering resins. Printing on a Form 4L, we significantly reduced the thickness of the support arms and took the opportunity to make the camera mount adjustable.</p>
-    </li>
-    <li>
-      <h3>Open motors</h3>
-      <p>While testing our design, we found that the gimbal motors (especially the wrist) heated up intensely; this was because the thermal model assumed clean airflow around the metal motor body. To remedy this, we created a final iteration which dropped the motor baffling completely, exposing the metal of the motor to the cool air.</p>
-    </li>
-  </ol>
-
   <div class="prose">
+    <h3>Iterations</h3>
+    <p>We developed a side-arm gimbal made from plastic. Our first iteration of the three-axis design was printed in PLA, with adjustable arms, and secured to our table. It had motor cowling and a fixed camera mount. During some drive experiments, we found that the gimbal's inertia severely affected tracking speed, so we investigated weight-saving approaches.</p>
+    <p>Our second design used Formlabs’ engineering resins. Printing on a Form 4L, we significantly reduced the thickness of the support arms and took the opportunity to make the camera mount adjustable.</p>
+    <p>While testing our design, we found that the gimbal motors (especially the wrist) heated up intensely; this was because the thermal model assumed clean airflow around the metal motor body. To remedy this, we created a final iteration which dropped the motor baffling completely, exposing the metal of the motor to the cool air.</p>
+  </div>
+  <div class="slider-wrap">
+    <div class="gallery" tabindex="0" role="region" aria-label="Mechanical iterations">
+      <figure><img src="media/g-pla-side-profile.jpg" width="1200" height="1600" loading="lazy" alt="Iteration 1: PLA, with motor cowling and a fixed camera mount."><figcaption>Iteration 1: PLA, with motor cowling and a fixed camera mount.</figcaption></figure>
+      <figure><video src="media/v-swinging.mp4" poster="media/v-swinging.jpg" width="540" height="960" controls muted loop playsinline preload="none"></video><figcaption>The resin gimbal in motion.</figcaption></figure>
+      <figure><video src="media/v-side-profile.mp4" poster="media/v-side-profile.jpg" width="540" height="960" controls muted loop playsinline preload="none"></video><figcaption>Side profile of the final gimbal.</figcaption></figure>
+      <figure><img src="media/g-rotor.jpg" width="1200" height="1600" loading="lazy" alt="A motor rotor. With the cowling removed, the metal body is open to the air."><figcaption>A motor rotor. With the cowling removed, the metal body is open to the air.</figcaption></figure>
+      <figure><img src="media/g-stator.jpg" width="1200" height="1600" loading="lazy" alt="A motor stator and its windings."><figcaption>A motor stator and its windings.</figcaption></figure>
+    </div>
+    <div class="gallery-nav"><button type="button" data-dir="-1" aria-label="Previous">&larr;</button><button type="button" data-dir="1" aria-label="Next">&rarr;</button></div>
+  </div>
+  <div class="prose">
+    <h3>Motors and layout</h3>
     <p>Adapting from one axis created some design questions. We needed three motors in total, but already had one. Rather than getting three new motors of equal strength, we decided to get two stronger motors, and keep the weaker motor we had for the wrist (pitch) axis, which requires the least torque.</p>
     <p>We aligned motors with the yaw and pitch axes, and set the roll motor off-axis, which distributes the forces more evenly. It also lets the stand fold into a transportable mode: the beams align in a single plane, so the gimbal can be placed in a small case or pack.</p>
+    <h3>Handle and strength</h3>
     <p>The handle lets the user hold the gimbal clear of the motors and camera, while also mounting all the other necessary components, like the touchscreen and electronics. We engineered both the handle and the arms to have a factor of safety of 15 or higher against the highest load case: someone holding the camera sideways, extended all the way from its base.</p>
+  </div>
+  <div class="slider-wrap">
+    <div class="gallery" tabindex="0" role="region" aria-label="Strength analysis">
+      <figure><img src="media/von_Mises_stress_isometric.jpg" width="1600" height="1236" loading="lazy" alt="Von Mises stress under the worst-case load, isometric view."><figcaption>Von Mises stress under the worst-case load.</figcaption></figure>
+      <figure><img src="media/displacement_isometric.jpg" width="1600" height="1236" loading="lazy" alt="Displacement under the worst-case load, isometric view."><figcaption>Displacement under the same load.</figcaption></figure>
+      <figure><img src="media/von_Mises_stress_dimetric.jpg" width="1600" height="1236" loading="lazy" alt="Von Mises stress, dimetric view."><figcaption>Von Mises stress, dimetric view.</figcaption></figure>
+      <figure><img src="media/displacement_dimetric.jpg" width="1600" height="1236" loading="lazy" alt="Displacement, dimetric view."><figcaption>Displacement, dimetric view.</figcaption></figure>
+      <figure><img src="media/displacement_trimetric.jpg" width="1600" height="1236" loading="lazy" alt="Displacement, trimetric view."><figcaption>Displacement, trimetric view.</figcaption></figure>
+      <figure><video src="media/v-resist-forcing.mp4" poster="media/v-resist-forcing.jpg" width="540" height="960" controls muted loop playsinline preload="none"></video><figcaption>Pushing on the arm while the motors hold position.</figcaption></figure>
+    </div>
+    <div class="gallery-nav"><button type="button" data-dir="-1" aria-label="Previous">&larr;</button><button type="button" data-dir="1" aria-label="Next">&rarr;</button></div>
+  </div>
+  <div class="prose">
+    <h3>Wiring</h3>
     <p>With such a complex system, there are many wires to route. Each motor has its own power and encoder wires. The IMU connects to the Nano, the camera uses HDMI, and the Nano connects to the Teensy over micro-USB. The ESCs are powered by a barrel jack and the Nano by USB-C. The touchscreen uses USB and HDMI, and connecting from a laptop needs the Ethernet port.</p>
     <p>To improve wire management, there are slots in the arms. We also used zip ties and coils to keep the wires organized. Even so, the sheer number of cables made spacing the electronics mounting and board difficult. We settled on a two-tiered PLA case: the Nano sits on the lowest level and connects up to the Teensy with its USB cable, which is zip-tied short. Most of the Nano's connectors have enough space on its left side for the necessary cables, and they don't interfere with the Teensy's wiring.</p>
+    <h3>Carbon fiber handles</h3>
     <p>As the base of the handles, we used two square carbon fiber rods. We clamp onto them with a bolt-tightened friction fit: tightening the bolt closes the gap around the carbon fiber, so it grips the rod tightly.</p>
-  </div>
-  <div class="photos fea">
-    <figure>
-      <img src="media/von_Mises_stress_isometric.jpg" width="1600" height="1236" loading="lazy" alt="Finite element plot of von Mises stress on the gimbal arm under the sideways load case.">
-      <figcaption>Von Mises stress under the worst-case load.</figcaption>
-    </figure>
-    <figure>
-      <img src="media/displacement_isometric.jpg" width="1600" height="1236" loading="lazy" alt="Finite element plot of displacement on the gimbal arm under the sideways load case.">
-      <figcaption>Displacement under the same load.</figcaption>
-    </figure>
   </div>
 
   <h3 class="view-title" id="assembly">System Diagram</h3>
@@ -241,6 +286,15 @@
       <figcaption>An image of the motor control protoboard</figcaption>
     </figure>
   </div>
+  <div class="slider-wrap">
+    <div class="gallery" tabindex="0" role="region" aria-label="Electrical photos">
+      <figure><img src="media/g-protoboard.jpg" width="1600" height="1200" loading="lazy" alt="The motor-control protoboard, wired into the gimbal."><figcaption>The motor-control protoboard, wired into the gimbal.</figcaption></figure>
+      <figure><img src="media/g-imu.jpg" width="1600" height="1200" loading="lazy" alt="The MPU-6050 IMU that reports the gimbal's orientation."><figcaption>The MPU-6050 IMU that reports the gimbal's orientation.</figcaption></figure>
+      <figure><img src="media/g-cooked-teensy.jpg" width="1200" height="1600" loading="lazy" alt="A Teensy that burned out during testing."><figcaption>A Teensy that burned out during testing.</figcaption></figure>
+      <figure><img src="media/g-another-cooked-teensy.jpg" width="1200" height="1600" loading="lazy" alt="Another view of the burned-out Teensy."><figcaption>Another view of the burned-out Teensy.</figcaption></figure>
+    </div>
+    <div class="gallery-nav"><button type="button" data-dir="-1" aria-label="Previous">&larr;</button><button type="button" data-dir="1" aria-label="Next">&rarr;</button></div>
+  </div>
   <h3 class="view-title">System Diagram</h3>
   <figure class="diagram">
     <a href="media/power-and-logic.webp"><img src="media/power-and-logic.webp" width="2048" height="1537" loading="lazy" alt="System diagram. A 5 V supply powers the Jetson Nano, which links by USB to the Teensy, screen and camera and by I2C to the IMU. The Teensy drives three ESC and motor pairs and reads their encoders. A separate 20 V supply powers the ESCs."></a>
@@ -267,25 +321,37 @@
       <figcaption>The pan-axis pipeline from camera to motor. Red dashed boxes are planned work. <a href="media/software-pipeline.webp">Open full size</a></figcaption>
     </figure>
   </div>
+  <div class="slider-wrap">
+    <div class="gallery" tabindex="0" role="region" aria-label="Software photos and videos">
+      <figure><img src="media/g-ui.jpg" width="1600" height="1200" loading="lazy" alt="The touchscreen interface for picking a target."><figcaption>The touchscreen interface for picking a target.</figcaption></figure>
+      <figure><video src="media/v-hugo-rough.mp4" poster="media/v-hugo-rough.jpg" width="1280" height="720" controls muted loop playsinline preload="none"></video><figcaption>Tracking output before smoothing.</figcaption></figure>
+      <figure><video src="media/v-tracking-pia.mp4" poster="media/v-tracking-pia.jpg" width="1280" height="720" controls muted loop playsinline preload="none"></video><figcaption>Tracking output from the camera.</figcaption></figure>
+    </div>
+    <div class="gallery-nav"><button type="button" data-dir="-1" aria-label="Previous">&larr;</button><button type="button" data-dir="1" aria-label="Next">&rarr;</button></div>
+  </div>
 </section>
 
 <section id="parts">
   <h2>BOM</h2>
   <div class="table-scroll" tabindex="0" role="region" aria-label="Bill of materials">
   <table class="bom">
-    <thead><tr><th scope="col">Item</th><th scope="col" class="num">Quantity</th><th scope="col" class="num">Price/Unit</th><th scope="col" class="num">Total</th><th scope="col">Link</th></tr></thead>
+    <thead><tr><th scope="col">Item</th><th scope="col" class="num">Quantity</th><th scope="col" class="num">Price/Unit</th><th scope="col" class="num">Total</th><th scope="col">Source</th><th scope="col">Link</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Gimbal Motor GM5208-12</th><td class="num">2</td><td class="num">$94.25</td><td class="num">$188.50</td><td><a href="https://www.amazon.com/dp/B09P46W9WS">Amazon</a></td></tr>
-      <tr><th scope="row">4015 BLDC Gimbal Motor</th><td class="num">1</td><td class="num">$39.89</td><td class="num">$39.89</td><td><a href="https://www.amazon.com/dp/B0G2LPC1C7">Amazon</a></td></tr>
-      <tr><th scope="row">ESC</th><td class="num">3</td><td class="num">$7.99</td><td class="num">$23.97</td><td><a href="https://www.amazon.com/dp/B0DRV88Z16">Amazon</a></td></tr>
-      <tr><th scope="row">Teensy 4.1</th><td class="num">1</td><td class="num">$31.50</td><td class="num">$31.50</td><td><a href="https://www.sparkfun.com/teensy-4-1.html">SparkFun</a></td></tr>
-      <tr><th scope="row">Adafruit LSM6DS3</th><td class="num">1</td><td class="num">$9.95</td><td class="num">$9.95</td><td><a href="https://www.adafruit.com/product/4503">Adafruit</a></td></tr>
-      <tr><th scope="row">NVIDIA Jetson Orin</th><td class="num">1</td><td class="num">$399.00</td><td class="num">$399.00</td><td><a href="https://www.sparkfun.com/nvidia-jetson-orin-nano-developer-kit.html">SparkFun</a></td></tr>
-      <tr><th scope="row">UGREEN 2k HDMI capture card</th><td class="num">1</td><td class="num">$19.99</td><td class="num">$19.99</td><td><a href="https://www.amazon.com/dp/B0DT9DY312">Amazon</a></td></tr>
-      <tr><th scope="row">Elecrow 5in display</th><td class="num">1</td><td class="num">$42.99</td><td class="num">$42.99</td><td><a href="https://www.amazon.com/dp/B0CYKXCM8J">Amazon</a></td></tr>
-      <tr><th scope="row">Carbon fiber square tubes, 18in</th><td class="num">2</td><td class="num">$8.00</td><td class="num">$16.00</td><td></td></tr>
+      <tr><th scope="row">Gimbal Motor GM5208-12</th><td class="num">2</td><td class="num">$94.25</td><td class="num">$188.50</td><td>Purchased</td><td><a href="https://www.amazon.com/dp/B09P46W9WS">Amazon</a></td></tr>
+      <tr><th scope="row">4015 BLDC Gimbal Motor (FIT1036)</th><td class="num">1</td><td class="num">$39.89</td><td class="num">$39.89</td><td>Purchased</td><td><a href="https://www.amazon.com/dp/B0G2LPC1C7">Amazon</a></td></tr>
+      <tr><th scope="row">ESC (SimpleFOC Mini)</th><td class="num">3</td><td class="num">$7.99</td><td class="num">$23.97</td><td>Purchased</td><td><a href="https://www.amazon.com/dp/B0DRV88Z16">Amazon</a></td></tr>
+      <tr><th scope="row">Teensy 4.1</th><td class="num">1</td><td class="num">$31.50</td><td class="num">$31.50</td><td>Purchased</td><td><a href="https://www.sparkfun.com/teensy-4-1.html">SparkFun</a></td></tr>
+      <tr><th scope="row">Elecrow 5in display</th><td class="num">1</td><td class="num">$32.99</td><td class="num">$32.99</td><td>Purchased (Black Friday discount)</td><td><a href="https://www.amazon.com/dp/B0CYKXCM8J">Amazon</a></td></tr>
+      <tr><th scope="row">MPU-6050 IMU (GY-521 breakout)</th><td class="num">1</td><td class="num">$3.60</td><td class="num">$3.60</td><td>Free (estimated cost)</td><td><a href="https://esp32s.com/product/gy-521-mpu6050-3-axis-accelerometer-gyro-module-mpu-6050-6-dof-6-axis-accelerometer-diy-kit-compatible-with-16-bit-ad-converter/">esp32s</a></td></tr>
+      <tr><th scope="row">NVIDIA Jetson Orin Nano</th><td class="num">1</td><td class="num">$399.00</td><td class="num">$399.00</td><td>Free (estimated cost)</td><td><a href="https://www.sparkfun.com/nvidia-jetson-orin-nano-developer-kit.html">SparkFun</a></td></tr>
+      <tr><th scope="row">UGREEN 2k HDMI capture card</th><td class="num">1</td><td class="num">$19.99</td><td class="num">$19.99</td><td>Free (estimated cost)</td><td><a href="https://www.amazon.com/dp/B0DT9DY312">Amazon</a></td></tr>
+      <tr><th scope="row">Carbon fiber square tubes, 18in</th><td class="num">2</td><td class="num">$8.00</td><td class="num">$16.00</td><td>Free (estimated cost)</td><td></td></tr>
     </tbody>
-    <tfoot><tr><th scope="row" colspan="3">Total</th><td class="num">$771.79</td><td></td></tr></tfoot>
+    <tfoot>
+      <tr><th scope="row" colspan="3">Purchased</th><td class="num">$316.85</td><td colspan="2"></td></tr>
+      <tr><th scope="row" colspan="3">Free (estimated)</th><td class="num">$438.59</td><td colspan="2"></td></tr>
+      <tr><th scope="row" colspan="3">Total to rebuild</th><td class="num">$755.44</td><td colspan="2"></td></tr>
+    </tfoot>
   </table>
   </div>
 </section>
@@ -296,5 +362,12 @@
   <p>TOAD is a Principles of Integrated Engineering project at Olin College, Fall 2026. <a href="../">See the other teams' projects</a></p>
 </footer>
 
+<script>
+document.querySelectorAll('.slider-wrap').forEach(w => {
+  const g = w.querySelector('.gallery');
+  w.querySelectorAll('[data-dir]').forEach(b => b.addEventListener('click', () =>
+    g.scrollBy({left: b.dataset.dir * g.clientWidth * 0.8, behavior: 'smooth'})));
+});
+</script>
 </body>
 </html>
