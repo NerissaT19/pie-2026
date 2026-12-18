@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TOAD: a camera gimbal that tracks through its own lens | PIE Fall 2026</title>
+  <meta name="description" content="TOAD is a three-axis camera gimbal that finds its subject in the camera's own video feed. Mechanical, electrical and software writeup for Principles of Integrated Engineering at Olin College, Fall 2026.">
+  <meta property="og:title" content="TOAD: a camera gimbal that tracks through its own lens">
+  <meta property="og:description" content="A three-axis gimbal built for Principles of Integrated Engineering at Olin College, Fall 2026.">
+  <meta property="og:image" content="https://olincollege.github.io/pie-2026/toad/media/og.jpg">
+  <meta property="og:url" content="https://olincollege.github.io/pie-2026/toad/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 10V3h7M22 3h7v7M29 22v7h-7M10 29H3v-7' fill='none' stroke='%231d2226' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23a60c21'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/national-park-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="gimbal.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <a class="home" href="../">PIE Fall 2026</a>
+  <nav aria-label="Sections">
+    <a href="#prototype">MVP</a>
+    <a href="#mechanical">Mechanical</a>
+    <a href="#electrical">Electrical</a>
+    <a href="#software">CS</a>
+    <a href="#parts">BOM</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" data-3d>
+  <div class="hero-text">
+    <h1>TOAD</h1>
+    <p class="lede">A three-axis camera gimbal that finds its subject in the camera's own video and turns to keep it in frame.</p>
+    <div class="try needs-3d">
+      <p>Move your pointer or finger across the gimbal. It reacts as late as our prototype did.</p>
+      <fieldset class="delay">
+        <legend>Tracking delay</legend>
+        <label><input type="radio" name="delay" value="430"> 430 ms, first attempt</label>
+        <label><input type="radio" name="delay" value="160" checked> 160 ms, after tuning</label>
+      </fieldset>
+    </div>
+  </div>
+  <div class="hero-view" id="hero-view">
+    <img class="poster" src="media/hero-poster.webp" width="1280" height="1280" alt="Rendering of the TOAD gimbal: a camera on a side arm above a round base, with a colored motor at each of the three joints.">
+    <span class="reticle" aria-hidden="true"></span>
+  </div>
+</section>
+
+<section class="intro">
+  <h2>Introduction</h2>
+  <div class="prose">
+    <p>Our goal is to create a three-axis gimbal that stabilizes film and photography using live tracking from the camera's video feed. By controlling the camera's roll, pitch, and yaw, we ensure smooth footage without jitter and help center targets. Using the camera's video output is a novel approach unused by any tracking gimbal. All other commercially available gimbals use a separate webcam for tracking. Our decision to use the camera's video feed lets us track things much farther away and smaller because the camera records at higher resolution and has a zoom lens. That means it can track things in finer detail and farther away. The tradeoff stems from our camera: significant buffering occurs between compression and decompression of the video signal, which makes it difficult to achieve a low response time.</p>
+  </div>
+</section>
+
+<section id="prototype">
+  <h2>MVP</h2>
+  <div class="split">
+    <div class="prose">
+      <p>To validate our concept, we built a one-axis gimbal that tracks only in yaw. We used a FIT1036 (small brushless gimbal motor) and a mounted camera to move the camera in line with objects. After setting up the motors, encoders, and object tracking system, we tested it with a basketball. We reduced latency from the camera to the nano from 280ms to 110ms, and the computer vision pipeline from 150ms to 50ms. Unfortunately, a ball bouncing around is very difficult to account for with our higher latency. To address this, we pivoted from sports photography to tracking people and faces, since those accelerate much less.</p>
+    </div>
+    <table class="delays">
+      <caption>Latency on the one-axis MVP</caption>
+      <thead><tr><th scope="col">Stage</th><th scope="col" class="num">Before</th><th scope="col" class="num">After</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Camera to Jetson Nano</th><td class="num">280 ms</td><td class="num"><strong>110 ms</strong></td></tr>
+        <tr><th scope="row">Computer vision</th><td class="num">150 ms</td><td class="num"><strong>50 ms</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="photos">
+    <figure>
+      <img src="media/prototype-motor.jpg" width="1200" height="1600" loading="lazy" alt="A small round black gimbal motor with a blue circuit board on its back, trailing wires across a wooden table.">
+      <figcaption>The FIT1036 with its AS5600 encoder board, and a SimpleFOC Mini motor driver still in its bag.</figcaption>
+    </figure>
+    <figure>
+      <img src="media/prototype-tripod.jpg" width="1200" height="1600" loading="lazy" alt="A red 3D-printed tripod holding a square motor housing with a camera plate on top.">
+      <figcaption>The printed tripod and yaw mount.</figcaption>
+    </figure>
+    <figure>
+      <img src="media/prototype-test.jpg" width="1200" height="1600" loading="lazy" alt="A Lumix camera mounted on the motor at the edge of a workbench, wired to a white development board.">
+      <figcaption>Testing yaw with the camera mounted, driven from an STM32 board.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="mechanical">
+  <h2>Mechanical</h2>
+  <ol class="versions">
+    <li>
+      <h3>PLA</h3>
+      <p>We developed a side-arm gimbal made from plastic. Our first iteration of the three-axis design was printed in PLA, with adjustable arms, and secured to our table. It had motor cowling and a fixed camera mount. During some drive experiments, we found that the gimbal's inertia severely affected tracking speed, so we investigated weight-saving approaches.</p>
+    </li>
+    <li>
+      <h3>Engineering resin</h3>
+      <p>Our second design used Formlabs’ engineering resins. Printing on a Form 4L, we significantly reduced the thickness of the support arms and took the opportunity to make the camera mount adjustable.</p>
+    </li>
+    <li>
+      <h3>Open motors</h3>
+      <p>While testing our design, we found that the gimbal motors (especially the wrist) heated up intensely; this was because the thermal model assumed clean airflow around the metal motor body. To remedy this, we created a final iteration which dropped the motor baffling completely, exposing the metal of the motor to the cool air.</p>
+    </li>
+  </ol>
+
+  <h3 class="view-title" id="assembly">System Diagram</h3>
+  <p class="prose">This is our CAD. Drag to turn it, move the joints, or pull it apart. The colored ring at each joint is the motor's rotor, the part that spins; the dashed line is the axis it spins about.</p>
+  <div class="bench" data-3d>
+    <div class="bench-view" id="inspect-view">
+      <img class="poster" src="media/inspect-poster.webp" width="1800" height="1280" loading="lazy" alt="Rendering of the gimbal assembly with the shoulder, elbow and wrist axes drawn as dashed lines that cross near the camera body.">
+      <p class="part-name needs-3d">Point at a part to see what it is</p>
+      <div class="zoom needs-3d">
+        <button type="button" data-zoom="in" aria-label="Zoom in" disabled>+</button>
+        <button type="button" data-zoom="out" aria-label="Zoom out" disabled>−</button>
+      </div>
+    </div>
+    <div class="controls needs-3d">
+      <div class="views" role="group" aria-label="View direction">
+        <button type="button" data-view="angled" aria-pressed="true" disabled>Angled</button>
+        <button type="button" data-view="front" aria-pressed="false" disabled>Front</button>
+        <button type="button" data-view="side" aria-pressed="false" disabled>Side</button>
+        <button type="button" data-view="top" aria-pressed="false" disabled>Top</button>
+      </div>
+      <label class="slider joint-1"><span>Shoulder</span> <output>0°</output><input type="range" data-joint="0" min="-180" max="180" value="0" disabled></label>
+      <label class="slider joint-2"><span>Elbow</span> <output>0°</output><input type="range" data-joint="1" min="-60" max="60" value="0" disabled></label>
+      <label class="slider joint-3"><span>Wrist</span> <output>0°</output><input type="range" data-joint="2" min="-45" max="45" value="0" disabled></label>
+      <label class="slider explode"><span>Explode</span> <output>0%</output><input type="range" data-explode min="0" max="100" value="0" disabled></label>
+      <label class="check"><input type="checkbox" data-drawing disabled> Line drawing</label>
+      <label class="check"><input type="checkbox" data-camera checked disabled> Show camera</label>
+      <button type="button" class="reset" data-reset disabled>Reset</button>
+    </div>
+  </div>
+
+  <h3 class="view-title">How it moves</h3>
+  <div class="prose">
+    <p>The shoulder turns the whole arm about a vertical axis to pan. The wrist tilts the camera up and down. The elbow between them sits at 45°, so it rolls and pans the camera at the same time.</p>
+    <p>In the CAD, the three axes pass within 3&nbsp;mm of a single point inside the camera's outline. Turning a joint pivots the camera roughly about itself rather than swinging it on the end of an arm.</p>
+  </div>
+  <div class="drawings">
+    <figure>
+      <img src="media/line-drawing.webp" width="1249" height="1598" loading="lazy" alt="Line drawing of the gimbal: a camera on an L-shaped mount, held by a side arm above a clamped round base.">
+      <figcaption>Assembly</figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 300 392" role="img" aria-label="Front view: 214 mm wide and 311 mm tall.">
+        <defs><marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 10 5 0 8z" fill="#1d2226"/></marker></defs>
+        <image href="media/view-front.webp" width="260" height="360"/>
+        <g class="dim">
+          <path d="M240 24.8H272M239 335.3H272"/><path class="arrows" d="M266 24.8V335.3"/>
+          <text x="266" y="180" transform="rotate(-90 266 180)">311</text>
+          <path d="M23.1 345V381M236.9 345V381"/><path class="arrows" d="M23.1 375H236.9"/>
+          <text x="130" y="375">214</text>
+        </g>
+      </svg>
+      <figcaption>Front</figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 300 392" role="img" aria-label="Side view: 216 mm deep, with the joint axes crossing 286 mm above the base and the elbow axis at 45 degrees to vertical.">
+        <image href="media/view-side.webp" width="260" height="360"/>
+        <g class="dim">
+          <path d="M178 49.1H272M239 335.3H272"/><path class="arrows" d="M266 49.1V335.3"/>
+          <text x="266" y="192" transform="rotate(-90 266 192)">286</text>
+          <path d="M22.1 345V381M237.8 345V381"/><path class="arrows" d="M22.1 375H237.8"/>
+          <text x="130" y="375">216</text>
+          <path class="arrows" d="M173.8 144.7A100 100 0 0 1 103.1 115.4"/>
+          <text x="133" y="150">45°</text>
+        </g>
+      </svg>
+      <figcaption>Side. Dimensions in mm, from the CAD.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="electrical">
+  <h2>Electrical</h2>
+  <div class="split photo-right">
+    <div class="prose">
+      <p>Our electrical system can be separated into compute-heavy processing &amp; user interaction, and high-frequency motor control.</p>
+      <p>On the processing side, we have a Jetson Nano connected to a screen, camera, and IMU to provide information on the gimbal's orientation relative to its target and current heading. This passes information to a Teensy 4.0, which produces 9 independent PWM signals for each motor’s phase and interprets the encoder feedback from each joint. The two lower joints use large GM5208 brushless motors driven by a SimpleFOC Mini, with their encoder exposed as raw hall effect data via a general input pin. The wrist joint is driven by an FIT1036, also sourced through a SimpleFOC Mini, but with an I2C-enabled encoder.</p>
+      <p>Our motor control and processing pipelines are also divided physically. The Teensy 4.0 has an independent protoboard routing it to the ESCs and encoders, while the Jetson Nano uses its general development carriage and communicates with the Teensy via USB.</p>
+      <p>We have separate power supplies for logic and motor drives. We supply our logic boards with 5V at 2A, and our motors each receive 20V, with a cumulative 2.2A.</p>
+      <table class="joints">
+        <caption>What drives each joint</caption>
+        <thead><tr><th scope="col">Joint</th><th scope="col">Motor</th><th scope="col">Encoder</th></tr></thead>
+        <tbody>
+          <tr class="joint-1"><th scope="row">Shoulder</th><td>GM5208</td><td>Raw Hall-effect data</td></tr>
+          <tr class="joint-2"><th scope="row">Elbow</th><td>GM5208</td><td>Raw Hall-effect data</td></tr>
+          <tr class="joint-3"><th scope="row">Wrist</th><td>FIT1036</td><td>I2C</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure>
+      <img src="media/protoboard.jpg" width="1200" height="1600" loading="lazy" alt="A green protoboard holding a Teensy microcontroller next to a column of three SimpleFOC Mini motor drivers, with twisted cables running off every side.">
+      <figcaption>An image of the motor control protoboard</figcaption>
+    </figure>
+  </div>
+  <h3 class="view-title">System Diagram</h3>
+  <figure class="diagram">
+    <a href="media/power-and-logic.webp"><img src="media/power-and-logic.webp" width="2048" height="1537" loading="lazy" alt="System diagram. A 5 V supply powers the Jetson Nano, which links by USB to the Teensy, screen and camera and by I2C to the IMU. The Teensy drives three ESC and motor pairs and reads their encoders. A separate 20 V supply powers the ESCs."></a>
+    <figcaption>How power and data flow through the system. <a href="media/power-and-logic.webp">Open full size</a></figcaption>
+  </figure>
+</section>
+
+<section id="software">
+  <h2>CS</h2>
+  <h3 class="sub">System Diagram</h3>
+  <div class="split software">
+    <div class="prose">
+      <p>The computer subsystem implements a real-time computer vision and predictive control pipeline for autonomous object tracking. It uses YOLO26s for object detection, ByteTrack and BoT-SORT for object tracking on the Jetson Nano and laptop, respectively, and TensorRT for GPU-accelerated inference on the Jetson Nano.</p>
+      <p>Camera calibration, lens distortion correction, and coordinate transformation convert image-space detections into base-frame target angles. A constant-velocity Kalman filter estimates and predicts target motion, while innovation gating, adaptive rate correction, and soft deadband compensation improve tracking stability.</p>
+      <p>The host generates continuous ramp-based position and velocity setpoints and communicates with the STM32H7 microcontroller through a bidirectional serial interface.</p>
+      <p>Latency is minimized through GPU-accelerated preprocessing, pipelined computation, and region-of-interest inference.</p>
+    </div>
+    <figure>
+      <a href="media/software-pipeline.webp"><img src="media/software-pipeline.webp" width="1416" height="2048" loading="lazy" alt="Flowchart of the pan-axis pipeline in five stages: camera and capture, detect and track, pan planner on the host, serial link, and STM32H7 firmware, with the motor angle fed back to the planner."></a>
+      <figcaption>The pan-axis pipeline from camera to motor. Red dashed boxes are planned work. <a href="media/software-pipeline.webp">Open full size</a></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="parts">
+  <h2>BOM</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Bill of materials">
+  <table class="bom">
+    <thead><tr><th scope="col">Item</th><th scope="col" class="num">Quantity</th><th scope="col" class="num">Price/Unit</th><th scope="col" class="num">Total</th><th scope="col">Link</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Gimbal Motor GM5208-12</th><td class="num">2</td><td class="num">$94.25</td><td class="num">$188.50</td><td><a href="https://www.amazon.com/dp/B09P46W9WS">Amazon</a></td></tr>
+      <tr><th scope="row">4015 BLDC Gimbal Motor</th><td class="num">1</td><td class="num">$39.89</td><td class="num">$39.89</td><td><a href="https://www.amazon.com/dp/B0G2LPC1C7">Amazon</a></td></tr>
+      <tr><th scope="row">ESC</th><td class="num">3</td><td class="num">$7.99</td><td class="num">$23.97</td><td><a href="https://www.amazon.com/dp/B0DRV88Z16">Amazon</a></td></tr>
+      <tr><th scope="row">Teensy 4.1</th><td class="num">1</td><td class="num">$31.50</td><td class="num">$31.50</td><td><a href="https://www.sparkfun.com/teensy-4-1.html">SparkFun</a></td></tr>
+      <tr><th scope="row">Adafruit LSM6DS3</th><td class="num">1</td><td class="num">$9.95</td><td class="num">$9.95</td><td><a href="https://www.adafruit.com/product/4503">Adafruit</a></td></tr>
+      <tr><th scope="row">NVIDIA Jetson Orin</th><td class="num">1</td><td class="num">$399.00</td><td class="num">$399.00</td><td><a href="https://www.sparkfun.com/nvidia-jetson-orin-nano-developer-kit.html">SparkFun</a></td></tr>
+      <tr><th scope="row">UGREEN 2k HDMI capture card</th><td class="num">1</td><td class="num">$19.99</td><td class="num">$19.99</td><td><a href="https://www.amazon.com/dp/B0DT9DY312">Amazon</a></td></tr>
+      <tr><th scope="row">Elecro 5in display</th><td class="num">1</td><td class="num">$42.99</td><td class="num">$42.99</td><td><a href="https://www.amazon.com/dp/B0CYKXCM8J">Amazon</a></td></tr>
+      <tr><th scope="row">Carbon fiber square tubes, 18in</th><td class="num">2</td><td class="num">$8.00</td><td class="num">$16.00</td><td></td></tr>
+    </tbody>
+    <tfoot><tr><th scope="row" colspan="3">Total</th><td class="num">$771.79</td><td></td></tr></tfoot>
+  </table>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>TOAD is a Principles of Integrated Engineering project at Olin College, Fall 2026. <a href="../">See the other teams' projects</a></p>
+</footer>
+
+</body>
+</html>
