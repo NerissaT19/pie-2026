@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 20 780 1010" font-family="Arial, Helvetica, sans-serif">
+<defs>
+<marker id="my" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f2df8c"/></marker>
+<marker id="mg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a9e36b"/></marker>
+</defs>
+<rect x="40" y="20" width="780" height="1010" fill="#121417"/>
+<rect x="60" y="40" width="250" height="96" rx="6" fill="#2a2d33" stroke="#3b4150"/>
+<text x="76" y="72" fill="#fff" font-size="22" font-weight="bold">legend</text>
+<text x="76" y="100" fill="#f2df8c" font-size="15" font-weight="bold">- POWER in YELLOW</text>
+<text x="76" y="124" fill="#a9e36b" font-size="15" font-weight="bold">- SIGNALS in GREEN</text>
+<polyline points="175.0,550.0 175.0,430.0" fill="none" stroke="#a9e36b" stroke-width="5" stroke-linejoin="round" marker-end="url(#mg)"/>
+<text x="163.0" y="470.0" fill="#fff" font-size="16" text-anchor="end">Microphone</text>
+<text x="163.0" y="490.0" fill="#fff" font-size="16" text-anchor="end">Audio Data</text>
+<text x="163.0" y="510.0" fill="#fff" font-size="16" text-anchor="end">(WiFi)</text>
+<polyline points="175.0,680.0 175.0,790.0" fill="none" stroke="#f2df8c" stroke-width="5" stroke-linejoin="round" marker-end="url(#my)"/>
+<text x="163.0" y="725.0" fill="#fff" font-size="16" text-anchor="end">3.3V</text>
+<text x="163.0" y="745.0" fill="#fff" font-size="16" text-anchor="end">Power</text>
+<polyline points="340.0,647.5 500.0,647.5" fill="none" stroke="#a9e36b" stroke-width="5" stroke-linejoin="round" marker-end="url(#mg)"/>
+<text x="420.0" y="673.5" fill="#fff" font-size="16" text-anchor="middle">Audio Out</text>
+<text x="420.0" y="693.5" fill="#fff" font-size="16" text-anchor="middle">(Digital)</text>
+<polyline points="285.0,430.0 285.0,550.0" fill="none" stroke="#a9e36b" stroke-width="5" stroke-linejoin="round" marker-end="url(#mg)"/>
+<text x="297.0" y="470.0" fill="#fff" font-size="16" text-anchor="start">Speaker</text>
+<text x="297.0" y="490.0" fill="#fff" font-size="16" text-anchor="start">Audio Data</text>
+<text x="297.0" y="510.0" fill="#fff" font-size="16" text-anchor="start">(WiFi)</text>
+<polyline points="285.0,790.0 285.0,680.0" fill="none" stroke="#a9e36b" stroke-width="5" stroke-linejoin="round" marker-end="url(#mg)"/>
+<text x="297.0" y="725.0" fill="#fff" font-size="16" text-anchor="start">Audio</text>
+<text x="297.0" y="745.0" fill="#fff" font-size="16" text-anchor="start">In</text>
+<polyline points="555.0,680.0 555.0,790.0" fill="none" stroke="#a9e36b" stroke-width="5" stroke-linejoin="round" marker-end="url(#mg)"/>
+<text x="543.0" y="725.0" fill="#fff" font-size="16" text-anchor="end">Audio</text>
+<text x="543.0" y="745.0" fill="#fff" font-size="16" text-anchor="end">Negative</text>
+<polyline points="665.0,680.0 665.0,790.0" fill="none" stroke="#a9e36b" stroke-width="5" stroke-linejoin="round" marker-end="url(#mg)"/>
+<text x="677.0" y="725.0" fill="#fff" font-size="16" text-anchor="start">Audio</text>
+<text x="677.0" y="745.0" fill="#fff" font-size="16" text-anchor="start">Positive</text>
+<polyline points="665.0,430.0 665.0,550.0" fill="none" stroke="#f2df8c" stroke-width="5" stroke-linejoin="round" marker-end="url(#my)"/>
+<text x="677.0" y="480.0" fill="#fff" font-size="16" text-anchor="start">5V</text>
+<text x="677.0" y="500.0" fill="#fff" font-size="16" text-anchor="start">Power</text>
+<polyline points="555.0,430.0 555.0,490.0 440.0,490.0 440.0,582.5 340.0,582.5" fill="none" stroke="#f2df8c" stroke-width="5" stroke-linejoin="round" marker-end="url(#my)"/>
+<text x="497.5" y="516.0" fill="#fff" font-size="16" text-anchor="middle">5V</text>
+<text x="497.5" y="536.0" fill="#fff" font-size="16" text-anchor="middle">Power</text>
+<polyline points="610.0,210.0 610.0,300.0" fill="none" stroke="#f2df8c" stroke-width="5" stroke-linejoin="round" marker-end="url(#my)"/>
+<text x="622.0" y="245.0" fill="#fff" font-size="16" text-anchor="start">3.0~4.2V</text>
+<text x="622.0" y="265.0" fill="#fff" font-size="16" text-anchor="start">Power</text>
+<rect x="120.0" y="550.0" width="220.0" height="130.0" fill="#1c2230" stroke="#4a5875" stroke-width="1.5"/>
+<text x="230.0" y="611.0" fill="#fff" font-size="28" text-anchor="middle">XIAO ESP32-S3</text>
+<text x="230.0" y="643.0" fill="#fff" font-size="19" text-anchor="middle">microcontroller, WiFi</text>
+<rect x="120.0" y="300.0" width="220.0" height="130.0" fill="#1c2230" stroke="#4a5875" stroke-width="1.5"/>
+<text x="230.0" y="361.0" fill="#fff" font-size="28" text-anchor="middle">External Computer</text>
+<text x="230.0" y="393.0" fill="#fff" font-size="19" text-anchor="middle">laptop, NVIDIA GPU</text>
+<rect x="120.0" y="790.0" width="220.0" height="130.0" fill="#1c2230" stroke="#4a5875" stroke-width="1.5"/>
+<text x="230.0" y="851.0" fill="#fff" font-size="28" text-anchor="middle">Microphone</text>
+<text x="230.0" y="883.0" fill="#fff" font-size="19" text-anchor="middle">INMP441</text>
+<rect x="500.0" y="790.0" width="220.0" height="130.0" fill="#1c2230" stroke="#4a5875" stroke-width="1.5"/>
+<text x="610.0" y="851.0" fill="#fff" font-size="28" text-anchor="middle">Speaker</text>
+<text x="610.0" y="883.0" fill="#fff" font-size="19" text-anchor="middle">4 Ω, 3 W</text>
+<rect x="500.0" y="550.0" width="220.0" height="130.0" fill="#1c2230" stroke="#4a5875" stroke-width="1.5"/>
+<text x="610.0" y="611.0" fill="#fff" font-size="28" text-anchor="middle">DAC &amp; Amp</text>
+<text x="610.0" y="643.0" fill="#fff" font-size="19" text-anchor="middle">TLV320DAC3100</text>
+<rect x="500.0" y="300.0" width="220.0" height="130.0" fill="#1c2230" stroke="#4a5875" stroke-width="1.5"/>
+<text x="610.0" y="361.0" fill="#fff" font-size="28" text-anchor="middle">Boost Converter</text>
+<text x="610.0" y="393.0" fill="#fff" font-size="19" text-anchor="middle">PowerBoost, 5 V</text>
+<rect x="500.0" y="80.0" width="220.0" height="130.0" fill="#1c2230" stroke="#4a5875" stroke-width="1.5"/>
+<text x="610.0" y="141.0" fill="#fff" font-size="28" text-anchor="middle">LiPo</text>
+<text x="610.0" y="173.0" fill="#fff" font-size="19" text-anchor="middle">1S, 3.7 V</text>
+<line x1="230.0" y1="982.0" x2="230.0" y2="930.0" stroke="#8a94a6" stroke-width="4" marker-end="url(#mg)"/>
+<text x="230.0" y="1006.0" fill="#fff" font-size="17" text-anchor="middle">Wearer's voice</text>
+</svg>

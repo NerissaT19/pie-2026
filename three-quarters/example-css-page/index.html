@@ -1,239 +1,664 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Principles of Integrated Engineering (PIE) Example Project Page</title>
-    <link rel="stylesheet" href="styles.css">
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>        
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Real-Time Voice Translator Wearable | Team Three Quarters | PIE Fall 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <header>
-    <h1>Principles of Integrated Engineering (PIE) Example Project Page</h1>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#overview">Team Three Quarters</a>
     <nav>
       <ul>
-        <li><a href="#homepage">Homepage</a></li>
-        <li><a href="#budget-breakdown">Budget Breakdown</a></li>
-        <li><a href="#data-energy-flow">Data and Energy Flow</a></li>
-        <li><a href="#software">Software</a></li>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#in-action">In action</a></li>
+        <li><a href="#system">System</a></li>
+        <li><a href="#process">Design process</a></li>
         <li><a href="#electrical">Electrical</a></li>
         <li><a href="#mechanical">Mechanical</a></li>
-        <li><a href="#prototype">Prototype</a></li>
+        <li><a href="#software">Software</a></li>
+        <li><a href="#bom">Budget</a></li>
+        <li><a href="#team">Team</a></li>
       </ul>
     </nav>
-  </header>
-  
+  </div>
+</header>
 
-<section id="homepage">
-    <h2>Homepage (High-Level Overview)</h2>
-    <h3>Project Title</h3>
-    <blockquote>PIE Example</blockquote>
-    
-    <h3>Team Members</h3>
-    <ul>
-        <li><strong>PIE Instructors</strong> - webpage design</li>
-        <li><strong>PIE CAs</strong> - webpage support</li>
-    </ul>
-
-    <h3>Project Summary</h3>
-    <p>This page is available for students who need to learn how CSS and html pages work in GitHub Pages folders.</p>
-
-    <h3>Final Product Image</h3>
-    <div class="image-container">
-        <img src="media/pie-time.jpg" alt="Final Product Image">
+<section id="overview" class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">PIE Fall 2026 · Olin College of Engineering</p>
+    <h1>The <span class="nowrap">Real-Time</span> <span class="gold">Voice Translator</span> Wearable</h1>
+    <p class="lead">A mask that lets you speak your language and be heard in another, in your own voice. Most examples on this page use Thai and English.</p>
+    <div class="try">
+      <p class="try-label">Detch said one sentence in Thai. Hear it in:</p>
+      <div class="try-langs" role="group" aria-label="Language">
+        <button type="button" data-src="media/listen-thai.mp3" data-lang="th" data-text="เมื่อวานผมกินข้าวผัดกุ้งใกล้บ้าน อร่อยมากเลย คุณเคยลองหรือยังครับ">ไทย (original)</button>
+        <button type="button" data-src="media/listen-english.mp3" data-lang="en" data-text="Yesterday I had some stir-fried shrimp rice near my house—it was really delicious. Have you ever tried it?">English</button>
+        <button type="button" data-src="media/listen-zh.mp3" data-lang="zh" data-text="昨天我在家附近吃了道地的虾炒饭，特别好吃。你有试过吗？">中文</button>
+        <button type="button" data-src="media/listen-es.mp3" data-lang="es" data-text="Ayer comí un poco de arroz frito de camarón cerca de mi casa, fue realmente delicioso. ¿Alguna vez lo has probado?">Español</button>
+      </div>
+      <p class="try-line" aria-live="polite"></p>
     </div>
+    <p class="links">
+      <a class="button" href="https://github.com/Detch-m/PIE_Final_Software">Source code on GitHub</a>
+      <a class="button ghost" href="#software">How the software works</a>
+    </p>
+  </div>
+  <div class="hero-view">
+    <div class="spin" id="mask-spin" tabindex="0" role="img" aria-label="Final mask CAD, turning. Drag sideways or use the arrow keys to turn it."></div>
+    <p class="hero-note">The final mask in CAD. Drag sideways, or use the arrow keys, to turn it. Captured from our Onshape model in 15° steps.</p>
+  </div>
 </section>
 
-<hr>
+<main>
 
-<section id="budget-breakdown">
-    <h2>Budget Breakdown</h2>
-
-    <h3>Overview</h3>
-    <p>Summary of how the $250 budget was allocated.</p>
-    <h3>Table of Components</h3>
-        <table>
-            <thead>
-                <tr>
-                    <th>Component</th>
-                    <th>Description</th>
-                    <th>Link</th>
-                    <th>Unit Cost</th>
-                    <th>Units</th>
-                    <th>Cost</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>ESP32C6</td>
-                    <td>Local Computation, small form factor</td>
-                    <td><a href="https://www.amazon.com/ESP32C6-Supports-Bluetooth-802-15-4-Microsoft/dp/B0D2NKVB34/ref=sr_1_3?channelId=500&clpRedir=Y&dib=eyJ2IjoiMSJ9.iDRamCWj2V6POfenC7kt17xavGao2MJj4rZQy-CuqOp53zItH7iBtD2kZHXljTx094LNDRy_Wo_IhUPZbrMYneLyOLZOA33XB7PdJWNqaCnC84UiNxff_DEFirGApoKB9aVptuN_1GTpFZETfiY5VpltRO49OhK0PH4zzXvOR1hDXuwJyB414EIJhGquEEFlrgvp3zO6Ktl3aytvbL9H63Mbl2Lq0BMOv-xj2y0JM1Q.OgCNlMANLjCv105U8X_AWdghZt0YyQiXMz60WoHORfk&dib_tag=se&keywords=esp32-c6&plpRedirect=mhFallback&qid=1794274892&sr=8-3&th=1">Amazon</a> | <a href="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32C6/res/esp32-c6_datasheet_en.pdf">PDF</a></td>
-                    <td>$11.90</td>
-                    <td>1</td>
-                    <td>$11.90</td>
-                </tr>
-                <tr>
-                    <td>Through Hole PCB</td>
-                    <td>Through Hole PCB Order from JLBPCB</td>
-                    <td>~</td>
-                    <td>$27.11</td>
-                    <td>1</td>
-                    <td>$27.11</td>
-                </tr>
-                <tr>
-                    <td>INMP441 5x</td>
-                    <td>MEM Mic</td>
-                    <td><a href="https://www.amazon.com/dp/B092HWW4RS?lv=shuf&channelId=500&plpRedirect=mhFallback&th=1">Amazon</a> | <a href="https://www.mouser.com/datasheet/2/400/INMP441-1112508.pdf">PDF</a></td>
-                    <td>$11.99</td>
-                    <td>5</td>
-                    <td>$11.99</td>
-                </tr>
-                <tr>
-                    <td>3 Watt 4 Ohm Cavity Mini Speaker 3.3V 5V</td>
-                    <td>Small Speaker</td>
-                    <td><a href="https://www.amazon.com/Shutao-Full-Range-JST-PH1-25mm-Interface-Electronics/dp/B0GTTWH8PC/ref=sr_1_9?crid=2H3XFCL0TG1JJ&dib=eyJ2IjoiMSJ9.0J91V3ABsrdM_rGJ8_Zn0s76_lcSjD3uyj9H6c_ku4qEWEIcLpJnj_F6ceFi4NYbpckj98ah7z9wViGrBA_fIiWu1QWkAbjkz_55F30_9iYX4XkKZxZ8JUyJoVXKKRgrom3H-dlBuNcNUmzJrZ3dSKeTQOy05gpjyKGudO701yiXAh1XPMrR2KGLlhsJSSYKAZyfmSmvWQ-fxemVOwGTcJ2wGwY3TN1b4PvnvNNqbB40FP82X0OSvbUpT026WioVQ9EYWbhb4Kcbs6tP_-dSt0wrmbk7HLRmO4xm4aiSm6c.M_1RRk7w5ULWWvATS7dS7jBoqpZMvEibXzvMrQ2lGfA&dib_tag=se&keywords=3W%2B4%2Bohm%2Bmic&qid=1796753996&s=electronics&sprefix=3w%2B4%2Bohm%2Bmic%2Celectronics%2C162&sr=1-9&th=1">Amazon</a></td>
-                    <td>$6.99</td>
-                    <td>1</td>
-                    <td>$6.99</td>
-                </tr>
-                <tr>
-                    <td>PowerBoost 1000 Basic - 5V USB Boost @ 1000mA from 1.8V+ (Part #2030)</td>
-                    <td>Convert voltage up for ESP32 and DAC</td>
-                    <td><a href="https://www.adafruit.com/product/4711">Adafruit</a> | <a href="https://www.ti.com/lit/ds/symlink/tps61030.pdf?ts=1796676803721f">PDF</a></td>
-                    <td>$14.95</td>
-                    <td>1</td>
-                    <td>$14.95</td>
-                </tr>
-                <tr>
-                    <td>TLV320DAC3100 - I2S DAC with Headphone and Speaker Out (Part #6309)</td>
-                    <td>Digital to Analog; speakers take analog</td>
-                    <td><a href="http://adafruit.com/product/2030">Adafruit</a> | <a href="https://www.ti.com/lit/ds/symlink/tlv320dac3100-q1.pdf?ts=1794251958965">PDF</a></td>
-                    <td>$6.95</td>
-                    <td>1</td>
-                    <td>$6.95</td>
-                </tr>
-                <tr>
-                    <td>OVERTURE TPU 95A Flexible 3D Printer Filament 1.75mm (BLACK)</td>
-                    <td>High stiffness TPU</td>
-                    <td><a href="https://www.amazon.com/dp/B07VDP2S3P?lv=shuf&channelId=500&plpRedirect=mhFallback&th=1">Amazon</a></td>
-                    <td>$21.59</td>
-                    <td>1</td>
-                    <td>$21.59</td>
-                </tr>
-                <tr>
-                    <td>1S LiPO Battery</td>
-                    <td>Battery 3.7V 220mAh 45C 1S</td>
-                    <td><a href="https://www.amazon.com/dp/B078PBT18D?plpRedirect=mhFallback&ref=clp_hp_h_pc1">Amazon</a></td>
-                    <td>$18.99</td>
-                    <td>1</td>
-                    <td>$18.99</td>
-                </tr>
-            </tbody>
-        </table>
-        <p><strong>Total Cost: $120.47</strong></p>
-
-    </section>
-
-<hr>
-
-<section id="data-energy-flow">
-  <h2>Data and Energy Flow</h2>
-
-  <h3>Data and Energy Flow Diagram</h3>
-  <img src="media/electronics-chart.png" alt="Data and Energy Flow Diagram">
-
-  <h3>Explanation</h3>
-  <p>
-      The Blue Ghost scared away your energy flow diagram. You will have to put one in if you use this template.
-  </p>
+<section class="intro">
+  <p>A microphone in the mask streams speech over WiFi to a laptop. The laptop writes down the sentence, translates it, and speaks the translation with a clone of the wearer's voice. A speaker on the mask plays the result about 1.3 seconds (Thai to English) or 2.2 seconds (English to Thai) after the wearer stops talking. All models run on the laptop itself, with no cloud service.</p>
 </section>
 
+<section>
+  <h2>Project objectives</h2>
+  <p>We set a minimum viable product (MVP) and a stretch goal for each subsystem at the start of the final project.</p>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>Subsystem</th><th>MVP</th><th>Stretch goal</th><th>Where we ended</th></tr></thead>
+    <tbody>
+      <tr><td>Electrical</td><td>A wearable that sends audio to the laptop and plays the audio it gets back.</td><td>A compact system on our own PCB with the microphone, speaker and microcontroller.</td><td></td></tr>
+      <tr><td>Mechanical</td><td>An enclosure that hides all electronics from the outside.</td><td>A design that most people in a survey find appealing and not foreign.</td><td></td></tr>
+      <tr><td>Software</td><td>Transcribe, translate and speak the translation.</td><td>Do the processing locally on the wearable, or make it fast (within 3 seconds).</td><td>Speed goal met: 1.3 to 2.2 seconds. The processing still runs on a laptop because of our budget. A compute module fast enough to run the models on the mask cost about $130, more than half of our $250, and the cheaper ones we found were too slow.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
 
-<hr>
+<section id="in-action">
+  <h2>The final system in action</h2>
+  <div class="split action">
+  <div class="video-wrap">
+    <video controls playsinline preload="metadata" poster="media/demo-poster.jpg">
+      <source src="media/demo.mp4" type="video/mp4">
+      Your browser cannot play this video. <a href="media/demo.mp4">Download it</a>.
+    </video>
+  </div>
+  <div>
+  <p class="small">At the final demo, a visitor spoke English and the mask answered in Japanese, in a clone of his own voice. "That sounds exactly like me in Japanese." The pipeline works with many languages. Most examples on this page use Thai and English.</p>
+  <div class="gallery two">
+    <figure>
+      <img src="media/final-worn.jpg" alt="Team member wearing the finished mask, front view">
+      <figcaption>The finished mask being worn.</figcaption>
+    </figure>
+    <figure>
+      <img src="media/final-worn-side.jpg" alt="Side view of the mask being worn, with the speaker grille and an elastic loop around the ear">
+      <figcaption>Speaker side. Elastic loops go around the ears.</figcaption>
+    </figure>
+    <figure>
+      <img src="media/final-worn-housing.jpg" alt="Other side of the mask being worn, with the electronics housing">
+      <figcaption>Electronics side. The black box holds the electronics.</figcaption>
+    </figure>
+    <figure>
+      <img src="media/final-mask.jpg" alt="The finished mask on a workbench, three-quarter view">
+      <figcaption>Three-quarter view on the bench.</figcaption>
+    </figure>
+  </div>
+  </div>
+  </div>
+</section>
 
-<section id="software">
-    <h2>Evolution of the Code</h2>
+<section id="system">
+  <h2>System diagrams</h2>
+  <div class="split">
+  <div class="prose">
+  <p>The mask is a thin audio device. It records the wearer, sends the sound to the laptop, and plays back whatever the laptop sends. All of the translation happens on the laptop. The two diagrams below show the hardware (energy and data) and the software (the translation pipeline).</p>
+  </div>
+  <figure class="diagram">
+    <img src="media/electrical-block-diagram.svg" alt="Electrical block diagram showing power in yellow and signals in green">
+    <figcaption>Hardware energy and data flow. A single-cell LiPo feeds a boost converter that makes 5 V for the ESP32 and the DAC. The ESP32 powers the microphone at 3.3 V, and talks to the laptop over WiFi. <a href="media/PieFinalFlowchart.drawio">Editable draw.io file</a>.</figcaption>
+  </figure>
+  </div>
+  <figure class="wide">
+    <img src="media/software-architecture.png" alt="Software architecture diagram of the translation pipeline">
+    <figcaption>Software. Blue boxes are in the main branch of our code. Orange boxes are improvements on the <code>Ethan</code> branch that are not merged yet.</figcaption>
+  </figure>
+</section>
 
-    <h3> Software Architecture Diagram</h3>
-    <img src="media/software-chart.png" alt="Software Chart"></img>
-    
-    <ol>
-        <li>
-            <strong>Initial Logic:</strong>
-            <ul>
-                <li>Ghost moves toward player.</li>
-                <li>Ghost runs from player powered up by a power pellet.</li>
-            </ul>
-        </li>
-        <li>
-            <strong>Second Iteration:</strong>
-            <ul>
-                <li>Ghost hides when it is not "it".</li>
-                <li>Ghost seeks when it is "it".</li>
-            </ul>
-        </li>
-        <li>
-            <strong>Final Iteration:</strong>
-            <ul>
-                <li>Ghost opens arms and waits.</li>
-                <li>When player approaches ghost, they hug and become friends.</li>
-            </ul>
-        </li>
-    </ol>
+<section id="process">
+  <h2>Design process</h2>
 
-    <h3>Final Code Design Elements</h3>
-    <br />
-    <p><strong>Code Repository:</strong> <a href="https://github.com/">GitHub Link</a></p>
-    <br />
+  <h3>Why a wearable</h3>
+  <div class="split">
+  <div class="prose">
+  <p>Phone translation apps already work, but using one means pulling out the phone, opening the app, speaking, waiting for the other person to read it, and repeating that for every reply. We wanted the whole exchange to happen in about a second, with nothing in your hands, so two people can simply talk.</p>
+  <p>Our first idea was to translate whispers. Whispering is something people do naturally, it is quiet, and with a mask covering the mouth nobody can see the lips move, so the translation would feel invisible. Translation could be switched on and off just by whispering or raising your voice. We also saw a second use: hearing your own sentences in another language is a strong way to learn it.</p>
+  <p>When we looked at existing products, the closest ones were handheld or earbud translators such as the Vasco Translator E1 ($399), which you pass back and forth, and the Timekettle X1 AI Interpreter Hub ($499), which still needs both people to share earbuds. We did not find a wearable that speaks for you in your own voice.</p>
+  </div>
+  <figure class="narrow">
+    <img src="media/logic-diagram.jpg" alt="Early abstract and software logic diagrams: if the input is a whisper, output a translated cloned voice; otherwise pass regular speech">
+    <figcaption>Our first logic diagrams. A whisper is translated and spoken in a cloned voice, and normal speech passes through.</figcaption>
+  </figure>
+  </div>
+
+  <h3>How the project moved</h3>
+  <ol class="timeline">
+    <li><span class="when">Concept</span> The first sketch already had the full loop: voice in, speech to text, translation, text to speech, voice out.</li>
+    <li><span class="when">Phase 1</span> Prototype 0 strapped an ESP32 and a MEMS microphone to a surgical mask and streamed audio to a laptop over WiFi. On the laptop we chained Whisper, NLLB and OmniVoice, and made the voice model fast enough to use live (one sentence went from 1.57 s to 0.44 s).</li>
+    <li><span class="when">Phase 2</span> The laptop could now send speech back to a speaker on the wearable. We replaced the slowest and weakest steps of the pipeline, drew the first CAD of a half mask, and designed a through-hole PCB.</li>
+    <li><span class="when">Phase 3</span> We moved to the XIAO ESP32-S3 with one shared audio bus, added a check that only the wearer's voice gets translated, added automatic language detection, and built a control panel for the user. For the final demo the electronics went into a PLA housing on the side of the printed mask.</li>
+  </ol>
+  <div class="gallery three">
+    <figure><img src="media/concept-sketch.jpg" alt="Hand sketch of the translation mask and its signal chain"><figcaption>Our first sketch of the mask and its signal chain.</figcaption></figure>
+    <figure><img src="media/electronics-chart.png" alt="Phase 2 electrical block diagram with ESP32-C6 and Bluetooth"><figcaption>Phase 2 block diagram. At the time we planned an ESP32-C6 and Bluetooth. The final mask uses an ESP32-S3 over WiFi.</figcaption></figure>
+    <figure><img src="media/task-tracking.jpg" alt="Task tracking checklist by subteam"><figcaption>Our task list by subteam, kept in the shared design document.</figcaption></figure>
+  </div>
+
+  <h3>Form factors we considered</h3>
+  <p>Before any CAD we compared four ways to put a microphone and speaker near the mouth.</p>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>Form factor</th><th>Pros</th><th>Cons</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Mask (chosen)</strong></td><td>Nobody can see the lips move, so the translation feels invisible. Socially acceptable and does not raise suspicion, especially in Asian countries. Easy to hide the electronics.</td><td>It covers the face.</td></tr>
+      <tr><td>Headset or lavalier</td><td>Covers only a little of the face.</td><td>Harder wiring and design. May need to hang on the ears, which people with glasses may not like. Not clear it is more socially acceptable.</td></tr>
+      <tr><td>Hair clip or forehead microphone</td><td>Almost invisible.</td><td>Very hard wiring, hard to put on and take off, and it looks unnatural.</td></tr>
+      <tr><td>Clip-on microphone</td><td>More discreet.</td><td>Wiring and design are far more complex, with several separate parts.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Decisions and trade-offs</h3>
+  <p>A $250 budget and the parts we could get quickly shaped most of these choices.</p>
+  <div class="table-scroll">
+  <table class="decisions">
+    <thead><tr><th>Decision</th><th>What we chose</th><th>Other options</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Where the models run</td>
+        <td>A laptop with an 8 GB NVIDIA GPU</td>
+        <td>A compute module on the mask ($61 to $130), a phone app, cloud APIs</td>
+        <td>Voice cloning needs a GPU. The modules we priced could not run it fast enough, and the good one alone was half the budget. The laptop was free to us. A phone app is the natural next step.</td>
+      </tr>
+      <tr>
+        <td>Mask to laptop link</td>
+        <td>WiFi, raw audio over UDP</td>
+        <td>Bluetooth Low Energy (our Phase 2 plan)</td>
+        <td>WiFi carries uncompressed 16 kHz audio with plain sockets, and we measured 30 to 100 ms each way.</td>
+      </tr>
+      <tr>
+        <td>Microcontroller</td>
+        <td>Seeed XIAO ESP32-S3</td>
+        <td>ESP32-C6 (our first pick), ESP32-WROOM dev board</td>
+        <td>The XIAO ESP32-S3 has I2S for the microphone and DAC, WiFi, and a battery charger on the board.</td>
+      </tr>
+      <tr>
+        <td>Circuit board</td>
+        <td>Custom through-hole PCB (JLCPCB)</td>
+        <td>Breadboard, perfboard, surface-mount PCB</td>
+        <td>A PCB is much smaller and more reliable than wires in a wearable. Surface-mount lead times were too long. The risk was that it was our first real PCB, so we kept a perfboard version as a backup.</td>
+      </tr>
+      <tr>
+        <td>Speech pipeline</td>
+        <td>Three models in a chain: speech to text, translation, text to speech</td>
+        <td>One speech-to-speech model (SeamlessM4T v2)</td>
+        <td>We measured both on our laptop. SeamlessM4T translated better but was not faster (both took 1.2 to 1.5 s per sentence), and it cannot speak in the wearer's voice. Keeping three models also lets us swap any one of them.</td>
+      </tr>
+      <tr>
+        <td>Translation model</td>
+        <td>Typhoon Translate 1.5 (4B parameters, 4-bit) with NLLB-200 as a fallback</td>
+        <td>NLLB-200 600M alone, TranslateGemma 4B, HY-MT1.5 1.8B</td>
+        <td>NLLB dropped words and wrote numbers as digits. The Thai-focused LLM scored higher on our test sentences (chrF 43.9 to 46.8 for Thai to English, 36.9 to 50.7 for English to Thai) and follows user rules such as "keep this name". With one rule it uses the female polite particle for a female wearer in 19 of 20 Thai sentences, where NLLB managed 0 of 20. It is slower and bigger, so if it fails to start the app falls back to NLLB.</td>
+      </tr>
+      <tr>
+        <td>Speech recognition</td>
+        <td>faster-whisper (Whisper large-v3-turbo)</td>
+        <td>The Hugging Face transformers pipeline</td>
+        <td>Same model, about five times faster on our test clips with almost the same accuracy. Details in the software section.</td>
+      </tr>
+      <tr>
+        <td>When a sentence ends</td>
+        <td>0.2 s of quiet</td>
+        <td>3 s of quiet (our first design)</td>
+        <td>The pause is now a setting in the control panel.</td>
+      </tr>
+      <tr>
+        <td>Whose voice to translate</td>
+        <td>A speaker check that compares each sentence to a short recording of the wearer</td>
+        <td>Translating only whispers, using a vibration sensor next to the microphone</td>
+        <td>Our first design translated only whispers. Telling a whisper apart from normal speech reliably needs a second sensor, such as a vibration sensor that feels the vocal cords. The speaker check is software only and needed no new parts.</td>
+      </tr>
+      <tr>
+        <td>Mask shape</td>
+        <td>A 3D-printed half mask in TPU and PLA</td>
+        <td>A headset or lavalier, a hair clip or forehead microphone, a clip-on microphone (see the table above)</td>
+        <td>A mask hides the lips and the electronics and is socially acceptable. One reviewer told us that going bold was a smart design path, and another asked for a physical button the user can feel.</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
 </section>
 
 <section id="electrical">
-    <h3>Circuit Design</h3>
-    <p>The circuit has been eated by a ghost.</p>
+  <h2>Electrical design</h2>
+  <p>Everything runs from one LiPo cell.</p>
 
-    <h3>System Diagrams</h3>
-    <h4>Circuit Design</h4>
-    <p><strong>Description:</strong> The circuit tried to fry the ghost.</p>
-    <p><strong>Diagram:</strong></p>
-    <img src="media/red-ghost.png" alt="Circuit Diagram">
+  <h3>Block diagram</h3>
+  <figure class="diagram">
+    <img src="media/electrical-block-diagram.svg" alt="Electrical block diagram showing power in yellow and signals in green">
+    <figcaption>Power in yellow, signals in green. <a href="media/PieFinalFlowchart.drawio">Editable draw.io file</a>.</figcaption>
+  </figure>
+
+  <h3>Main parts</h3>
+  <ul>
+    <li><strong>Seeed XIAO ESP32-S3.</strong> Runs the firmware, drives the audio bus as master and handles WiFi.</li>
+    <li><strong>INMP441 MEMS microphone.</strong> Digital I2S output.</li>
+    <li><strong>Adafruit TLV320DAC3100 breakout.</strong> Turns the digital audio back into sound and drives the speaker through its class-D amplifier.</li>
+    <li><strong>3 W, 4 Ω mini speaker</strong> across SPK+ and SPK- (neither side goes to ground).</li>
+    <li><strong>1S LiPo and an Adafruit PowerBoost</strong> that raises the battery voltage to 5 V.</li>
+  </ul>
+
+  <h3>Wiring</h3>
+  <p>The microphone and the DAC share one I2S bus (same bit clock and word select), so the ESP32 uses a single full-duplex I2S port: it receives from the microphone and transmits to the DAC.</p>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>XIAO pin</th><th>GPIO</th><th>Signal</th><th>INMP441</th><th>TLV320DAC3100</th></tr></thead>
+    <tbody>
+      <tr><td>D8</td><td>7</td><td>I2S bit clock</td><td>SCK</td><td>BCK</td></tr>
+      <tr><td>D9</td><td>8</td><td>I2S word select</td><td>WS</td><td>WSEL</td></tr>
+      <tr><td>D10</td><td>9</td><td>I2S data out</td><td></td><td>DIN</td></tr>
+      <tr><td>D7</td><td>44</td><td>I2S data in</td><td>SD</td><td></td></tr>
+      <tr><td>D4</td><td>5</td><td>I2C data</td><td></td><td>SDA</td></tr>
+      <tr><td>D5</td><td>6</td><td>I2C clock</td><td></td><td>SCL</td></tr>
+      <tr><td>D0</td><td>1</td><td>Reset</td><td></td><td>RST</td></tr>
+      <tr><td>3V3</td><td></td><td>Power</td><td>VDD</td><td></td></tr>
+      <tr><td>GND</td><td></td><td>Ground</td><td>GND, L/R</td><td>GND</td></tr>
+      <tr><td></td><td></td><td>5 V from the boost converter</td><td></td><td>VIN</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small">The DAC has no master clock input in use. It builds its clock from the bit clock with an internal PLL, so the firmware starts the I2S clocks first and then configures the DAC over I2C. Tying L/R to ground puts the microphone on the left channel.</p>
+
+  <h3>Schematic and PCB</h3>
+  <p>We designed the board in KiCad and ordered it from JLCPCB. It is a two-layer through-hole carrier board, about 34 × 68 mm, that holds the breakout modules.</p>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>Reference</th><th>Part</th></tr></thead>
+    <tbody>
+      <tr><td>U4</td><td>Seeed XIAO ESP32-S3</td></tr>
+      <tr><td>U1</td><td>Adafruit TLV320DAC3100 I2S DAC breakout</td></tr>
+      <tr><td>U2</td><td>Adafruit PowerBoost 1000 Basic</td></tr>
+      <tr><td>U3</td><td>Header for the INMP441 microphone module</td></tr>
+      <tr><td>J1</td><td>Battery connector</td></tr>
+      <tr><td>J2</td><td>Speaker connector</td></tr>
+      <tr><td>C1, C4</td><td>0.1 µF capacitors</td></tr>
+      <tr><td>C2</td><td>10 µF electrolytic capacitor</td></tr>
+      <tr><td>C3</td><td>100 µF electrolytic capacitor</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <figure class="wide">
+    <img src="media/schematic.png" alt="KiCad schematic of the carrier board">
+    <figcaption>Schematic. <a href="media/schematic.pdf">PDF version</a>.</figcaption>
+  </figure>
+  <p>The ESP32 and the DAC both take 5 V from the PowerBoost, and the ESP32's 3.3 V pin powers the microphone. Each supply has decoupling capacitors next to the part it feeds: C3 (100 µF) and C4 (0.1 µF) on the DAC's 5 V input, and C2 (10 µF) and C1 (0.1 µF) on the microphone's 3.3 V input.</p>
+  <div class="gallery two">
+    <figure><img src="media/pcb-3d.jpg" alt="3D render of the carrier board with headers and capacitors"><figcaption>3D render of the board from KiCad.</figcaption></figure>
+    <figure><img src="media/pcb-layout.png" alt="PCB layout, top side on the left and bottom side on the right"><figcaption>Layout from our Gerber files, top side (left) and bottom side (right).</figcaption></figure>
+  </div>
+  <p>Design files: <a href="media/pcb-kicad.zip">KiCad project</a>, <a href="media/pcb-gerbers.zip">Gerbers</a>.</p>
+  <figure class="narrow">
+    <img src="media/board-assembled.jpg" alt="Assembled carrier board inside the PLA housing with the PowerBoost, XIAO ESP32-S3 and DAC breakouts">
+    <figcaption>The assembled board inside the PLA housing. Top: PowerBoost. Middle: XIAO ESP32-S3 with its antenna and USB-C cable. Bottom: TLV320DAC3100 with the speaker plug. The jumper wires run to the microphone and speaker in the mask.</figcaption>
+  </figure>
+
+  <h3>Analysis</h3>
+  <ul>
+    <li><strong>Audio data rate.</strong> 16,000 samples per second × 16 bits = 256 kbit/s in each direction. That is small for WiFi, so we send the audio uncompressed.</li>
+    <li><strong>Packet size and delay.</strong> Each UDP packet carries 64 samples, which is 4 ms of audio, so the ESP32 sends 250 packets per second. The speaker side buffers 80 ms before playback starts to ride out WiFi jitter. Measured one-way delay was 30 to 100 ms.</li>
+    <li><strong>Gain.</strong> The microphone signal gets a digital gain of 8 (16 clipped). On the output, the class-D stage adds 18 dB of analog gain, which makes it louder without clipping the digital audio.</li>
+    <li><strong>Feedback.</strong> The speaker sits a few centimetres from the microphone. The firmware mutes the microphone while the speaker plays and for 400 ms after, so the mask never translates its own output.</li>
+  </ul>
 </section>
 
-<hr>
-
 <section id="mechanical">
-    <h2>Mechanical Aspects</h2>
-  
-    <article id="ghost-box">
-      <h3>Box</h3>
-      <p><strong>Design Concepts:</strong></p>
-      <div class="image-container">
-        <img src="media/pink-ghost.png" alt="box">
+  <h2>Mechanical design</h2>
+  <p>Our constraints for the printed version were that the battery, speaker, microphone and ESP32 all ride on the mask, and that every part is 3D printed with no scrap pieces taped on.</p>
+  <p>Two more constraints came from the audio. The microphone's sound quality may be poor, because it is only used to recognise the words. The speaker should sit roughly in line with the mouth, on the centre line of the face.</p>
+
+  <h3>Final design</h3>
+  <p>The final mask is a half mask. A faceted gold front covers the mouth and nose, and black side panels carry the electronics. An enclosure on one cheek holds the electronics. Strap arms with eyelets on each side hold elastic loops that go around the ears. On the other cheek, a slotted grille sits in front of the speaker and a round perforated cap covers the microphone. Inside, the speaker sits in a square pocket with the round INMP441 microphone board next to it, and their wires run through cut-outs to the electronics housing.</p>
+  <p><strong>CAD:</strong> <a href="https://cad.onshape.com/documents/a4ac5134db26b338d4ef324c/w/2c4037452d7414381e0cc7a6/e/15e4024f0467008ba1b99906">Onshape document</a></p>
+  <div class="gallery three">
+    <figure><img src="media/final-inside.jpg" alt="Inside of the printed mask showing the speaker pocket, the microphone board and the wiring"><figcaption>Inside the printed mask: speaker pocket, microphone board and wiring.</figcaption></figure>
+    <figure><img src="media/final-housing.jpg" alt="The PLA electronics housing on the side of the painted mask"><figcaption>The PLA electronics housing on the side of the mask.</figcaption></figure>
+    <figure><img src="media/final-openings.jpg" alt="Speaker side of the printed mask with the slotted grille, the round microphone cap and an elastic ear loop"><figcaption>Speaker side: slotted grille, round microphone cap and ear loop.</figcaption></figure>
+  </div>
+  <div class="gallery two">
+    <figure><img src="media/cad-final-front.jpg" alt="Final mask CAD, three-quarter front view"><figcaption>Three-quarter front view.</figcaption></figure>
+    <figure><img src="media/cad-final-side.jpg" alt="Final mask CAD, side view with the electronics enclosure"><figcaption>Side view with the electronics enclosure.</figcaption></figure>
+    <figure><img src="media/cad-final-inside.jpg" alt="Final mask CAD, inside view"><figcaption>Inside view, the side that faces the wearer.</figcaption></figure>
+    <figure><img src="media/cad-final-straps.jpg" alt="Final mask CAD, side view showing the strap arms"><figcaption>Strap arms with eyelets for the elastic ear loops.</figcaption></figure>
+  </div>
+
+  <h3>Materials and fabrication</h3>
+  <p>We first tried printing TPU on the shop's Stratasys printer and ran into problems. All final parts are printed on a Prusa MK4. The mask is mainly TPU, a flexible filament: the mask body and the plugs that hold the speaker and microphone. The electronics housing is printed in PLA, which is stiffer.</p>
+  <p><strong>Size.</strong> The assembled mask fits in a box of about 163 × 166 × 133 mm. In the CAD the shell is built from 20 separate pieces, and four smaller parts sit on it, the largest about 71 × 42 × 27 mm and the smallest a round part 20 mm across.</p>
+
+  <h3>How the design evolved</h3>
+  <ol class="steps">
+    <li>
+      <img src="media/fp1-prototype0.jpg" alt="First prototype: a microcontroller board and wires on a surgical mask">
+      <h4><span class="step-n">1</span>Prototype 0</h4>
+      <p>An ESP32 and a MEMS microphone strapped to a surgical mask, used to test streaming audio to the laptop over WiFi.</p>
+    </li>
+    <li>
+      <img src="media/fp2-wearable.jpg" alt="Team member wearing the second prototype: headband, ESP32 at the side and a microphone at the mouth">
+      <h4><span class="step-n">2</span>Second prototype</h4>
+      <p>A headband holds the ESP32 at the side of the head and the microphone near the mouth.</p>
+    </li>
+    <li>
+      <img src="media/cad-fp2-front.jpg" alt="Earlier half mask CAD, front view">
+      <h4><span class="step-n">3</span>Earlier half mask (CAD)</h4>
+      <p>In Phase 2 we drew the first CAD of a half mask.</p>
+    </li>
+    <li>
+      <img src="media/final-front.jpg" alt="The finished translator mask, painted black and gold, with the electronics housing on its side">
+      <h4><span class="step-n">4</span>Final mask</h4>
+      <p>Printed on a Prusa MK4. A TPU mask body holds the speaker and microphone, and a PLA housing on one cheek holds the electronics.</p>
+    </li>
+  </ol>
+  <div class="gallery three">
+    <figure><img src="media/cad-fp1-placement.jpg" alt="Early CAD showing where electronics sit in the mask"><figcaption>Early CAD of where the electronics could sit.</figcaption></figure>
+    <figure><img src="media/cad-fp2-side.jpg" alt="Earlier half mask CAD, side view"><figcaption>Earlier half mask, side view.</figcaption></figure>
+    <figure><img src="media/sketch-electronics-compartment.jpg" alt="Sketch of a mask with a side electronics compartment"><figcaption>Sketch of an electronics compartment on the side of the mask.</figcaption></figure>
+  </div>
+</section>
+
+<section id="software">
+  <h2>Software and firmware</h2>
+  <p>The software has two parts. Firmware on the ESP32 streams audio both ways. A Python program on the laptop turns each sentence into translated speech.</p>
+  <p><strong>Code:</strong> <a href="https://github.com/Detch-m/PIE_Final_Software">github.com/Detch-m/PIE_Final_Software</a>. The firmware is in <code>esp32_mic_stream/</code>, and the laptop program is <code>omnivoice/cli/fast_speedup.py</code>. The newest features (control panel, automatic language detection, NLLB fallback, one-click launcher) are on the <code>Ethan</code> branch.</p>
+
+  <h3>Firmware (ESP32)</h3>
+  <ul>
+    <li>Reads the microphone at 16 kHz, applies gain, and sends 4 ms UDP packets to the laptop on port 5005.</li>
+    <li>Listens on port 5007 for speech from the laptop, buffers 80 ms, and plays it through the DAC.</li>
+    <li>Configures the DAC at boot over I2C: clock from the bit clock, filters, and speaker gain.</li>
+    <li>Mutes the microphone while the speaker is playing so the mask does not hear itself.</li>
+    <li>Finds the laptop by a fixed IP address, or by broadcasting a beacon that the laptop answers.</li>
+  </ul>
+
+  <h3>Laptop pipeline</h3>
+  <ol>
+    <li><strong>End of sentence.</strong> A sentence ends after 0.2 s of quiet.</li>
+    <li><strong>Is it the wearer?</strong> A SpeechBrain ECAPA speaker model compares the sentence to a short enrollment recording of the wearer and drops other voices (cosine similarity threshold 0.45).</li>
+    <li><strong>Speech to text.</strong> Whisper large-v3-turbo through faster-whisper. The same pass also detects which language the sentence is in, which sets the direction of translation.</li>
+    <li><strong>Translation.</strong> Typhoon Translate 1.5 (4B) runs on a llama.cpp server on the laptop. The user can add rules, such as names to keep. If the server is not available, NLLB-200 takes over.</li>
+    <li><strong>Text to speech.</strong> OmniVoice clones the wearer's voice from a short reference clip and its transcript. We sped it up with CUDA graphs and 16 generation steps.</li>
+    <li><strong>Playback.</strong> The audio goes back to the ESP32 over WiFi.</li>
+  </ol>
+
+  <h3>Making it fast</h3>
+  <figure class="wide">
+    <img src="media/whisper-speedup.png" alt="Bar chart of time to transcribe one Thai sentence with different Whisper setups">
+    <figcaption>Speech recognition alone went from 1.94 s to 0.39 s per sentence, with almost the same accuracy (character error rate 0.091 vs 0.100). Median of 40 Thai test clips on our laptop. The gray bars are from our October tests, and the gold bar is our current version.</figcaption>
+  </figure>
+  <p><strong>Fitting in 8 GB.</strong> The three models together barely fit on the laptop GPU, and a model that spills into shared memory runs 10 to 40 times slower. We load the voice model first, run Whisper with 8-bit weights (1.2 GB instead of 2.2 GB, character error rate 0.100 instead of 0.094), and give the translation model a short context window. That leaves 6.1 GB in use after loading and 7.3 GB at the peak.</p>
+  <p>Time from the end of a sentence to the start of the translated speech, measured inside the app on our laptop (NVIDIA RTX PRO 2000, 8 GB):</p>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>Version</th><th>Thai to English</th><th>English to Thai</th></tr></thead>
+    <tbody>
+      <tr><td>Phase 1: Whisper (transformers) + NLLB + OmniVoice</td><td>2.09 s</td><td>1.77 s</td></tr>
+      <tr><td>Phase 2: faster-whisper + Typhoon LLM</td><td>1.62 s</td><td>2.39 s</td></tr>
+      <tr><td>Final: plus warm-up and auto language</td><td>1.3 s</td><td>2.2 s</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small">These times cover recognition, translation and speech generation. The 0.2 s end-of-sentence wait and the WiFi trip (30 to 100 ms each way) come on top. English to Thai is slower because the Thai output is longer to translate and to speak.</p>
+  <p><strong>Hear the wait.</strong> Detch says a sentence in Thai. After the wait measured for the version you pick, the mask answers in English in a clone of his voice.</p>
+  <div class="listen" id="listen">
+    <div class="listen-controls">
+      <button type="button" class="listen-play">&#9654; Play</button>
+      <div class="listen-versions" role="group" aria-label="Version">
+        <button type="button" data-wait="2.09" aria-pressed="false">Phase 1: 2.09 s</button>
+        <button type="button" data-wait="1.3" aria-pressed="true">Final: 1.3 s</button>
       </div>
-    </article>
-      
-  </section>
-  
-
-<hr>
-
-<section id="prototype">
-    <h2>Prototype</h2>
-    
-    <p>
-      It all came together.
-    </p>
-       
-    <h3>Key Features</h3>
-  
-    <h3>Prototype Gallery</h3>
-    <div class="image-container">
-      <img src="media/ghosts.png" alt="prototype">
     </div>
-  
-  </section>
-  
+    <div class="listen-track" aria-hidden="true">
+      <div class="seg seg-th"><span>Detch (Thai)</span></div>
+      <div class="seg seg-wait"><span>wait</span></div>
+      <div class="seg seg-en"><span>Mask (English)</span></div>
+      <div class="listen-head"></div>
+    </div>
+    <p class="listen-line listen-th" lang="th">เมื่อวานผมกินข้าวผัดกุ้งใกล้บ้าน อร่อยมากเลย คุณเคยลองหรือยังครับ</p>
+    <p class="listen-line listen-en">Yesterday I had some stir-fried shrimp rice near my house—it was really delicious. Have you ever tried it?</p>
+    <audio preload="auto" src="media/listen-thai.mp3"></audio>
+    <audio preload="auto" src="media/listen-english.mp3"></audio>
+  </div>
+  <p class="small">The English is spoken by OmniVoice with this recording as the voice reference. The wait is the Thai to English time from the table above.</p>
+
+  <h3>User interface</h3>
+  <p>A browser control panel (port 8020) lets the wearer:</p>
+  <ul>
+    <li>record a short sample of their own voice to calibrate;</li>
+    <li>choose input and output language, or auto-detect;</li>
+    <li>pick a voice;</li>
+    <li>set speaking speed (0.8 to 1.5×) and the end-of-sentence pause;</li>
+    <li>write translation rules and protected words.</li>
+  </ul>
+  <p>A hold-to-talk button tests the whole pipeline without the mask.</p>
+  <figure class="wide">
+    <img src="media/control-panel.png" alt="Control panel with language and voice choices, a hold-to-talk button, and settings for speed, pause, rules and protected words">
+    <figcaption>The control panel. Left, step 2: input and output language and the voice. Middle: hold to talk. Right, step 3: speaking speed, the pause that ends a sentence, translation rules and protected words.</figcaption>
+  </figure>
+  <figure class="wide">
+    <img src="media/control-panel-calibrate.png" alt="Calibration dialog asking the wearer to read a Thai and English sentence aloud for 6 seconds">
+    <figcaption>Step 1 on start-up: the wearer reads a short sentence for 6 seconds. After that the mask translates only their voice, and "My voice" sounds like them.</figcaption>
+  </figure>
+
+  <h3>How to run it</h3>
+  <ol>
+    <li>On a Windows laptop with an NVIDIA GPU (8 GB or more), install Python 3.13, then run <code>pip install -r requirements.txt</code> in the repository folder.</li>
+    <li>Optional: put a <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> Windows CUDA build in <code>llama.cpp/</code> for the LLM translator. Without it the app uses NLLB.</li>
+    <li>Flash <code>esp32_mic_stream.ino</code> to the XIAO ESP32-S3 with the Arduino IDE (board "XIAO_ESP32S3", USB CDC On Boot enabled). Set the WiFi name, the password and the laptop's IP address at the top of the file.</li>
+    <li>Run <code>start_translate.bat</code> and open <code>http://127.0.0.1:8020</code>. Models download by themselves the first time (about 10 GB).</li>
+  </ol>
+
+  <h3>External dependencies</h3>
+  <div class="cols">
+    <div>
+      <h4>Laptop</h4>
+      <ul>
+        <li>Windows 11, NVIDIA GPU with CUDA 12.8</li>
+        <li>Python 3.13, PyTorch 2.8, torchaudio</li>
+        <li><a href="https://github.com/k2-fsa/OmniVoice">OmniVoice</a> (text to speech, voice cloning)</li>
+        <li><a href="https://github.com/SYSTRAN/faster-whisper">faster-whisper</a> / CTranslate2 with <a href="https://huggingface.co/openai/whisper-large-v3-turbo">Whisper large-v3-turbo</a></li>
+        <li><a href="https://huggingface.co/typhoon-ai/typhoon-translate1.5-4b-gguf">Typhoon Translate 1.5 4B (GGUF)</a> on <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a></li>
+        <li><a href="https://huggingface.co/facebook/nllb-200-distilled-600M">NLLB-200 distilled 600M</a> via Hugging Face transformers</li>
+        <li><a href="https://speechbrain.github.io/">SpeechBrain</a> ECAPA speaker model</li>
+        <li>Gradio, FastAPI and uvicorn (web interfaces)</li>
+        <li>NumPy, SciPy, librosa, soundfile, sounddevice</li>
+      </ul>
+    </div>
+    <div>
+      <h4>ESP32 firmware</h4>
+      <ul>
+        <li>Arduino IDE with the "esp32 by Espressif Systems" core 3.x (ESP-IDF 5 I2S driver)</li>
+        <li>Arduino WiFi, WiFiUdp and Wire libraries</li>
+        <li>FreeRTOS tasks and stream buffers (part of the ESP32 core)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="bom">
+  <h2>Bill of materials</h2>
+  <h3>Final bill of materials</h3>
+  <div class="table-scroll">
+  <table class="bom">
+    <thead><tr><th>Component name</th><th>Unit cost</th><th>Quantity</th><th>Description</th><th>Part number</th><th>Order link</th><th>Datasheet link</th></tr></thead>
+    <tbody>
+      <tr><td>ESP32C6</td><td>$11.90 USD</td><td>1</td><td>Local Computation, small form factor</td><td>~</td><td><a href="https://www.amazon.com/dp/B0D2NKVB34">Amazon</a></td><td><a href="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32C6/res/esp32-c6_datasheet_en.pdf">PDF</a></td></tr>
+      <tr><td>Through Hole PCB</td><td>$27.11 USD</td><td>1</td><td>Through Hole PCB Order from JLCPCB</td><td>~</td><td>~</td><td>~</td></tr>
+      <tr><td>INMP441 5x</td><td>$11.99 USD</td><td>5</td><td>MEM Mic</td><td>~</td><td><a href="https://www.amazon.com/dp/B092HWW4RS">Amazon</a></td><td><a href="https://www.mouser.com/datasheet/2/400/INMP441-1112508.pdf">PDF</a></td></tr>
+      <tr><td>3 Watt 4 Ohm Cavity Mini Speaker 3.3V 5V</td><td>$6.99 USD</td><td>1</td><td>Small Speaker</td><td>~</td><td><a href="https://www.amazon.com/dp/B0GTTWH8PC">Amazon</a></td><td></td></tr>
+      <tr><td>PowerBoost 1000 Basic - 5V USB Boost @ 1000mA from 1.8V+</td><td>$14.95 USD</td><td>1</td><td>Convert voltage up for ESP32 and DAC</td><td>2030</td><td><a href="https://www.adafruit.com/product/2030">Adafruit</a></td><td><a href="https://www.ti.com/lit/ds/symlink/tps61030.pdf">PDF</a></td></tr>
+      <tr><td>TLV320DAC3100 - I2S DAC with Headphone and Speaker Out</td><td>$6.95 USD</td><td>1</td><td>Digital to Analog; speakers take analog</td><td>6309</td><td><a href="https://www.adafruit.com/product/6309">Adafruit</a></td><td><a href="https://www.ti.com/lit/ds/symlink/tlv320dac3100-q1.pdf">PDF</a></td></tr>
+      <tr><td>OVERTURE TPU 95A Flexible 3D Printer Filament 1.75mm (BLACK)</td><td>$21.59 USD</td><td>1</td><td>High stiffness TPU</td><td>~</td><td><a href="https://www.amazon.com/dp/B07VDP2S3P">Amazon</a></td><td>~</td></tr>
+      <tr><td>1S LiPO Battery</td><td>$18.99 USD</td><td>1</td><td>Battery 3.7V 220mAh 45C 1S</td><td>~</td><td><a href="https://www.amazon.com/dp/B078PBT18D">Amazon</a></td><td></td></tr>
+    </tbody>
+    <tfoot><tr><td colspan="6">Total</td><td>$120.47</td></tr></tfoot>
+  </table>
+  </div>
+  <p class="small">The ESP32C6 line is the board we first planned to use. The final mask uses the Seeed XIAO ESP32-S3 ($16.99), which appears in the accounting below.</p>
+
+  <h3>Accounting</h3>
+  <p>Every purchase made from the $250 course budget, including spares and parts for earlier prototypes. <a href="media/accounting.csv">Download as CSV</a>.</p>
+  <div class="table-scroll">
+  <table class="bom">
+    <thead><tr><th>Date</th><th>Bought by</th><th>Item</th><th>Vendor</th><th>Qty</th><th>Unit price</th><th>Total</th></tr></thead>
+    <tbody>
+      <tr><td>Oct 23</td><td>Tanzi</td><td><a href="https://www.adafruit.com/product/6309">Adafruit TLV320DAC3100 I2S DAC (#6309)</a></td><td>Adafruit</td><td>2</td><td>$6.95</td><td>$13.90</td></tr>
+      <tr><td>Oct 23</td><td>Tanzi</td><td><a href="https://www.adafruit.com/product/4711">TLV62569 3.3 V buck converter breakout (#4711)</a></td><td>Adafruit</td><td>2</td><td>$3.95</td><td>$7.90</td></tr>
+      <tr><td>Nov 8</td><td>Tanzi</td><td><a href="https://www.amazon.com/dp/B0BYSB66S5">Seeed Studio XIAO ESP32-S3</a></td><td>Amazon</td><td>1</td><td>$16.99</td><td>$16.99</td></tr>
+      <tr><td>Nov 8</td><td>Tanzi</td><td><a href="https://www.amazon.com/dp/B07VDP2S3P">Overture TPU 95A filament, 1.75 mm, 1 kg, black</a></td><td>Amazon</td><td>1</td><td>$23.99</td><td>$23.99</td></tr>
+      <tr><td>Nov 17</td><td>Tanzi</td><td><a href="https://www.adafruit.com/product/6309">Adafruit TLV320DAC3100 I2S DAC (#6309)</a></td><td>Adafruit</td><td>2</td><td>$6.95</td><td>$13.90</td></tr>
+      <tr><td>Nov 17</td><td>Tanzi</td><td><a href="https://www.adafruit.com/product/4711">TLV62569 3.3 V buck converter breakout (#4711)</a></td><td>Adafruit</td><td>1</td><td>$3.95</td><td>$3.95</td></tr>
+      <tr><td>Nov 17</td><td>Tanzi</td><td><a href="https://www.amazon.com/dp/B0BYSB66S5">Seeed Studio XIAO ESP32-S3</a></td><td>Amazon</td><td>1</td><td>$16.99</td><td>$16.99</td></tr>
+      <tr><td>Nov 17</td><td>Tanzi</td><td><a href="https://www.amazon.com/dp/B01EV70C78">ELEGOO 120-piece Dupont jumper wires</a></td><td>Amazon</td><td>1</td><td>$6.98</td><td>$6.98</td></tr>
+      <tr><td>Nov 17</td><td>Tanzi</td><td><a href="https://www.amazon.com/dp/B0BTT31CBC">Aypzuke 240-piece jumper wire kit</a></td><td>Amazon</td><td>1</td><td>$11.99</td><td>$11.99</td></tr>
+      <tr><td>Nov 17</td><td>Detch</td><td><a href="https://www.amazon.com/dp/B078PBT18D">1S LiPo batteries</a></td><td>Amazon</td><td>1</td><td>$19.91</td><td>$19.91</td></tr>
+      <tr><td>Nov 28</td><td>Tanzi</td><td><a href="https://www.adafruit.com/product/2030">Adafruit PowerBoost 1000 Basic (#2030)</a></td><td>Adafruit</td><td>1</td><td>$14.95</td><td>$14.95</td></tr>
+      <tr><td>Nov 28</td><td>Tanzi</td><td><a href="https://www.amazon.com/dp/B0GW5WWZTY">JST 1.25 mm 2-pin connectors, 30 pairs</a></td><td>Amazon</td><td>1</td><td>$4.99</td><td>$4.99</td></tr>
+      <tr><td>Nov 28</td><td>Detch</td><td>Custom PCB</td><td>JLCPCB</td><td>5</td><td>$27.11 per order</td><td>$27.11</td></tr>
+      <tr><td>Dec 1</td><td>Tanzi</td><td><a href="https://www.adafruit.com/product/2030">Adafruit PowerBoost 1000 Basic (#2030)</a></td><td>Adafruit</td><td>1</td><td>$14.95</td><td>$14.95</td></tr>
+      <tr><td>Dec 1</td><td>Tanzi</td><td><a href="https://www.amazon.com/dp/B0BYSB66S5">Seeed Studio XIAO ESP32-S3</a></td><td>Amazon</td><td>1</td><td>$16.99</td><td>$16.99</td></tr>
+      <tr><td>Dec 1</td><td>Tanzi</td><td><a href="https://www.amazon.com/dp/B0H1DL6YXM">INMP441 MEMS microphone, 5-pack</a></td><td>Amazon</td><td>1</td><td>$12.99</td><td>$12.99</td></tr>
+    </tbody>
+    <tfoot>
+      <tr><td colspan="6">Total spent</td><td>$228.48</td></tr>
+      <tr><td colspan="6">Remaining of the $250 budget</td><td>$21.52</td></tr>
+    </tfoot>
+  </table>
+  </div>
+</section>
+
+<section id="team">
+  <h2>Team</h2>
+  <div class="team">
+    <div><h4>Thanadetch (Detch) Mateedunsatits</h4><p>Project manager. Integration, firmware and software, user research.</p></div>
+    <div><h4>Luke Wei</h4><p>Firmware. Audio streaming between the ESP32 and the laptop, speaker output, speaker recognition.</p></div>
+    <div><h4>Ethan Ju</h4><p>Software. Pipeline speed, LLM translation, language detection and the control panel.</p></div>
+    <div><h4>Sherry Shen</h4><p>Mechanical design. CAD and fabrication of the mask.</p></div>
+    <div><h4>Tanzimul (Tanzi) Emam</h4><p>Electrical hardware. Component choice, power, and the PCB.</p></div>
+  </div>
+
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">Team Three Quarters · Principles of Integrated Engineering, Fall 2026 · Olin College of Engineering</div>
+</footer>
+
+<script>
+/* drag-to-rotate viewer for the mask CAD: one sprite strip of 24 frames, 15 degrees apart */
+(function () {
+  var el = document.getElementById("mask-spin");
+  if (!el) return;
+  var N = 24, f = 0, drag = null, auto = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function show(i) { f = ((i % N) + N) % N; el.style.backgroundPosition = (f / (N - 1) * 100) + "% 0"; }
+  function stop() { auto = false; }
+  setInterval(function () { if (auto && !drag) show(f + 1); }, 220);
+  el.addEventListener("pointerdown", function (e) {
+    stop(); drag = { x: e.clientX, f: f }; el.setPointerCapture(e.pointerId); el.classList.add("dragging");
+  });
+  el.addEventListener("pointermove", function (e) {
+    if (!drag) return;
+    show(drag.f + Math.round((e.clientX - drag.x) / (el.clientWidth / N)));
+  });
+  ["pointerup", "pointercancel"].forEach(function (t) {
+    el.addEventListener(t, function () { drag = null; el.classList.remove("dragging"); });
+  });
+  el.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") { stop(); show(f + 1); e.preventDefault(); }
+    if (e.key === "ArrowLeft") { stop(); show(f - 1); e.preventDefault(); }
+  });
+  show(0);
+})();
+</script>
+
+<script>
+/* "hear the wait" player: Thai clip, then the measured wait for the chosen version, then the English reply */
+(function () {
+  var root = document.getElementById("listen");
+  if (!root) return;
+  var clips = root.querySelectorAll("audio"), th = clips[0], en = clips[1];
+  var btn = root.querySelector(".listen-play"), head = root.querySelector(".listen-head");
+  var segTh = root.querySelector(".seg-th"), segWait = root.querySelector(".seg-wait"), segEn = root.querySelector(".seg-en");
+  var lineTh = root.querySelector(".listen-th"), lineEn = root.querySelector(".listen-en");
+  var wait = 1.3, t0 = 0, raf = 0, timer = 0, playing = false;
+  function dTh() { return th.duration || 4.4; }
+  function dEn() { return en.duration || 5.4; }
+  function layout() {
+    segTh.style.flexGrow = dTh(); segWait.style.flexGrow = wait; segEn.style.flexGrow = dEn();
+    segWait.querySelector("span").textContent = "wait " + wait + " s";
+  }
+  function reset() {
+    cancelAnimationFrame(raf); clearTimeout(timer);
+    [th, en].forEach(function (a) { a.pause(); a.currentTime = 0; });
+    playing = false; btn.innerHTML = "&#9654; Play"; head.style.left = "0%";
+    lineTh.classList.remove("on"); lineEn.classList.remove("on");
+  }
+  function tick() {
+    var t = (performance.now() - t0) / 1000, total = dTh() + wait + dEn();
+    head.style.left = Math.min(100, t / total * 100) + "%";
+    if (t < total + 0.3) raf = requestAnimationFrame(tick); else reset();
+  }
+  th.addEventListener("ended", function () {
+    if (!playing) return;
+    lineTh.classList.remove("on");
+    timer = setTimeout(function () { lineEn.classList.add("on"); en.currentTime = 0; en.play(); }, wait * 1000);
+  });
+  btn.addEventListener("click", function () {
+    if (playing) { reset(); return; }
+    playing = true; btn.innerHTML = "&#9632; Stop"; lineTh.classList.add("on");
+    th.currentTime = 0; th.play(); t0 = performance.now(); raf = requestAnimationFrame(tick);
+  });
+  root.querySelectorAll(".listen-versions button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      root.querySelectorAll(".listen-versions button").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+      wait = parseFloat(b.getAttribute("data-wait")); reset(); layout();
+    });
+  });
+  [th, en].forEach(function (a) { a.addEventListener("loadedmetadata", layout); });
+  layout();
+})();
+</script>
+
+<script>
+/* hero: play Detch's sentence in the chosen language, in his cloned voice */
+(function () {
+  var box = document.querySelector(".try");
+  if (!box) return;
+  var audio = new Audio(), line = box.querySelector(".try-line"), buttons = box.querySelectorAll(".try-langs button");
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      audio.pause();
+      buttons.forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+      line.textContent = b.getAttribute("data-text");
+      line.setAttribute("lang", b.getAttribute("data-lang"));
+      audio.src = b.getAttribute("data-src");
+      audio.currentTime = 0;
+      audio.play();
+    });
+  });
+})();
+</script>
 
 </body>
 </html>

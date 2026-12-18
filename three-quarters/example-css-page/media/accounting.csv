@@ -1,0 +1,19 @@
+Date,Bought by,Item,Vendor,Quantity,Unit price (USD),Total (USD),Link
+2026-10-23,Tanzi,Adafruit TLV320DAC3100 I2S DAC (#6309),Adafruit,2,6.95,13.9,https://www.adafruit.com/product/6309
+2026-10-23,Tanzi,TLV62569 3.3 V buck converter breakout (#4711),Adafruit,2,3.95,7.9,https://www.adafruit.com/product/4711
+2026-11-08,Tanzi,Seeed Studio XIAO ESP32-S3,Amazon,1,16.99,16.99,https://www.amazon.com/dp/B0BYSB66S5
+2026-11-08,Tanzi,"Overture TPU 95A filament, 1.75 mm, 1 kg, black",Amazon,1,23.99,23.99,https://www.amazon.com/dp/B07VDP2S3P
+2026-11-17,Tanzi,Adafruit TLV320DAC3100 I2S DAC (#6309),Adafruit,2,6.95,13.9,https://www.adafruit.com/product/6309
+2026-11-17,Tanzi,TLV62569 3.3 V buck converter breakout (#4711),Adafruit,1,3.95,3.95,https://www.adafruit.com/product/4711
+2026-11-17,Tanzi,Seeed Studio XIAO ESP32-S3,Amazon,1,16.99,16.99,https://www.amazon.com/dp/B0BYSB66S5
+2026-11-17,Tanzi,ELEGOO 120-piece Dupont jumper wires,Amazon,1,6.98,6.98,https://www.amazon.com/dp/B01EV70C78
+2026-11-17,Tanzi,Aypzuke 240-piece jumper wire kit,Amazon,1,11.99,11.99,https://www.amazon.com/dp/B0BTT31CBC
+2026-11-17,Detch,1S LiPo batteries,Amazon,1,19.91,19.91,https://www.amazon.com/dp/B078PBT18D
+2026-11-28,Tanzi,Adafruit PowerBoost 1000 Basic (#2030),Adafruit,1,14.95,14.95,https://www.adafruit.com/product/2030
+2026-11-28,Tanzi,"JST 1.25 mm 2-pin connectors, 30 pairs",Amazon,1,4.99,4.99,https://www.amazon.com/dp/B0GW5WWZTY
+2026-11-28,Detch,Custom PCB (order of 5),JLCPCB,5,,27.11,
+2026-12-01,Tanzi,Adafruit PowerBoost 1000 Basic (#2030),Adafruit,1,14.95,14.95,https://www.adafruit.com/product/2030
+2026-12-01,Tanzi,Seeed Studio XIAO ESP32-S3,Amazon,1,16.99,16.99,https://www.amazon.com/dp/B0BYSB66S5
+2026-12-01,Tanzi,"INMP441 MEMS microphone, 5-pack",Amazon,1,12.99,12.99,https://www.amazon.com/dp/B0H1DL6YXM
+,,Total spent,,,,228.48,
+,,Remaining of $250,,,,21.52,
