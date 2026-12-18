@@ -1,0 +1,652 @@
+
+
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.28.1 by Michael Rose
+  Copyright 2013-2026 Michael Rose - mademistakes.com | @mmistakes
+  Copyright 2024-2026 iBug - ibugone.com | @iBug
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="en-US" class="no-js" dir="ltr">
+  <head>
+    
+<meta charset="utf-8">
+
+
+<!-- begin _includes/seo.html --><title>Mechanical Design - Project UNDERDOG</title>
+<meta name="description" content="We are Project UNDERDOG (UNDer Engineered Robotic DOG), a student team building  a robot quadruped for the class Principles of Integrated Engineering at Olin College">
+
+
+  <meta name="author" content="AUTHOR NAME">
+  
+
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Project UNDERDOG">
+<meta property="og:title" content="Mechanical Design">
+<meta property="og:url" content="https://olincollege.github.io/pie-2026/project-underdog/design_process/mechanical">
+
+
+  <meta property="og:description" content="We are Project UNDERDOG (UNDer Engineered Robotic DOG), a student team building  a robot quadruped for the class Principles of Integrated Engineering at Olin College">
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+
+<link rel="canonical" href="https://olincollege.github.io/pie-2026/project-underdog/design_process/mechanical">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  
+</script>
+
+<!-- For all browsers -->
+<link rel="stylesheet" href="/pie-2026/project-underdog/assets/css/main.css">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
+
+
+
+    <!-- start custom head snippets -->
+
+<!-- insert favicons. use https://realfavicongenerator.net/ -->
+
+<!-- end custom head snippets -->
+
+  </head>
+
+  <body class="layout--single">
+    
+<nav class="skip-links" aria-label="Skip links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+    
+
+
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav" aria-label="Primary navigation">
+        
+          <a class="site-logo" href="/pie-2026/project-underdog/"><img src="/pie-2026/project-underdog/assets/images/size88_logo.png" alt="Project UNDERDOG"></a>
+        
+        <a class="site-title" href="/pie-2026/project-underdog/">
+          Project UNDERDOG
+          
+        </a>
+        <ul class="visible-links"><li class="masthead__menu-item">
+              <a
+                href="/pie-2026/project-underdog/design_process"
+                
+                
+              >Design Process</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/pie-2026/project-underdog/team"
+                
+                
+              >Team</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/pie-2026/project-underdog/appendix"
+                
+                
+              >Appendix</a>
+            </li></ul>
+        
+        <button class="greedy-nav__toggle hidden" type="button">
+          <span class="visually-hidden">Toggle menu</span>
+          <div class="navicon"></div>
+        </button>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+
+    <div class="initial-content">
+      
+
+
+
+
+
+
+
+<div id="main" role="main">
+  
+
+  <div class="sidebar sticky">
+  
+  
+    
+      
+      
+      
+      
+    
+    
+      
+<nav class="nav__list">
+  
+  <input id="ac-toc" name="accordion-toc" type="checkbox" />
+  <label for="ac-toc">Toggle menu</label>
+  <ul class="nav__items">
+    
+      
+      
+        <li>
+          
+            <a href="/pie-2026/project-underdog/"><span class="nav__sub-title">Home</span></a>
+          
+
+          
+        </li>
+      
+        <li>
+          
+            <a href="/pie-2026/project-underdog/design_process"><span class="nav__sub-title">Design Process</span></a>
+          
+
+          
+          <ul>
+            
+              <li><a href="/pie-2026/project-underdog/design_process/mechanical" class="active">Mechanical</a></li>
+            
+              <li><a href="/pie-2026/project-underdog/design_process/electrical">Electrical</a></li>
+            
+              <li><a href="/pie-2026/project-underdog/design_process/software">Software</a></li>
+            
+          </ul>
+          
+        </li>
+      
+        <li>
+          
+            <a href="/pie-2026/project-underdog/team"><span class="nav__sub-title">Team</span></a>
+          
+
+          
+        </li>
+      
+        <li>
+          
+            <a href="/pie-2026/project-underdog/appendix"><span class="nav__sub-title">Appendix</span></a>
+          
+
+          
+        </li>
+      
+    
+  </ul>
+</nav>
+
+    
+  
+  
+  </div>
+
+
+
+  <article class="page h-entry" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="Mechanical Design">
+    
+    
+    
+
+    <div class="page__inner-wrap">
+      
+        <header>
+          <h1 id="page-title" class="page__title p-name" itemprop="headline">
+            <a href="https://olincollege.github.io/pie-2026/project-underdog/design_process/mechanical" itemprop="url">Mechanical Design
+</a>
+          </h1>
+          
+
+
+
+        </header>
+      
+
+      <section class="page__content e-content" itemprop="text">
+        
+          <aside class="sidebar__right sticky">
+            <nav class="toc" aria-label="Table of contents">
+              <header><h4 class="nav__title"><i class="fas fa-file-alt"></i> On this page</h4></header>
+              <ul class="toc__menu"><li><a href="#the-body">The Body</a><ul><li><a href="#acrylic-base-plates">Acrylic Base Plates</a></li><li><a href="#pla-side-guards">PLA Side Guards</a></li><li><a href="#pla-front-guard">PLA Front Guard</a></li><li><a href="#pla-back-guard">PLA Back Guard</a></li><li><a href="#pla-top-supports">PLA Top Supports</a></li><li><a href="#pla-bottom-supports-and-battery-casing">PLA Bottom Supports and Battery Casing</a></li></ul></li><li><a href="#the-legs">The Legs</a><ul><li><a href="#overview">Overview</a></li><li><a href="#servo-housing">Servo Housing</a></li><li><a href="#upper-arm">Upper Arm</a></li><li><a href="#forearm-and-feet">Forearm and Feet</a></li><li><a href="#linkage-segment-connector">Linkage Segment Connector</a></li><li><a href="#earlier-iterations-and-design-process">Earlier Iterations and Design Process</a><ul><li><a href="#first-design">First Design</a></li><li><a href="#second-design">Second Design</a></li><li><a href="#experiments-before-final-design">Experiments Before Final Design</a></li></ul></li></ul></li></ul>
+            </nav>
+          </aside>
+        
+        <figure class=""><a href="/pie-2026/project-underdog/assets/design_process/mechanical/PIE_CAD_FullAssembly.png" class="image-popup"><img src="/pie-2026/project-underdog/assets/design_process/mechanical/PIE_CAD_FullAssembly.png" alt="Image of full robot assembly" /></a></figure>
+
+<p>The overall mechanical design for our project consists of two main parts, the body: which has to securely hold all of the internal electrical components, be easily assembled, and structurally support for the legs; as well as the legs; which have to secure the two leg servos, translate motion to the feet, and provide enough grip with the floor to keep the dog standing.</p>
+
+<h2 id="the-body">The Body</h2>
+<figure class=""><a href="/pie-2026/project-underdog/assets/design_process/mechanical/PIE_CAD_ExplodedFullBody.png" class="image-popup" title="Exploded View of the Full Body of the Final Robot Design
+"><img src="/pie-2026/project-underdog/assets/design_process/mechanical/PIE_CAD_ExplodedFullBody.png" alt="Exploded View of the Full Body of the Final Robot Design" /></a><figcaption>
+      Exploded View of the Full Body of the Final Robot Design
+
+    </figcaption></figure>
+
+<p>The Body of the Robot Dog primarily consists of 2 plates of laser cut acrylic (the central pink and light blue plates in the figure above), and 4 3D printed PLA guards that connect the top and bottom acrylic plates in the front, back, left, and right. In addition there are also 3D printed PLA supports on the bottom and top that add stability and allow the battery and middle fan to be secured; 4 3D printed PLA covers (2 on each side of the front and back guards) that hold the rods connecting to the hip joint of the legs in place; as well as 2 covers and 2 braces that respectively hold the front and back of the camera in place.</p>
+
+<h3 id="acrylic-base-plates">Acrylic Base Plates</h3>
+
+<figure class=""><a href="/pie-2026/project-underdog/assets/design_process/mechanical/PIE_CAD_AcrylicSheets.png" class="image-popup" title="Bottom (blue) and top (pink) acrylic sheets for the final robot
+"><img src="/pie-2026/project-underdog/assets/design_process/mechanical/PIE_CAD_AcrylicSheets.png" alt="Bottom (blue) and top (pink) Acrylics Sheets for the Final Robot" /></a><figcaption>
+      Bottom (blue) and top (pink) acrylic sheets for the final robot
+
+    </figcaption></figure>
+
+<p>Now a bit more detail on the individual components. The acrylic plates were certainly the simplest parts of the CAD as their main function was just to have holes to attach all of the interior electrical components (except for the hip servos, camera, middle fan, and switches) as well as to provide structural support by connecting all of the Guards. Additionally the bottom plate (above on the left), has cutouts for the leg servos, slits for zip ties, and a larger hole to route power from the battery below to the electrical system. The top meanwhile has slots to allow air to travel to the back-fan, a large cutout in the center to fit the middle-fan, a small circular cutout for the main switch, and a square cutout in the front for the camera cable.</p>
+
+<figure class=""><a href="/pie-2026/project-underdog/assets/design_process/mechanical/PIE_CAD_OldAcrylicSheets.png" class="image-popup" title="Bottom (blue) and top (grey) acrylic sheets for Sprint 2
+"><img src="/pie-2026/project-underdog/assets/design_process/mechanical/PIE_CAD_OldAcrylicSheets.png" alt="Bottom (blue) and top (grey) acrylic sheets for Sprint 2" /></a><figcaption>
+      Bottom (blue) and top (grey) acrylic sheets for Sprint 2
+
+    </figcaption></figure>
+
+<p>As can be seen, there were only a few major changes made to these parts between sprint 2 and 3. For one the leg-cutouts on the top plate were removed as the hip servo would never practically need to rotate enough to conflict with the top plate in those areas. Additionally the slits visible in the sprint 2 bottom plate were for the battery casing for that sprint, which was initially designed such that the whole casing had to be moved to adjust the weight distribution, but the slots were no longer necessary in sprint three as the design of the battery casing was changed so battery could be secured in multiple positions without moving the casing.</p>
+
+<p>Moving forward the main area of improvement would be lightweighting and reducing stress points by the corners of the piece, as well as fine-tuning the dimensions of the leg-cutout to maximize range of motion.</p>
+
+<h3 id="pla-side-guards">PLA Side Guards</h3>
+
+<figure class=""><a href="/pie-2026/project-underdog/assets/design_process/mechanical/PIE_CAD_LeftGuard.png" class="image-popup" title="Left Guard for the Final Robot
+"><img src="/pie-2026/project-underdog/assets/design_process/mechanical/PIE_CAD_LeftGuard.png" alt="Left Guard for the Final Robot" /></a><figcaption>
+      Left Guard for the Final Robot
+
+    </figcaption></figure>
+
+<figure class=""><a href="/pie-2026/project-underdog/assets/design_process/mechanical/PIE_CAD_RightGuard.png" class="image-popup" title="Right Guard for the Final Robot
+"><img src="/pie-2026/project-underdog/assets/design_process/mechanical/PIE_CAD_RightGuard.png" alt="Right Guard for the Final Robot" /></a><figcaption>
+      Right Guard for the Final Robot
+
+    </figcaption></figure>
+
+<p>In contrast to the acrylic sheets the side guards certainly ended up with a higher degree of complexity than initially anticipated. Both guards had three major tasks: securing the hip servos and switches for each side, firmly connecting the top and bottom acrylic sheets and supports, all while still being simple to assemble. The hip servo bolt-holes can be seen on either side of both guards, offset from the bottom of the plate such that the bottom acrylic sheet can be slid underneath to increase structural support. Additionally the bolt-holes to attach to the bottom supports were designed such that both pieces overlapped, preventing excess PLA use while also allowing the supports to be installed after both guards are secured to the bottom acrylic plate, thus simplifying the assembly process. Importantly the boltholes on the top of both guards to attach to the top acrylic plate and top supports all utilize captive nuts to ease the assembly process; the top acrylic plate, unlike the bottom, does wedge into the sides, but rests on top of them to make it more removable for maintenance purposes. The notch on the top of each guard is also designed to improve compatibility with the top support and prevent slippage.</p>
+
+<figure class=""><a href="/pie-2026/project-underdog/assets/design_process/mechanical/PIE_CAD_OldLeftGuard.png" class="image-popup" title="Sprint 2 Left Guard
+"><img src="/pie-2026/project-underdog/assets/design_process/mechanical/PIE_CAD_OldLeftGuard.png" alt="Sprint 2 Left Guard" /></a><figcaption>
+      Sprint 2 Left Guard
+
+    </figcaption></figure>
+
+<figure class=""><a href="/pie-2026/project-underdog/assets/design_process/mechanical/PIE_CAD_OldRightGuard.png" class="image-popup" title="Sprint 2 Right Guard
+"><img src="/pie-2026/project-underdog/assets/design_process/mechanical/PIE_CAD_OldRightGuard.png" alt="Sprint 2 Right Guard" /></a><figcaption>
+      Sprint 2 Right Guard
+
+    </figcaption></figure>
+
+<p>Paralleling the complexity of this part there were a significant amount of changes made in between the sprint 2 and sprint 3 designs. As can be seen the older designs had a lot less support for the boltholes connecting to the top acrylic plate and top supports, additionally none of these boltholes had captive nuts, which led us to not even assemble the top plate to the robot during the second sprint. The connection to the bottom supports was also less secure and complicated the design of the bottom supports as they could not fully overlap and thus utilized extra PLA for supports. In between sprints we also swapped the component being used for the fan switch on the right guard which resulted in a different geometry there. The sprint 2 designs also had additional vertical supports in the center which were removed as they did not increase the stability of the design and complicated the assembly process. Cutouts were also made in the bottom face of both Guards to prevent conflict with the boltholes for the electrical components on the sides of the bottom acrylic sheet.</p>
+
+<h3 id="pla-front-guard">PLA Front Guard</h3>
+
+<figure class=""><a href="/pie-2026/project-underdog/assets/design_process/mechanical/PIE_CAD_FrontGuardAndFriends.png" class="image-popup" title="Final Front Guard Design with all Relevant Sub-components
+"><img src="/pie-2026/project-underdog/assets/design_process/mechanical/PIE_CAD_FrontGuardAndFriends.png" alt="Final Front Guard Design with all Relevant Sub-components" /></a><figcaption>
+      Final Front Guard Design with all Relevant Sub-components
+
+    </figcaption></figure>
+
+<p>Probably the most complicated static component in the entire robot, the front guard by far had the most design considerations necessary for its construction. While it is similar to the side guards in terms of securing the top and bottom plates and supports and the assembly process, the front guard also has to hold and secure the camera as well as both of the rods that let the front hip servos rotate the front legs properly while preventing those rods from falling out. Following all this the front guard has the same attachment as the side guards for the top and bottom acrylic plate and supports, including the same captive nuts and assembly process, however the design of these was somewhat complicated by the presence of the camera leading to the bolt-hole for the top support to be much farther out. The extrusions and hole in each of the bottom corners are the gaps for the hip-rods, spaced out to add a bearing to allow smoother motion for the hip servos.<br />
+On a related note the function of the two PLA caps (visible in front of the front guard in the image above) is to prevent the same hip-rod from falling out, as the assembly process for attaching the legs to the body required that the rod be inserted in from the side. As for the other sub-components the two eye-guards were only made for the purpose of reducing PLA usage as their only function is to prevent damage to the front of the camera and making them into a separate component allowed the front guard to be printed on its face with no extra supports. The two brace parts were designed to secure the camera in place by bolting into the front guard as well as the bottom acrylic plate.</p>
+
+<figure class=""><a href="/pie-2026/project-underdog/assets/design_process/mechanical/PIE_CAD_OldFrontGuard_Friendless.png" class="image-popup" title="Sprint 2 Front Guard
+"><img src="/pie-2026/project-underdog/assets/design_process/mechanical/PIE_CAD_OldFrontGuard_Friendless.png" alt="Sprint 2 Front Guard" /></a><figcaption>
+      Sprint 2 Front Guard
+
+    </figcaption></figure>
+
+<p>As can immediately seen there was a very high quantity of changes for this part in between sprint 2 and 3. Most immediately apparent is the lack of any of the sub-components. As we made the decision to try and incorporate the camera only after sprint 2, additionally we only realized the need for the shaft blockers after our initial full assembly test when we realized the hip-rods were rather prone to falling out. Similar to the side guards, the attachment for the top acrylic plate and supports were also changed to incorporate the captive nuts, and an additional notch was made for the top supports. The attachment for the bottom supports was also changed such that the bolts connected the bottom supports to the front guard, not just to the bottom acrylic plate.</p>
+
+<h3 id="pla-back-guard">PLA Back Guard</h3>
+
+<figure class=""><a href="/pie-2026/project-underdog/assets/design_process/mechanical/PIE_CAD_BackGuard.png" class="image-popup" title="Final Back Guard Design
+"><img src="/pie-2026/project-underdog/assets/design_process/mechanical/PIE_CAD_BackGuard.png" alt="Final Back Guard Design" /></a><figcaption>
+      Final Back Guard Design
+
+    </figcaption></figure>
+
+<p>Overall this is probably the simplest of the guards as there are no additional components it had to secure. It has the same shaft blockers as the front guard, sized differently of course as they do not need to account for the spacing of the camera, and likewise it has the same bearing hole and connector to the top acrylic and supports as the front guard, except that here there are two bolts to connect the top supports. Likewise the back guard has the same acrylic plate attachment, captive nuts, and general assembly process as all of the guards. A cutout was also made in the bottom face of the part to make room for the bolt for the electrical components in the back of the robot. The Hole in the middle of the part was primarily made for lightweighting and PLA usage reduction but also serves as an access point for electrical maintenance and ease of assembly.</p>
+
+<figure class=""><a href="/pie-2026/project-underdog/assets/design_process/mechanical/PIE_CAD_OldBackGuard(s).png" class="image-popup" title="Sprint 2 Back Guards
+"><img src="/pie-2026/project-underdog/assets/design_process/mechanical/PIE_CAD_OldBackGuard(s).png" alt="Sprint 2 Back Guards" /></a><figcaption>
+      Sprint 2 Back Guards
+
+    </figcaption></figure>
+
+<p>As is visible in the above image, our initial design for the back of the robot had the back guard as two separate components, this was initially done to provide increased access to the interior of the robot but was changed for two main reasons. First of all it was less structurally stable: as we were unable to attach the top acrylic in sprint 2 the decreased connection from both parts to the bottom acrylic made the whole back of the robot more flimsy and destabilized the hip connectors for the legs. Following this change, in order to maintain maintenance access to the inside of the robot, we added the central cutout visible in the final design. Second the sprint 2 design’s connection to the top supports was insufficient and not properly sized for the bolts we ended up using.</p>
+
+<h3 id="pla-top-supports">PLA Top Supports</h3>
+
+<figure class=""><a href="/pie-2026/project-underdog/assets/design_process/mechanical/PIE_CAD_TopSupports.png" class="image-popup" title="Final Design for the Top Supports with the Guards and Top Acrylic Partially Visible
+"><img src="/pie-2026/project-underdog/assets/design_process/mechanical/PIE_CAD_TopSupports.png" alt="Final Design for the Top Supports with the Guards and Top Acrylic Partially Visible" /></a><figcaption>
+      Final Design for the Top Supports with the Guards and Top Acrylic Partially Visible
+
+    </figcaption></figure>
+
+<p>The top supports ended up being an overall fairly simple component: as their only two functions are to increase the stability of the robot while taking the strain off the more fragile acrylic, and securing the middle fan in place with enough space so it does not conflict with the Jetson Nano below it. Additionally as the top-back support crosses over the area of the back fan, it was designed with a slot in the center such as to not conflict with the cutouts in the top acrylic that allow air to pass to the back fan. As there were no other major components to keep in mind when designing the shape of the supports they are mostly just straight rectangles and cross directly over the center of the robot to maximize connectivity. The gap in the middle of the middle support which holds the fans was additionally designed such that the middle fan be installed into the middle support prior to the middle support being fastened to the body. While this added an unfortunate order of operations to the assembly process, it was deemed to be the simplest solution.</p>
+
+<figure class=""><a href="/pie-2026/project-underdog/assets/design_process/mechanical/PIE_CAD_OldTopSupports.png" class="image-popup" title="Sprint 2 Top Supports with Guards and Top Acrylic Partially Visible
+"><img src="/pie-2026/project-underdog/assets/design_process/mechanical/PIE_CAD_OldTopSupports.png" alt="Sprint 2 Top Supports with Guards and Top Acrylic Partially Visible" /></a><figcaption>
+      Sprint 2 Top Supports with Guards and Top Acrylic Partially Visible
+
+    </figcaption></figure>
+
+<p>There were several changes to these parts prior to the final design however the overall structure of the supports stayed largely constant. First of all the gap on the sides of the middle support and in the middle of the front support were both removed for structural purposes, while the connection points between the middle support and the front and back supports were changed to have the bolts screw in sideways instead of vertically both allow the parts to print with minimal supports and to ease the assembly process by allowing them to be detached without having to reach into the interior of the robot. Likewise the connection points between the front support and the front guard and between the back support and the back guard were both changed to be level with the acrylic such that those parts could print with less supports.</p>
+
+<h3 id="pla-bottom-supports-and-battery-casing">PLA Bottom Supports and Battery Casing</h3>
+
+<figure class=""><a href="/pie-2026/project-underdog/assets/design_process/mechanical/PIE_CAD_BottomSupports.png" class="image-popup" title="Final Design for the Bottom Supports with the Guards and Acrylic Partially Visible
+"><img src="/pie-2026/project-underdog/assets/design_process/mechanical/PIE_CAD_BottomSupports.png" alt="Final Design for the Bottom Supports with the Guards and Acrylic Partially Visible" /></a><figcaption>
+      Final Design for the Bottom Supports with the Guards and Acrylic Partially Visible
+
+    </figcaption></figure>
+
+<p>Unlike the top supports, the supports on the bottom of the robot had a lot more factors influencing their design. Firstly the battery had to be secured to the bottom of the robot, ideally in a manner that would allow it to both be easily replaced and adjusted for balancing purposes; and second as these supports would be attached to the bottom acrylic they would have to avoid conflicting with any of the bolts to secure the internal electrical components in place. Thus all of the supports here have much less contact area with the acrylic sheet to minimize complexity. The battery casing was put in the center, both for weighting purposes and as that is the area with the fewest bolts as it is directly under the Jetson and servo controller. It was also designed with a clamp such that once installed the battery could be securely held in place in multiple different configurations. All of the supports on the side were simplified and moved to the edges primarily to minimize conflict with the electrical components but also to take the strain off the edges of the bottom acrylic sheet. Additionally all of the connection points between the supports, battery casing, and guards, were designed such that the parts completely overlap, thus simplifying both assembly and reducing PLA use in printing.</p>
+
+<figure class=""><a href="/pie-2026/project-underdog/assets/design_process/mechanical/PIE_CAD_OldBottomSupports.png" class="image-popup" title="Sprint 2 Bottom Supports with Guards and Acrylic Partially Visible
+"><img src="/pie-2026/project-underdog/assets/design_process/mechanical/PIE_CAD_OldBottomSupports.png" alt="Sprint 2 Bottom Supports with Guards and Acrylic Partially Visible" /></a><figcaption>
+      Sprint 2 Bottom Supports with Guards and Acrylic Partially Visible
+
+    </figcaption></figure>
+
+<p>These parts probably had the most significant revamp prior to final fabrication. Firstly the design of the battery casing was completely redone as the sprint 2 version, while still technically adjustable, was a pain to work with, as all 4 bolts had to be taken off to adjust it, and it had to be printed with significant supports due to the geometry. Once we had the idea to hold the casing in place while allowing the battery to be adjusted within it, a lot of our problems became more manageable and we were able to secure the casing to the side guards further increasing the stability of the robot. As for the corner supports the design was kept somewhat similar in terms of attachment points but was otherwise completely redesigned. First of all the sprint 2 design only had either no overlap, or only a partial overlap at the connection points, which both made the parts less secure and increased PLA usage. Second all the parts were initially designed with the curved shape visible above, which was deemed unnecessarily complicated and less structurally stable, which led us to switch to the rectangular design.</p>
+
+<h2 id="the-legs">The Legs</h2>
+
+<figure class=""><a href="/pie-2026/project-underdog/assets/design_process/mechanical/Leg_Exploded_View.png" class="image-popup"><img src="/pie-2026/project-underdog/assets/design_process/mechanical/Leg_Exploded_View.png" alt="Exploded view of leg design" /></a></figure>
+
+<figure class=""><a href="/pie-2026/project-underdog/assets/design_process/mechanical/Leg_Labelled.png" class="image-popup"><img src="/pie-2026/project-underdog/assets/design_process/mechanical/Leg_Labelled.png" alt="Labelled view of leg design" /></a></figure>
+
+<h3 id="overview">Overview</h3>
+
+<p>The goal of the legs is to be able to collectively support the weight of the robot. They need to connect with the servos well and follow their motions accurately in order for the dog to walk. The main details of the leg are as follows below:</p>
+
+<ul>
+  <li>3 Degrees of Freedom–capable of single axis rotation around elbow and dual axis rotation about the shoulder
+    <ul>
+      <li>Elbow capable of pitch and shoulder capable of both pitch and roll</li>
+    </ul>
+  </li>
+  <li>Both servos for leg pitch are confined together, all servos are contained within the body</li>
+  <li>Made mostly out of 3D printed PLA (white), with two acrylic bar linkages (black)</li>
+  <li>3 bushings, 2 bearings, and otherwise PLA joints (purple) are used</li>
+</ul>
+
+<h3 id="servo-housing">Servo Housing</h3>
+
+<figure class="half ">
+  
+    
+      <a href="/pie-2026/project-underdog/assets/design_process/mechanical/Leg_Servo_Housing.png">
+          <img src="/pie-2026/project-underdog/assets/design_process/mechanical/Leg_Servo_Housing.png" alt="Servo housing components" />
+      </a>
+    
+  
+    
+      <a href="/pie-2026/project-underdog/assets/design_process/mechanical/Leg_Servo_Housing_Asem.png">
+          <img src="/pie-2026/project-underdog/assets/design_process/mechanical/Leg_Servo_Housing_Asem.png" alt="Servo housing assembly" />
+      </a>
+    
+  
+  
+    <figcaption>Servo housing images
+</figcaption>
+  
+</figure>
+
+<p>The servo housing holds both servos associated with pitch. The top servo controls the rotation at the dog’s shoulder, and the bottom controls the rotation at the dog’s elbow. One of its sides–the right side in this case–connects directly to another servo, associated with roll, that rotates the whole housing to allow the dog’s shoulders to rotate with respect to two axes. The opposite side connects to a metal rod, which connects to a bearing within the dog’s body to allow the servo housing to rotate smoothly. <br />
+The whole servo housing is actually two pieces which fit together with bolts, as otherwise it would be impossible to put it together with the servos. The servos themselves are held in place by four bolts directly through the housing. The part is printed entirely out of PLA.</p>
+
+<h3 id="upper-arm">Upper Arm</h3>
+
+<figure class="half ">
+  
+    
+      <a href="/pie-2026/project-underdog/assets/design_process/mechanical/Leg_Upper_Arm_up.png">
+          <img src="/pie-2026/project-underdog/assets/design_process/mechanical/Leg_Upper_Arm_up.png" alt="Upper arm assembly" />
+      </a>
+    
+  
+    
+      <a href="/pie-2026/project-underdog/assets/design_process/mechanical/Leg_Upper_Arm_tilt.png">
+          <img src="/pie-2026/project-underdog/assets/design_process/mechanical/Leg_Upper_Arm_tilt.png" alt="Upper arm assembly from a side angle" />
+      </a>
+    
+  
+  
+    <figcaption>Upper arm images
+</figcaption>
+  
+</figure>
+
+<p>The upper arm connects directly to the top servo in the servo housing via two bolts. The “joint”, shown in purple, attaches directly to it and keeps in place a bearing underneath it. The joint’s connection to the upper arm keeps it from rotating, so the bearing is the only part around which the linkage segment connector can rotate. <br />
+The circle at the bottom–or left, in the pictures–of the upper arm attaches directly into the forearm via a bearing that fits into it. <br />
+Originally, the upper arm was two separate PLA parts connected by a round metal shaft in the middle. However, the round metal shaft created weakness with twisting, so we tried metal hexagonal shafts. The hexagonal shafts didn’t twist but made another issue apparent–the connection between metal and PLA left too much wiggle room and was too loose. The way to prevent this would be to nearly cover the shafts with PLA to keep them from moving, but at that point we realized that we might as well make the connection one whole PLA part. This worked very nicely and is what we settled on for the end result.</p>
+
+<h3 id="forearm-and-feet">Forearm and Feet</h3>
+
+<figure class="half ">
+  
+    
+      <a href="/pie-2026/project-underdog/assets/design_process/mechanical/Leg_Forearm_Exploded_View.png">
+          <img src="/pie-2026/project-underdog/assets/design_process/mechanical/Leg_Forearm_Exploded_View.png" alt="Forearm assembly exploded view" />
+      </a>
+    
+  
+    
+      <a href="/pie-2026/project-underdog/assets/design_process/mechanical/Leg_Forearm_Asem.png">
+          <img src="/pie-2026/project-underdog/assets/design_process/mechanical/Leg_Forearm_Asem.png" alt="Forearm assembly" />
+      </a>
+    
+  
+  
+    <figcaption>Forearm and feet images
+</figcaption>
+  
+</figure>
+
+<p>The forearm connects the upper arm to the feet and also contains the “elbow” joint. The elbow joint connection is shown in the second picture, with its purple joint connector. The joint connector goes through a bearing in the upper arm, which slots into the gap in the forearm. The feet are detachable to allow for easy customization and are screwed in via guiding holes in the PLA. <br />
+The hole at the end of the forearm–the far right hole in the pictures–connects to an acrylic linkage which eventually connects to the bottom servo in the servo housing, allowing it to control the forearm’s elbow rotation.</p>
+
+<h3 id="linkage-segment-connector">Linkage Segment Connector</h3>
+
+<figure class="third ">
+  
+    
+      <a href="/pie-2026/project-underdog/assets/design_process/mechanical/Leg_Linkage_Front.png">
+          <img src="/pie-2026/project-underdog/assets/design_process/mechanical/Leg_Linkage_Front.png" alt="Linkage segment connector assembly front view" />
+      </a>
+    
+  
+    
+      <a href="/pie-2026/project-underdog/assets/design_process/mechanical/Leg_Linkage_Side.png">
+          <img src="/pie-2026/project-underdog/assets/design_process/mechanical/Leg_Linkage_Side.png" alt="Linkage segment connector assembly from a side angle" />
+      </a>
+    
+  
+    
+      <a href="/pie-2026/project-underdog/assets/design_process/mechanical/Leg_Linkage_Link.png">
+          <img src="/pie-2026/project-underdog/assets/design_process/mechanical/Leg_Linkage_Link.png" alt="Linkage piece" />
+      </a>
+    
+  
+  
+    <figcaption>Linkage segment connector images
+</figcaption>
+  
+</figure>
+
+<p>The linkage segment connector connects the bottom servo in the servo housing to the elbow joint. It consists of two PLA parts, four acrylic pieces, and two joints connected to the rest of it via copper bushings. <br />
+The connection to the bottom servo in the housing rotates the shorter acrylic linkage, which causes the linkage segment connector to rotate around a bearing connected to the upper arm. This pulls or pushes on the longer acrylic linkage, therefore pulling/pushing on the forearm and causing the elbow’s rotation. <br />
+Each of the acrylic parts are actually two layered pieces of acrylic. In both cases, this is done for strength. However, this is also done with the longer acrylic linkage to line it up on both sides of the forearm, allowing its force to push directly into it rather than from a single side. In earlier models, we only had a single acrylic piece, and this was a mistake as it kept it from exerting force stably along the elbow; force would be lost as the linkage pushed only a single side of the forearm, rather than both.</p>
+
+<h3 id="earlier-iterations-and-design-process">Earlier Iterations and Design Process</h3>
+
+<h4 id="first-design">First Design</h4>
+
+<figure class="half ">
+  
+    
+      <a href="/pie-2026/project-underdog/assets/design_process/mechanical/Leg_v1.png">
+          <img src="/pie-2026/project-underdog/assets/design_process/mechanical/Leg_v1.png" alt="First leg design" />
+      </a>
+    
+  
+    
+      <a href="/pie-2026/project-underdog/assets/design_process/mechanical/Leg_draft.JPEG">
+          <img src="/pie-2026/project-underdog/assets/design_process/mechanical/Leg_draft.JPEG" alt="First leg design built" />
+      </a>
+    
+  
+  
+    <figcaption>First leg design images
+</figcaption>
+  
+</figure>
+
+<p>We had a couple earlier CAD models before this, but this was our first real attempt at making a physical leg–albeit still a draft one at that. This leg was mostly meant to test if the placement of the two servos together worked in getting the kind of motion we wanted. It was successful in this matter. <br />
+After this, we proceeded with incorporating bearings, metal shafts, and more precise parts into the legs.</p>
+
+<h4 id="second-design">Second Design</h4>
+
+<figure class="half ">
+  
+    
+      <a href="/pie-2026/project-underdog/assets/design_process/mechanical/Leg_v2.png">
+          <img src="/pie-2026/project-underdog/assets/design_process/mechanical/Leg_v2.png" alt="Second leg design" />
+      </a>
+    
+  
+    
+      <a href="/pie-2026/project-underdog/assets/design_process/mechanical/Legs_disasembled.JPEG">
+          <img src="/pie-2026/project-underdog/assets/design_process/mechanical/Legs_disasembled.JPEG" alt="Second leg design built" />
+      </a>
+    
+  
+  
+    <figcaption>Second leg design images
+</figcaption>
+  
+</figure>
+
+<p>In the second design, we incorporated bushings and bearings to make the rotation more secure. We also put in metal shafts for strength and support into the legs. <br />
+While this worked for movement, this design had several flaws. The acrylic bar connecting the linkage connector to the forearm did not translate force directly along the forearm’s axis–it was offset slightly to the side. This greatly weakened the strength of the leg and also created a weakness in easily twisting. The metal shafts’ connection to the PLA parts also created a weakness in loose parts and the shafts twisting within the PLA. We tried using set screws to secure the shafts, but it didn’t work well enough to keep it from moving. <br />
+Overall, although these legs moved the way we wanted, they weren’t strong enough to hold up the dog, let alone walk. They did, however, provide much-needed information on what to improve in the design. We decided we needed to make the legs much thicker and otherwise greatly reduce twisting, which was the focus of the next couple experiments before the final design.</p>
+
+<h4 id="experiments-before-final-design">Experiments Before Final Design</h4>
+
+<figure class=""><a href="/pie-2026/project-underdog/assets/design_process/mechanical/Leg_v3.png" class="image-popup" title="Third leg design
+"><img src="/pie-2026/project-underdog/assets/design_process/mechanical/Leg_v3.png" alt="Third leg design" /></a><figcaption>
+      Third leg design
+
+    </figcaption></figure>
+
+<p>To make things stronger, we tried using two acrylic pieces instead of one, both of which would go around either side of the forearm to ensure that force was exerted directly along it. We also made the upper arm connect directly into the middle of the forearm. Both of these were successful experiments and greatly reduced twisting while increasing the overall strength of the legs. <br />
+Although we don’t have images of it, we also tried using hexagonal metal shafts instead of circular ones. This did reduce twisting, but was still quite loose. The connection between metal and PLA would always have tolerance issues. Eventually, we realized that it might be best to make the legs full PLA. When we tested this, we found it was actually stronger than using the metal shafts. This led us to go full PLA with the legs in the final design.</p>
+
+        
+      </section>
+
+      <footer class="page__meta">
+        
+        
+
+  
+
+  
+
+
+        
+
+
+
+      </footer>
+
+      
+
+      
+
+
+    </div>
+
+    
+  </article>
+
+  
+  
+</div>
+
+      
+    </div>
+
+    
+
+    <div id="footer" class="page__footer">
+      <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        
+
+
+
+<div class="page__footer-copyright">&copy; 2026 <a href="https://olincollege.github.io">Project UNDERDOG</a>. Powered by <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/jekyll-themes/minimal-mistakes/" rel="nofollow">Minimal Mistakes</a>.</div>
+
+      </footer>
+    </div>
+
+    
+
+  <script src="/pie-2026/project-underdog/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+
+
+
+  </body>
+</html>
