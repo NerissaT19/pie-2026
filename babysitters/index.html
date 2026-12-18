@@ -4,6 +4,7 @@
 	html5up.net | @ajlkn
 	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
 -->
+
 <html>
 	<head>
 		<title>Toddler Bot</title>
@@ -11,6 +12,14 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+		<style>
+  			.mdip-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin: 1rem 0; }
+  			.mdip-row img { max-width: 100%; height: auto; }
+  			.mdip-row.photos img { width: 260px; }
+  			.mdip-row img.cad { width: 420px; }
+  			.mdip-split { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-start; margin: 1rem 0; }
+  			.mdip-split table { flex: 1 1 420px; }
+		</style>
 	</head>
 	<body class="is-preload">
 		<nav></nav>
@@ -38,35 +47,68 @@
 							<p>The goal for this project was to create a robot that could draw on walls. The main objectives were to have it take in an SVG file and be able to draw it on the board and be able to use multiple marker colors. To do this we worked to break down SVG images, determine the location of the robot in comparison to the whiteboard using math and encoders, and design a drum mechanism to switch marker colors. All these pieces come together to make a robot that can draw a variety of images on the board using different color markers.</p>
 						</div>
 						<div class="col-6 col-12-medium imp-medium">
-							<span class="image fit"><img src="images/pic01.jpg" alt="" /></span>
+							<iframe src="robot.html" title="Interactive Toddler Bot drawing on a whiteboard"
+        					style="width:100%; aspect-ratio:4/3; border:0; border-radius:8px;"
+        					loading="lazy"></iframe>
+							<p>Move your mouse over the board to drive Toddler Bot. Pick a marker color, or hold space to lift the marker.</p>
+						</div>
+						<div class="row gtr-150">
+							<video style="display: block; margin-left: 15%; width: 80%; height: auto;" controls>
+  							<source src="images/snowmanDraw.mp4" type="video/mp4">
+							</video>
+						</div>
+						<div class="mdip-row photos">
+  							<img src="images/pie.jpeg">
+							<img src="images/dreidel.jpeg">
+							<img src="images/snowman.jpeg">
+							<img src="images/team.jpeg" width="50%">
 						</div>
 					</div>
 				</div>
 			</section>
 
 		<!-- Two -->
-			<section id="two" class="main style2">
+			<section id="two" class="main style2 special">
 				<div class="container">
+					<header class="major">
+						<h2>Meet the Babysitters</h2>
+					</header>
 					<div class="row gtr-150">
-						<div class="col-6 col-12-medium">
-							<ul class="major-icons">
-								<li><span class="icon solid style1 major fa-code"></span></li>
-								<li><span class="icon solid style2 major fa-bolt"></span></li>
-								<li><span class="icon solid style3 major fa-camera-retro"></span></li>
-								<li><span class="icon solid style4 major fa-cog"></span></li>
-								<li><span class="icon solid style5 major fa-desktop"></span></li>
-								<li><span class="icon solid style6 major fa-calendar"></span></li>
-							</ul>
+						
+						<div class="col-4 col-6-medium col-12-small">
+							<span class = "image fit">
+								<img src = "images/ben_toddler.JPEG" alt = "Ben Meyer">
+							</span>
+							<h3>Ben Meyer</h3>
+							<p>Ben worked on the software for the robot. He did the math to figure out how to predict the Toddler Bot's position based on sensor readings and wrote the code to get it moving reliably around the whiteboard. He also outlined the website file structure.</p>
 						</div>
-						<div class="col-6 col-12-medium">
-							<header class="major">
-								<h2>The Design Process</h2>
-							</header>
-							<p>We chose to make at least three prototypes of our design to optimize the design and test out ideas we had to improve the design as we went, learning things to improve.
-	Our first prototype was a proof of concept. We created a wooden box with a singular maker inside and attached it with strings and magnets to the board. From this prototype we found that the weight of the box and where the two strings were attached caused the box to lean away from the board which caused the marker not to touch the board. This was an issue that we came together as a group to solve. Some ideas we had were adding an extra string, having the motors that move the main box around be on the corners of the board, changing where the strings are attached, and having something small always in contact with the board to make the distance from the board more predictable.
-	The next design we focused on basic functionality, prioritizing the balancing of the box so that a marker could touch the board. We also prioritized testing the motors at the corner of the board to move the box so we could figure out if the math for box location and movement worked as expected. We chose to use 3D printer extruder motors to feed the wire at the corners of the board to stay within budget. Additionally, this made it so the team did not have to design a separate mechanism to hold and move the wire, simply modifying the motors instead. At the same time we were working with this prototype we were also developing a method to process SVG files and create a display in pygame to ensure they were processed correctly. We also worked to create the first two prototypes of the marker changing drum and the cam to deploy the markers. With all of these tasks happening in parallel, we were able to enter the next step of the design phase better prepared to integrate. For the drum mechanism between prototypes we added a way to track rotation, a limit switch. We also added more support to the structure, and a way to attach the wire in an adjustable fashion to account for finding the center of gravity. We also added in a caster wheel in the center of the drum to maintain a consistent distance from the board.
-	Finally, we moved onto our final design tying all the pieces together to create a functioning robot. For this design a lot of focus went to wire management to ensure the wires did not get in the way of the robot functionality. We choose to route them at the top of the board and bring them together to keep everything neat and out of the way. For the final design we decided to scale back our goals of making a device that could attach to any wall and use any kind of marker/pencil/pen. We decided to do this because the attachment to the board took a while to develop well and we did not want to start from scratch having to devise a way to hold up the weight of the device without damaging a wall or other kind of surface. In order to stay within budget and stick to our timelines we decided that having multicolored whiteboard drawings would be our revised design goal. This will be continued to reflect what the final design turns out to look like.
-</p>
+						<div class="col-4 col-6-medium col-12-small">
+							<span class = "image fit">
+								<img src = "images/liam_headshot.JPG" alt = "Liam Brennan">
+							</span>
+							<h3>Liam Brennan</h3>
+							<p>Liam designed and created the motor attachments at the top corners of the board. He worked hard to get the 3D print extruder motors working and develop a way to track the angle of the wire to triangulate drum location.</p>
+						</div>
+						<div class="col-4 col-6-medium col-12-small">
+							<span class = "image fit">
+								<img src = "images/abby_headshot.jpeg" alt = "Abby Law">
+							</span>
+							<h3>Abby Law</h3>
+							<p>Abby worked on the electrical system and created the electronics component box, making a way to organize the wires. Additionally, she worked to organize the team and stepped up to ensure tasks were completed on schedule.</p>
+						</div>
+						<div class="col-4 col-6-medium col-12-small">
+							<span class = "image fit">
+								<img src = "images/Rose_headshot.PNG" alt = "Rose Dampier">
+							</span>
+							<h3>Rose Dampier</h3>
+							<p>Rose focused on the mechanical design and manufacturing for the marker drum. She worked on troubleshooting the mechanism and creating rapid prototypes to test functionality. She also drew and processed SVG files to demo.</p>
+						</div>
+						<div class="col-4 col-6-medium col-12-small">
+							<span class = "image fit">
+								<img src = "images/maria_toddler.JPEG" alt = "Maria Zacharia">
+							</span>
+							<h3>Maria Zacharia</h3>
+							<p>Maria worked to create the code to breakdown svg files so that the robot could draw them.</p>
 						</div>
 					</div>
 				</div>
@@ -76,12 +118,12 @@
 			<section id="three" class="main style1 special">
 				<div class="container">
 					<header class="major">
-						<h2>Learn about our components</h2>
+						<h2>Project Breakdown</h2>
 					</header>
 					<p>Read about the design of the electrical, mechanical, and software systems in the Toddler Bot.</p>
 					<div class="row gtr-150">
 						<div class="col-4 col-12-medium">
-							<span class="image fit"><img src="images/electrical_diagram.jpg" alt=""></span>
+							<span class="image fit"><img src="images/electrical_diagram_updated.png" alt=""></span>
 							<h3>Electrical Design</h3>
 							<p>Read about the Toddler Bot's many sensors, motors, servos, power distribution, and the transfer of information around the larger system.</p>
 							<ul class="actions special">

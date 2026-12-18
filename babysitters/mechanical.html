@@ -1,12 +1,145 @@
-<!DOCTYPE HTML>
-<html>
-    <head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marker Drum Iteration Process</title>
+<title>Mechanical</title>
+<link rel="stylesheet" href="assets/css/main.css" />
+<style>
+  .mdip-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin: 1rem 0; }
+  .mdip-row img { max-width: 100%; height: auto; }
+  .mdip-row.photos img { width: 260px; }
+  .mdip-row img.cad { width: 420px; }
+  .mdip-split { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-start; margin: 1rem 0; }
+  .mdip-split table { flex: 1 1 420px; }
+</style>
+</head>
 
-    </head>
-    <body>
-        <p>NOT SET UP YET!</p>
-        <a href="./index.html">Return to Homepage</a>
-        <br>
-        <img src="images/mechanical_diagram.png" width="70%">
-    </body>
+<body class="is-preload">
+    <nav></nav>
+		<!-- Header -->
+			<section id="header">
+				<div class="inner">
+					<img src="images/Pie_Logo.png" alt="Description" style="width: 350px; height: auto;">
+					<h1>Read about our <strong>Mechanical Design Process</strong></h1>
+					<p>Our thought process through design and iteration of our subsystems.</p>
+					<ul class="actions special">
+						<li><a href="#three" class="button scrolly">View</a></li>
+					</ul>
+				</div>
+			</section>
+
+<section id="three" class="main style2 special">
+<div class="container">
+<h1>Marker Drum Iteration Process</h1>
+
+<p>Mechanically to change the markers and deploy them we decided on two mechanisms. After a lot of brainstorming on the whiteboard we landed on a cam to deploy a single marker at a time, directly driven by a servo, and a drum with several markers driven by a continuous servo to change between markers. In order to easily get markers in and out of the robot we designed marker sleeves that fit into the drum. To get this system to be smooth it took four iterations.</p>
+
+<div style="text-align: center;">
+  <img src="images/drawing.jpeg" alt="Whiteboard sketch of the drawing robot" width="300">
+</div>
+
+<p>The first prototype acted more as a testing rig. We wanted to get the drum and the cam spinning, something we could program in arduino. With this prototype we found that it would be best to have a continuous motor on the drum, which meant finding a way to support the drum while not blocking the front. We also found that things needed more support, such as the drum and motors.</p>
+
+<div class="mdip-row photos">
+  <img src="images/drum_ideation.jpeg" alt="Marker sleeve idea">
+  <img src="images/test_rig_cad.png" alt="Prototype 1 with a marker sleeve">
+  <img src="images/test_rig_1.jpeg" alt="Prototype 1">
+  <img src="images/test_rig_2.jpeg" alt="Prototype 1, cam side">
+</div>
+
+<p>In the second prototype we implemented these changes and also improved the geometry. Another feature that was added were holes at the center of gravity for the wires to connect to. We learned this did not work as expected, so for the final prototype we devised a way to attach the wire to bearings so that the attachment point could rotate, allowing the device to align better with its predicted mathematical location. For the next prototype we also added a caster wheel in the center of the drum to touch the board at all times while not erasing previous lines.</p>
+
+<div class="mdip-row photos">
+  <img src="images/proto_2.jpeg" alt="Prototype 2">
+  <img src="images/proto_2_1.jpeg" alt="Prototype 2, second angle">
+</div>
+</div>
+</section>
+
+<section id = "four" class="main style1">
+<div class="container">
+<h2>Final Iteration</h2>
+<div class="mdip-row photos">
+  <img class="cad" src="images/proto_3_CAD.png" alt="CAD of prototype 2">
+  <img src="images/proto_3.jpeg" alt="Final prototype">
+  <img src="images/proto_3_1.jpeg" alt="Final prototype, close-up">
+</div>
+
+<p>What we initially hoped would be our final prototype, when tested, had friction somewhere in the system that made the drum rotate inconsistently halfway around. We fixed this by implementing a lot of small changes since we couldn't isolate just one issue.</p>
+
+<div class="mdip-split">
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr><th scope="col">Change</th><th scope="col">Reason for change</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Supporting the continuous servo gear on both sides by adding a hub and metal shaft</td><td>Ensure gear engagement and rigidity</td></tr>
+      <tr><td>Making the small gear thicker and changing the gear ratio to be 5:1 instead of 5.5:1</td><td>To increase speed slightly and increase the engagement of the gears</td></tr>
+      <tr><td>Increasing the thickness of the wood to ¼” for all possible parts of the box</td><td>To decrease flexing</td></tr>
+      <tr><td>Creating a three 3D printed braces to hold the box together</td><td>To decrease flexing while still allowing for easy disassembly and access to components</td></tr>
+      <tr><td>Increasing the height of the support wall by the continuous servo</td><td>To increase structural rigidity by the continuous motor</td></tr>
+      <tr><td>Decreasing the circular wooden holders of the drum from 2 to 1</td><td>To decrease friction and tolerance stack up</td></tr>
+      <tr><td>Adding frictionless tape around the drum where the support was</td><td>To decrease friction and allow for the drum to spin more freely</td></tr>
+      <tr><td>Increase spacing between components in the casing</td><td>To avoid any interferences between parts that could be in the system</td></tr>
+    </tbody>
+  </table>
+</div>
+  <div class="mdip-row photos">
+    <img src="images/drum_final_CAD.png" alt="CAD of the final prototype">
+    <img src="images/proto_final.jpeg" alt="Photo of the final prototype">
+  </div>
+<div>
+  <img src="images/drum_exploded.png" width="70%">
+</div>
+
+<p>After manufacturing the final prototype we realized we still had to work on the center of gravity. To fix it we tried adding a counter weight to the front by the caster wheel and moved the attachment to the wires farther back. This pushed the center of gravity too far forward, so after adjusting and removing the counterweight we found that we were able to consistently get the marker to touch the board when deployed. The final prototype has a lot of improvements that can still be made, but it works as we we set out for it too. If we had more time to continue improving we would go back to the marker sleeve design. It took us 10 minutes to put in all 5 markers in order to demo because each marker required two bolts. Improving the process would save set up time and make demo smoother. Additionally the original idea behind the marker sleeves was so that we could have different sizes and shapes of markers, designing different ajustable sleeves would achieve this goal in the future.</p>
+<div class="mdip-row photos">
+    <img src="images/final_drum_1.jpeg" alt="Final prototype pictures">
+    <img src="images/final_drum_2.jpeg">
+    <img src="images/final_drum_3.jpeg">
+    <img src="images/final_drum_4.jpeg">
+  </div>
+</div>
+</section>
+
+<section class = "main style2">
+<div class="container">
+<h1>Corner Motors Iteration Process</h1>
+<p>The corner motors feed wire to the marker drum using repurposed 3D print extruder motors. They track the angle of the wire with encoders to determine the location of the marker drum on the board. They attach to the board with a bent piece of aluminum L-extrusion that slides behind the whiteboard holding the motors securely in the corners.</p>
+<img src="images/motor_exploded.png" width="400">
+<p>When running tests we found that the cables vibrated a lot as the carriage moved which caused errors in our tracking system, we tried to dampen this mechanically by stacking o-rings on the shaft of the encoder but struggled to find a balance that dampened the vibrations without causing enough friction to cause the encoder measurements to fall behind the actual position. We pivoted to fixing this issue with software instead of hardware.<br></p>
+<p>We 3D printed the arms that connects the encoders to the wire out of nylon on an SLS printer, they are designed to only use flex to help them grab the cable. As we were unsure how tightly we wanted to grab the cable we printed multiple versions with different arm thicknesses and angles to find the one that worked best for us.</p>
+<img src="images/encoder_arms.jpg" width="55%">
+<p>At first we planned to measure the angle of the cables from the carriage, this initially seemed logical as we wanted to consolidate the electronics, our first motor mount was smaller and fully 3D printed as we had not realized how much tension there would be in the strings when the carriage moved higher up on the board, because of this we later chose to strengthen them.</p>
+<img src="images/winch_v1_explosion.png" width="500">
+</div>
+</section>
+<section class = "main style1">
+  <div class="container">
+    <h1>Mechanical System Diagram</h1>
+    <img src="images/Mech_systems_diagram.png" width="1000">
+  </div>
+</section>
+
+<!-- Footer -->
+			<section id="footer">
+				<ul class="icons">
+					<li><a href="#" class="icon brands alt fa-github"><span class="label">GitHub</span></a></li>
+				</ul>
+				<ul class="copyright">
+					<li>&copy; Babysitters 2026</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+				</ul>
+			</section>
+
+<script src="assets/js/jquery.min.js"></script>
+<script src="assets/js/jquery.scrolly.min.js"></script>
+<script src="assets/js/browser.min.js"></script>
+<script src="assets/js/breakpoints.min.js"></script>
+<script src="assets/js/util.js"></script>
+<script src="assets/js/budget.js"></script>
+<script src="assets/js/navSetup.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
 </html>

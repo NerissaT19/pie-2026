@@ -2823,15 +2823,17 @@ input, select, textarea {
 		}
 
 		.main.style2 {
-			background-color: #333;
-			color: rgba(255, 255, 255, 0.75);
+			background-color: #f9f6f9;
+			color: #fbf4fbdf;
 			background-attachment: fixed,							fixed;
-			background-image: url("images/overlay1.png"), url("../../images/header.jpg");
-			background-size: auto,							cover;
+			background-image: url(images/overlay1.png), 
+        	linear-gradient(#e48de5, #da88dc), 
+        	url(../../images/header.jpg);
+    		background-size: auto, cover, cover;
 		}
 
 			.main.style2 a {
-				border-bottom-color: rgba(255, 255, 255, 0.5);
+				border-bottom-color: rgba(255, 255, 255, 1);
 			}
 
 				.main.style2 a:hover {
@@ -3114,7 +3116,7 @@ input, select, textarea {
 		background-color: #4686a0;
 		color: rgba(255, 255, 255, 0.75);
 		background-attachment: fixed,							fixed,							fixed;
-		background-image: url("images/overlay2.png"), url("images/overlay4.svg"), linear-gradient(45deg, #4361c2, #4fa49a 50%, #9dc66b 95%);
+		background-image: url("images/overlay2.png"), url("images/overlay4.svg"), linear-gradient(45deg, #d38de5, #9b5aa4 50%, #5f346f 95%);
 		background-position: top left,						center center,					center center;
 		background-size: auto,							cover,							cover;
 		text-align: center;
@@ -3521,4 +3523,8 @@ input, select, textarea {
 		height: 70px;
 		color: black;
 		font-weight: bold;
+	}
+
+	#two .row:last-child {
+    justify-content: center;
 	}

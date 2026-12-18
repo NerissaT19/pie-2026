@@ -1,12 +1,145 @@
 <!DOCTYPE HTML>
 <html>
     <head>
+		<title>Software</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+	</head>
+	<body class="is-preload">
+		<nav></nav>
+		<!-- Header -->
+			<section id="header">
+				<div class="inner">
+					<img src="images/Pie_Logo.png" alt="Description" style="width: 350px; height: auto;">
+					<h1>Learn about our <strong>Software Design</strong><br></h1>
+					<p>How our programs run and work.</p>
+					<ul class="actions special">
+						<li><a href="#one" class="button scrolly">View</a></li>
+					</ul>
+				</div>
+			</section>
 
-    </head>
-    <body>
-        <p>NOT SET UP YET!</p>
-        <a href="./index.html">Return to Homepage</a>
-        <br>
-        <img src="images/software_diagram.jpg" width="70%">
+		<!-- DIAGRAM AND OVERVIEW -->
+        <section id="one" class="main style1">
+            <div class="container">
+                <h2>Overview</h2>
+                <img src="images/software_diagram.jpg" width="70%">
+				<p>The ultimate goal is to convert an image to a drawing on a whiteboard. This consists of converting an image to a list of points, estimating its current position using data from our sensors, figuring out how to get to the next point, and using our motors to get us there.</p>
+				<p><a href="https://github.com/olincollege/Toddler-Bot-PIE">Look at our code here!</a> The dependencies are as follows:</p>
+				<ul>
+					<li>numpy</li>
+					<li>pandas</li>
+					<li>gpiozero</li>
+					<li>RPi.GPIO</li>
+					<li>RpiMotorLib</li>
+					<li>smbus2</li>
+					<li>board</li>
+					<li>adafruit_lsm6ds</li>
+					<li>svg.py (only if not using the pre-processed svgs)</li>
+					<li>svg.path (only if not using the pre-processed svgs)</li>
+					<li>matplotlib (only for testing/debugging)</li>
+				</ul>
+            </div>
+        </section>
+
+		<!-- IMAGE PROCESSING -->
+			<section id="one" class="main style2">
+				<div class="container">
+					<h2>Image Processing</h2>
+					<img src="./images/dreidel.svg", height="200px">
+					<p>Let's say we want to draw this dreidel. In order for the Toddler Bot to draw it, we would first need to convert the image into a set of points that the bot can move between. We decided to use SVG files because, instead of storing an image as a set of pixels, they store the image as a set of linear paths. This allows us to directly extract the lines and curves that we want the bot to draw.</p>
+
+					<h3>Path Discretization</h3>
+					<img src="./images/svg_points.png", width="400px">
+					<p class= "description"> Since the paths in an SVG are continous, we need to break them up into individual points. However, we want more points along a longer path than along a shorter path. Thus, we use the length of each path segment and a specified density of points to calculate how many points we need.</p>
+
+					<p>\[N =\max(2,\lfloor L\rho \rfloor) \]</p>
+
+					<p> Where \(L\) is the length of the path segment and \(\rho\) is the density of points. We can then evaluate the path \(N\) different parameter values between 0 and 1 to determine the coordinates of each point.</p>
+					<p>\[ t_i = \frac{i}{N-1} \]</p>
+					<p>By increasing the density, we can generate points that are closer together. This is particularly useful for our movement calculations, since we assume that the tilt angle of the bot does not change significantly between consecutive points.</p>
+
+					<h3>Scaling and Positioning</h3>
+					<p>We also want to be able to change the size of the image and where it is drawn on the whiteboard without having to modify the original SVG. To do this, we apply an offset and a scaling factor to each of the points we generate.</p>
+					
+					<p>\[ x' = s(x + o_x) \]</p>
+					<p>\[ y' = s(y + o_y) \]</p>
+
+					<p>Where \(s\) is the scaling factor and \(o_x\) and \(o_y\) are the horizontal and vertical offsets.</p>
+					<h3>Stroke Segments</h3>
+					<p>When drawing an image, there are often times when we need to lift the marker and move it to another position before continuing to draw. If we stored all of the points in a single list, we would not know when the marker needs to be lifted.</p>
+					<p>SVG files contain Move commands, which indicate when to move to a new position drawing. We use these commands to separate the points into different lists, where each list represents a continuous stroke. This allows us to distinguish between the movements where the bot should be drawing and the movements where it should just be repositioning itself.</p>
+					<p>For the purposes of demonstrating strokes, we switched to a new color for every separate stroke.  You can see this in the above plot, where the points of each individual stroke have a different color.</p>
+				</div>
+			</section>
+		
+		<!-- MOVEMENT -->
+			<section id = "four" class="main style1">
+				<div class="container">
+					<h2>Sensors, Motors, and Movement</h2>
+
+					<img src="./images/snowman_whiteboard.JPEG", width="50%">
+					<p>The Toddler Bot is held by two cables, each one through a stepper motor on an upper corner of the whiteboard. The stepper motors can pull or release the cables, moving the bot around the whiteboard, to a particular position. In order to trace a set of lines, we need to calculate the current lengths of the cables, and the required cable lengths to get to the next position.</p>
+
+					<h3>Localization</h3>
+
+					<img src="./images/sensor_diagram.JPEG", width="40%">
+
+					<p>The Toddler bot itself is equipped with three sensors: an IMU to read the current tilt angle \( \phi \), an encoder to read the current angle of the left cable \( \theta_l \), and an encoder to read the entire of the right cable \( \theta_r \). Using the three measurements as well as some constants of the system (distance between motors \(x_{end}\), distance between winches \(w\), etc), we can use a linear system of equations to determine the current cable lengths \(S_l\) and \(S_r\).</p>
+					<p>\(-S_l\sin(\theta_l)+S_r\sin(\theta_r)=w\sin(\phi)\\
+						S_l\cos(\theta_l)+S_r\cos(\theta_r)=x_{end}-w\cos(\phi)\\\\
+						\begin{bmatrix}-\sin(\theta_l) & \sin(\theta_r) \cr \cos(\theta_l) & \cos(\theta_r)\end{bmatrix}\begin{bmatrix}S_l \cr S_r\end{bmatrix}=\begin{bmatrix}w\sin(\phi) \cr x_{end}-w\cos(\phi)\end{bmatrix}\)</p>
+
+					<p>We can find the least-squares solution to estimate our cable lengths. We can use this to predict the locations of the two winches on the Toddler Bot, and from there, the position of the marker itself.</p>
+
+					<em>Note: using the tilt values from the IMU created very wobbly lines, likely because of imprecise values and the frequency of measurement. Our lines were smoothest when we assumed that \(\phi=0\). We did not use the IMU in our final demonstration.</em>
+
+					<h3>Prediction</h3>
+
+					<p>Once we’ve determined the current position, we need to figure out how to get to the next position. To do this, we first need to predict the cable lengths that would put the marker in the desired next position. If we didn’t know the tilt angle, we would have to predict it with a minimization problem, which is computationally expensive and can be fairly inaccurate. However, if the next point is very close to the current point, we can assume that the tilt angle will be very similar to the current tilt angle. Thus, if we space points close to one another, we can use the current tilt angle in our calculation to determine the next cable lengths with consistent accuracy and far less computational expense.</p>
+
+					<p>We can use this assumption to calculate the next cable lengths. If we split the distance between winches \(w\) into the components to the left and right of the marker, \(w_l\) and \(w_r\), and we also note the vertical distance between each winch and the marker \(h\), we can calculate the distance between the marker and each winch as \(d_l=\sqrt{h^2+w_l^2}\) and \(d_r=\sqrt{h^2+w_r^2}\). We can also calculate the angles between each as \(a_l=\tan^{-1}(\frac{h}{w_l})\) and \(a_r=\tan^{-1}(\frac{h}{w_r})\)</p>
+
+					<p>From here, knowing our marker's current absolute coordinates \(x\) and \(y\), we can do some more trigonometry to locate the winch locations. This would normally be impossible to do with just our current location and the constants we just calculated, but because we assume the tilt angle \(\phi\) is the same as the current position, we can use that value along with \(d\) and \(a\) to determine absolute winch positions. From there, we just need to calculate the distance between the motors and the winches to get our next cable lengths.</p>
+
+					<p>The last step is to calculate the difference between our current cable lengths and our desired cable lengths. After some basic subtraction, we can give that information to the motors.</p>
+
+					<h3>Movement</h3>
+
+					<p>Our two stepper motors are on the upper left and upper right corners of the board, and can pull the cable precisely, with step sizes of roughly 0.5 mm. We convert the cable length difference from mm to steps, and we send a signal from the Raspberry Pi to the ESP32 controlling the motors, telling the motors to move. This moves the whole Toddler Bot to the next position. We can repeat this process for every individual point, giving us a full drawing, like the completed drawing below.</p>
+
+					<img src="./images/dreidel_drawing.JPEG", width="60%">
+
+					<p>You may notice that our drawing has multiple colors. The set of points the Toddler Bot follows each have three values: the x coordinate, the y coordinate, and the color. Once we reach a point, we check the desired color, and we switch the color as needed.</p>
+
+					<video width="60%" controls>
+						<source src="./images/marker_drum.mp4" type="video/mp4">
+					</video>
+
+					<p>The Toddler Bot has a marker drum, controlled by two servos. The first is a continuous servo to rotate the drum, and the second is an angular servo used to push a marker out. The system is described in more detail in the <a href="./mechanical.html">mechanical overview</a>, but in summary, as the drum rotates, it hits a limit switch every time a marker is in position. We count the number of markers that have passed by counting limit switch presses, and once we reach our desired marker, we push it out and continue drawing. We can also simply pull a marker back in if the Toddler Bot is moving to a new point.</p>
+				</div>
+			</section>
+
+        <!-- FOOTER -->
+			<section id="footer">
+				<ul class="icons">
+					<li><a href="#" class="icon brands alt fa-github"><span class="label">GitHub</span></a></li>
+				</ul>
+				<ul class="copyright">
+					<li>&copy; Babysitters 2026</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+				</ul>
+			</section>
+
+        <!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/jquery.scrolly.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/navSetup.js"></script>
+			<script src="assets/js/main.js"></script>
     </body>
 </html>
