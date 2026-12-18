@@ -1,0 +1,293 @@
+/* General layout */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #29292e;
+  background: #ffffff;
+  line-height: 1.7;
+}
+
+/* Sidebar */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 285px;
+  padding: 36px 28px;
+  background: #f5f6fa;
+  border-right: 1px solid #e5e5eb;
+  overflow-y: auto;
+}
+
+.site-title {
+  display: block;
+  color: #29292e;
+  font-size: 28px;
+  font-weight: bold;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.site-description {
+  margin: 16px 0 30px;
+  color: #666666;
+  font-size: 14px;
+}
+
+/* Navigation links */
+nav a {
+  display: block;
+  padding: 10px 0;
+  color: #6744d8;
+  text-decoration: none;
+}
+
+nav a:hover,
+nav a:focus {
+  text-decoration: underline;
+}
+
+nav a[aria-current="page"] {
+  font-weight: bold;
+}
+
+a:focus-visible {
+  outline: 2px solid #6744d8;
+  outline-offset: 4px;
+}
+
+/* Main content */
+main {
+  margin-left: 285px;
+  padding: 48px 6vw;
+  max-width: 1450px;
+}
+
+h1 {
+  margin-top: 0;
+  margin-bottom: 32px;
+  font-size: clamp(36px, 5vw, 54px);
+  line-height: 1.2;
+}
+
+h2 {
+  margin-top: 36px;
+  margin-bottom: 18px;
+  font-size: 28px;
+  line-height: 1.3;
+}
+
+p {
+  margin: 0 0 22px;
+}
+
+section {
+  margin-bottom: 40px;
+}
+
+/* Project page cards */
+.project-pages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  margin: 28px 0 48px;
+}
+
+.project-pages a {
+  display: block;
+  padding: 20px;
+  border: 1px solid #e5e5eb;
+  border-radius: 8px;
+  color: #6744d8;
+  text-decoration: none;
+}
+
+.project-pages a:hover,
+.project-pages a:focus {
+  background: #f5f6fa;
+  text-decoration: underline;
+}
+
+/* Images */
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* Footer */
+footer {
+  padding-top: 24px;
+  border-top: 1px solid #e5e5eb;
+  color: #666666;
+  font-size: 14px;
+}
+
+/* Mobile layout */
+@media (max-width: 800px) {
+  .sidebar {
+    position: static;
+    width: 100%;
+    padding: 24px;
+    border-right: none;
+    border-bottom: 1px solid #e5e5eb;
+  }
+
+  .site-description {
+    margin-bottom: 16px;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+  }
+
+  nav a {
+    padding: 4px 0;
+  }
+
+  main {
+    margin-left: 0;
+    padding: 32px 20px;
+  }
+}
+/* Design process image groups */
+.design-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin: 28px 0 36px;
+}
+
+.design-gallery figure {
+  flex: 1 1 180px;
+  min-width: 0;
+  max-width: 300px;
+  margin: 0;
+}
+
+.design-gallery img {
+  width: 100%;
+  height: 260px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.housing-gallery figure {
+  flex-basis: 150px;
+  max-width: 220px;
+}
+
+.housing-gallery img {
+  height: 200px;
+}
+
+@media (max-width: 600px) {
+  .design-gallery figure {
+    flex-basis: 100%;
+  }
+
+  .design-gallery img {
+    height: auto;
+  }
+}
+/* Bill of Materials */
+.bom-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 24px 0 48px;
+}
+
+.bom-table {
+  width: 100%;
+  min-width: 700px;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.bom-table caption {
+  padding-bottom: 20px;
+  text-align: left;
+  color: #595961;
+}
+
+.bom-table th,
+.bom-table td {
+  padding: 14px;
+  border: 1px solid #dedee6;
+  text-align: left;
+  vertical-align: top;
+}
+
+.bom-table thead {
+  background: #f5f6fa;
+}
+
+.bom-table tbody tr:nth-child(even) {
+  background: #fafafe;
+}
+
+.bom-table a {
+  color: #6744d8;
+}
+
+.bom-table th:last-child,
+.bom-table td:last-child {
+  white-space: nowrap;
+  text-align: right;
+}
+
+.bom-table tfoot {
+  background: #f5f6fa;
+  font-weight: bold;
+}
+/* Mechanical page images */
+.mechanical-diagram {
+  margin: 24px 0;
+}
+
+.mechanical-diagram img {
+  width: 100%;
+  height: auto;
+}
+
+.mechanical-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  margin: 28px 0 40px;
+}
+
+.mechanical-gallery figure {
+  flex: 1 1 220px;
+  min-width: 0;
+  max-width: 360px;
+  margin: 0;
+}
+
+.mechanical-gallery img {
+  width: 100%;
+  height: 300px;
+  object-fit: contain;
+}
+
+@media (max-width: 600px) {
+  .mechanical-gallery figure {
+    flex-basis: 100%;
+  }
+
+  .mechanical-gallery img {
+    height: auto;
+  }
+}

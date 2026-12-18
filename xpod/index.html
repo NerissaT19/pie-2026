@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XPOD</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>        
+</head>
+<body>
+
+  <header>
+    <h1>XPOD</h1>
+    <nav>
+      <ul>
+        <li><a href="#homepage">Homepage</a></li>
+        <li><a href="#budget-breakdown">Budget Breakdown</a></li>
+        <li><a href="#data-energy-flow">Data and Energy Flow</a></li>
+        <li><a href="#software">Software</a></li>
+        <li><a href="#electrical">Electrical</a></li>
+        <li><a href="#mechanical">Mechanical</a></li>
+        <li><a href="#prototype">Prototype</a></li>
+      </ul>
+    </nav>
+  </header>
+  
+
+<section id="homepage">
+    <h2>Homepage (High-Level Overview)</h2>
+    <h3>Project Title</h3>
+    <blockquote>PIE Example</blockquote>
+    
+    <h3>Team Members</h3>
+    <ul>
+        <li><strong>PIE Instructors</strong> - webpage design</li>
+        <li><strong>PIE CAs</strong> - webpage support</li>
+    </ul>
+
+    <h3>Project Summary</h3>
+    <p>This page is available for students who need to learn how CSS and html pages work in GitHub Pages folders.</p>
+
+    <h3>Final Product Image</h3>
+    <div class="image-container">
+        <img src="media/pie-time.jpg" alt="Final Product Image">
+    </div>
+</section>
+
+<hr>
+
+<section id="budget-breakdown">
+    <h2>Budget Breakdown</h2>
+
+    <h3>Overview</h3>
+    <p>Summary of how the $250 budget was allocated.</p>
+
+    <h3>Table of Components</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Component</th>
+                <th>Description</th>
+                <th>Link</th>
+                <th>Unit Cost</th>
+                <th>Units</th>
+                <th>Cost</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>ELEGOO Arduino Mega</td>
+                <td>Controls the servos</td>
+                <td><a href="https://www.amazon.com/ELEGOO-Compatible-Arduino-Projects-Compliant/dp/B01H4ZLZLQ?crid=99YDLZ0KZN2O&dib=eyJ2IjoiMSJ9.ZTGvKNz4fiv1jz7nVfWNscKwF_sLQmTl8-0pHFEuuGdCxpGP0L-Ta6STkOyUWax8shB8d827HhWX0wnkct5-jIQQYosx-SoQjL82yY_o_XTXwDJ1t9v918QzkVZFjZVjqA6a-2Qvzq1lqLIL5GNnpROPfz-nad69YNUpW1yF7Dhd-Y8r6EK4O6ARRHlU2R3D0-lkD-Lx8F3zcDi5rUHhlmzWFeq_V5ulB01V1CZ6yVE.FFybLwr9kzTBTvxyao47Si4Z0N0cbA8oLfqxYRgdvM4&dib_tag=se&keywords=arduino+mega+16u2&qid=1793155281&sprefix=arduino+mega+16u2%2Caps%2C202&sr=8-1">Amazon Link</a></td>
+                <td>$22.99</td>
+                <td>1</td>
+                <td>$22.99</td>
+            </tr>
+            <tr>
+                <td>40 KG Servos</td>
+                <td>Servos to move legs</td>
+                <td><a href="https://www.aliexpress.us/item/3256806709778108.html?spm=a2g0o.productlist.main.3.ff55750bnHMDEm&algo_pvid=b244ed46-0169-40ba-bb73-3fd898febb30&algo_exp_id=b244ed46-0169-40ba-bb73-3fd898febb30-2&pdp_ext_f=%7B%22order%22%3A%223135%22%2C%22eval%22%3A%221%22%2C%22fromPage%22%3A%22search%22%7D&pdp_npi=6%40dis%21USD%21159.07%2144.60%21%21%211052.74%21295.14%21%402101e7a317933913726947478e0ea5%2112000038822514211%21sea%21US%210%21ABX%211%210%21n_tag%3A-29910%3Bd%3A71109de9%3Bm03_new_user%3A-29895%3BpisId%3A5000000218165391&curPageLogUid=FjmVdoE4ooVY&utparam-url=scene%3Asearch%7Cquery_from%3A%7Cx_object_id%3A1005006896092860%7C_p_origin_prod%3A">AliExpress Link</a></td>
+                <td>$11.40</td>
+                <td>20</td>
+                <td>$227.87</td>
+            </tr>
+            <tr>
+                <td>3s 5200mAh 80C lipo</td>
+                <td>Battery to power robot</td>
+                <td><a href="https://www.amazon.com/Hilldow-Connector-Airplane-Quadcopter-Helicopter/dp/B0GSVMHZGW?crid=10M3AURJ07B4T&dib=eyJ2IjoiMSJ9.n6OAoB4zoNoqzjCfr7_GC6Q1Ket1eMPuIAj_iOhP_AVaRtn3N27qOFh_I9xPNcgBkw0iltIyFSz8ErvjZ2bG3ljwsW3hVXwBjfY1NJrK_J2PdM6MmmzKhsRpnxfSW-KJAQUL30B6PBQFhojWRp81xzSyPrVu5Q4XkZsYzmPM7b_tqVvf9iJ1_Qn5eTKwx68t5CevGfgo8IZL-Z1Yrv7J39-r4EEja4B6ITFo5kEHVq2ivPJgZlq68b4bDUeVRQPGxkBldjpqARDRJxNivOE4yr3V7Ah9he4OE5ZCvATTAkk.s2gookyhSffTl-_jYBKM01ocQFDu1bmHtxf_otGNr80&dib_tag=se&keywords=3s%2Blipo%2Bbattery&qid=1794805507&sprefix=3s%2Blipo%2Bbattery%2Caps%2C199&sr=8-54&th=1">Amazon Link</a></td>
+                <td>$22.79</td>
+                <td>1</td>
+                <td>$22.79</td>
+            </tr>
+            <tr>
+                <td>Power Distribution Board</td>
+                <td>Distribute power to all the servos and controllers</td>
+                <td><a href="https://www.amazon.com/QWinOut-Distribution-Helicopter-Quadcopter-Muliticopter/dp/B08P7B38T9?dib=eyJ2IjoiMSJ9.zpNMdOdjDAYWh2jQEaf1H6V4qTeLBKP8MfProbfj0ZIs_8vW7MjvFP9zmY5ngJV3obMg_Tvu6G1eugQ0cxoC5PsIACEm2NHvQiHU7Nkijcjg7ftSX0HIS3QNsJunjSueD72NDfJw8ZFoJyk1lRHk2ZjdwoJnKi6F3pltzmcyT4PFSsY6ZpQmxZn31LYslxPsdLEl55iIMpiOBvAkQe44FiG6x-ApDxwqrf_QTAqxjk5plZWgs8LzeWcSHK1JUptdtHSwGYXMrc4CpNg56E8S7DwdUibTem2es-EYEcplVrU.nP78rbvnhUApZbStvtfEUXNCgJ_Snt1H5CdTlkF2_NU&dib_tag=se&keywords=xt60+distribution+block&qid=1794693785&sr=8-13">Amazon Link</a></td>
+                <td>$11.96</td>
+                <td>1</td>
+                <td>$11.96</td>
+            </tr>
+            <tr>
+                <td>5V 20A bucks</td>
+                <td>Buck down voltage from 11 to 5V for servos</td>
+                <td><a href="https://www.amazon.com/">Amazon Link</a></td>
+                <td>$6.33</td>
+                <td>3</td>
+                <td>$18.99</td>
+            </tr>
+            <tr>
+                <td>Terminal Blocks</td>
+                <td>Connect bucks to servos</td>
+                <td><a href="https://www.amazon.com/Tmyjfjingxi-Positions-Terminal-Insulated-WW004-2508/dp/B0D5XD1G1M?crid=3B2R3BELBDANU&dib=eyJ2IjoiMSJ9.irE4rmieqNjvjKPP1Kd-5Xhe-qUJTCJPR3Hds-dAUXkgDaCQq6Ay49BxApXjDVvnOJZulevfrr7HLS7s9e3AjXJQPWXEPT_F9XoHyizmsxP90d66-Szuf2DUSnM-sgObp_QoolGJwhfqD31VLikJqwFoo4--0lWjAVWdkOAtLT2kPuzQLm_2ahn_ryu7wEZyxIKbq6Tf4WFmsN8ZcSl4TPEV2EUCM7yuBs05LABbmtI.tal7zMoyZGxLz-Wt8iJL9emTh7hUEN6ZnTrKQDr1pig&dib_tag=se&keywords=6%2Bpack%2B6%2Bposition%2Bbus%2Bbar&qid=1794948735&sprefix=6%2Bpack%2B6%2Bposition%2Bbus%2Bbar%2Caps%2C139&sr=8-13&th=1">Amazon Link</a></td>
+                <td>$9.99</td>
+                <td>2</td>
+                <td>$19.98</td>
+            </tr>
+            <tr>
+                <td>12 AWG red/black wire 10ft</td>
+                <td>Connect power distribution board to bucks and to bus bars</td>
+                <td><a href="https://www.amazon.com/Electrical-Aluminum-Extension-Projects-Residential/dp/B0GY3XFXC8?crid=1PMKSD5MLOEEC&dib=eyJ2IjoiMSJ9.Wil_I215oLhp9eZ0OeJ7KbIzfdtijKMFgEOCBgHg4t3MUWv08tqT1VlqJjKdo32V-6P6mJlmQvaskfWrQEMkVGpxvKy100etWwnDp6gCS0GP3GPRx8T9fssKva5u_ylKiA_1fqTzzmtoCu3Z8MQPJ_DAjUgbgLNhVZ2ytA5YjQ9gMCm0VSdaRdTT8TJhoPqwTohPBwswMyTTI9uBSt7MiMkA4AK-rXdZLOp7Si5dVE1fC03dKBESLvSWlmlD8QD-gtsYm0fjcE2iuhVXcLHpS0XdTrYbCuwtwbcuHMEbCAE.bAICqHvjyEJ37MOVXfpb046VYoOti-QHARGBYx3rrGA&dib_tag=se&keywords=12%2Bgauge%2Bwire&qid=1794954380&sprefix=12%2Bgauge%2Bwir%2Caps%2C160&sr=8-17&th=1">Amazon Link</a></td>
+                <td>$6.99</td>
+                <td>1</td>
+                <td>$6.99</td>
+            </tr>
+            <tr>
+                <td>Rubber Feet</td>
+                <td>Make sure the legs get grip on the ground</td>
+                <td><a href="https://www.amazon.com/Adhesive-Electronics-Speakers-Computers-Keyboard/dp/B085DMB1XV/141-4174300-7791711?pd_rd_w=9H6hA&content-id=amzn1.sym.67f8cf21-ade4-4299-b433-69e404eeecf1&pf_rd_p=67f8cf21-ade4-4299-b433-69e404eeecf1&pf_rd_r=0GN7ZMJNEGFJPTAHP0RA&pd_rd_wg=wudVs&pd_rd_r=9a53f4b7-7b87-408c-a347-f4b71e350e28&pd_rd_i=B085DMB1XV&th=1">Amazon Link</a></td>
+                <td>$7.99</td>
+                <td>1</td>
+                <td>$7.99</td>
+            </tr>
+            <tr>
+                <td>Power Switch</td>
+                <td>Switch to power on and off the robot</td>
+                <td><a href="https://www.amazon.com/gp/product/B0B1C88LSM?smid=A2G15BXXX6915N&psc=1">Amazon Link</a></td>
+                <td>$9.99</td>
+                <td>1</td>
+                <td>$9.99</td>
+            </tr>
+        </tbody>
+    </table>
+    <p><strong>Total Cost: $349.56</strong></p>
+
+</section>
+
+<hr>
+
+<section id="data-energy-flow">
+  <h2>Data and Energy Flow</h2>
+
+  <h3>Data and Energy Flow Diagram</h3>
+  <img src="media/arduino_system_diagram.png" alt="Data and Energy Flow Diagram">
+
+  <h3>Explanation</h3>
+  <p>
+      The Blue Ghost scared away your energy flow diagram. You will have to put one in if you use this template.
+  </p>
+</section>
+
+
+<hr>
+
+<section id="software">
+    <h2>Evolution of the Code</h2>
+    
+    <ol>
+        <li>
+            <strong>Initial Logic:</strong>
+            <ul>
+                <li>Ghost moves toward player.</li>
+                <li>Ghost runs from player powered up by a power pellet.</li>
+            </ul>
+        </li>
+        <li>
+            <strong>Second Iteration:</strong>
+            <ul>
+                <li>Ghost hides when it is not "it".</li>
+                <li>Ghost seeks when it is "it".</li>
+            </ul>
+        </li>
+        <li>
+            <strong>Final Iteration:</strong>
+            <ul>
+                <li>Ghost opens arms and waits.</li>
+                <li>When player approaches ghost, they hug and become friends.</li>
+            </ul>
+        </li>
+    </ol>
+
+    <h3>Final Code Design Elements</h3>
+    <br />
+    <p><strong>Code Repository:</strong> <a href="https://github.com/">GitHub Link</a></p>
+    <br />
+</section>
+
+<section id="electrical">
+    <h3>Circuit Design</h3>
+    <p>The circuit has been eated by a ghost.</p>
+
+    <h3>System Diagrams</h3>
+    <h4>Circuit Design</h4>
+    <p><strong>Description:</strong> The circuit tried to fry the ghost.</p>
+    <p><strong>Diagram:</strong></p>
+    <img src="media/Electrical Schematic.png" alt="Circuit Diagram">
+</section>
+
+<hr>
+
+<section id="mechanical">
+    <h2>Mechanical Aspects</h2>
+  
+    <article id="ghost-box">
+      <h3>Box</h3>
+      <p><strong>Design Concepts:</strong></p>
+      <div class="image-container">
+        <img src="media/pink-ghost.png" alt="box">
+      </div>
+    </article>
+      
+  </section>
+  
+
+<hr>
+
+<section id="prototype">
+    <h2>Prototype</h2>
+    
+    <p>
+      It all came together.
+    </p>
+       
+    <h3>Key Features</h3>
+  
+    <h3>Prototype Gallery</h3>
+    <div class="image-container">
+      <img src="media/ghosts.png" alt="prototype">
+    </div>
+  
+  </section>
+  
+
+</body>
+</html>
