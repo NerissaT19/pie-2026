@@ -180,7 +180,7 @@ window.SITE = {
     partsTitle: "Bill of Materials",
     currency: "$",
     parts: [
-      { name: "Arduino Mega 2560", count: 1, price: 23.00, link: "https://www.amazon.com/dp/B01H4ZLZLQ", docs: "https://docs.arduino.cc/hardware/mega-2560/" },
+      { name: "Arduino Mega 2560 (Free)", count: 1, price: 23.00, link: "https://www.amazon.com/dp/B01H4ZLZLQ", docs: "https://docs.arduino.cc/hardware/mega-2560/" },
       { name: "40 kg servos", count: 20, price: 227.87, link: "https://www.aliexpress.us/item/3256806709778108.html", docs: "https://github.com/microrobotics/DS3240/blob/main/DS3240-datasheet-2024.pdf" },
       { name: "3S 5200 mAh 80C LiPo battery", count: 1, price: 22.79, link: "https://www.amazon.com/dp/B0GSVMHZGW", docs: "https://manuals.plus/asin/B0925W1CHX" },
       { name: "Power distribution board", count: 1, price: 11.96, link: "https://www.amazon.com/dp/B08P7B38T9", docs: "https://www.mateksys.com/downloads/PDB-XT60_Manual_EN.pdf" },
@@ -192,7 +192,7 @@ window.SITE = {
       { name: "Rubber feet (16 ct)", count: 1, price: 7.99, link: "https://www.amazon.com/dp/B085DMB1XV", docs: "" },
       { name: "Fuse holder", count: 1, price: 8.99, link: "https://www.amazon.com/dp/B0CJNKMBX4", docs: "12–24V, 15A, 200W, 14 AWG" },
       { name: "Switch", count: 1, price: 9.99, link: "https://www.amazon.com/dp/B0B1C88LSM", docs: "60A rating, XT-60 connectors" },
-      { name: "Raspberry Pi 3 B", count: 1, price: 35.00, link: "https://www.digikey.com/en/products/detail/raspberry-pi/RASPBERRY-PI-3/6152799", docs: "https://www.raspberrypi.com/documentation/computers/getting-started.html" },
+      { name: "Raspberry Pi 3 B (Free)", count: 1, price: 35.00, link: "https://www.digikey.com/en/products/detail/raspberry-pi/RASPBERRY-PI-3/6152799", docs: "https://www.raspberrypi.com/documentation/computers/getting-started.html" },
     ],
   },
 
