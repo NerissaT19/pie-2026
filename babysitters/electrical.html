@@ -122,7 +122,7 @@
 					</header>
 						<p>Learn about how the Electrical Components interact with eachother and the Data Flow</p>
 					<div class="row gtr-150">
-						<span class="image fit"><img src="images/electricalDiagram1.png" alt=""></span>
+						<span class="image fit"><img src="images/electrical_diagram_updated.png" alt=""></span>
 					</div>
 				</div>
 			</section>
@@ -131,36 +131,41 @@
 			<section id="three" class="main style2 special">
 				<div class="container">
 					<header class="major">
-						<h2>Project Breakdown</h2>
+						<h2><strong>Detailed Schematic</strong></h2>
 					</header>
-					<p>Read about the design of the electrical, mechanical, and software systems in the Toddler Bot.</p>
+					<p>See the final schematic of the Toddler Bot</p>
 					<div class="row gtr-150">
-						<div class="col-4 col-12-medium">
-							<span class="image fit"><img src="images/electrical_diagram.jpg" alt=""></span>
-							<h3>Electrical Design</h3>
-							<p>Read about the Toddler Bot's many sensors, motors, servos, power distribution, and the transfer of information around the larger system.</p>
-							<ul class="actions special">
-								<li><a href="electrical.html" class="button">More</a></li>
-							</ul>
-						</div>
-						<div class="col-4 col-12-medium">
-							<span class="image fit"><img src="images/mechanical_diagram_resized.png" alt=""></span>
-							<h3>Mechanical Design</h3>
-							<p>Read about the structure of the individual components of the Toddler Bot, as well as the housing for the motors pushing and pulling it around.</p>
-							<ul class="actions special">
-								<li><a href="mechanical.html" class="button">More</a></li>
-							</ul>
-						</div>
-						<div class="col-4 col-12-medium">
-							<span class="image fit"><img src="images/software_diagram_resized.png" alt=""></span>
-							<h3>Software and Firmware Design</h3>
-							<p>Read about the calculations and algorithms for moving the Toddler Bot around the board, controlling motors, and processing images.</p>
-							<ul class="actions special">
-								<li><a href="software.html" class="button">More</a></li>
-							</ul>
-						</div>
+						<span class="image fit"><img src="images/electricalSchematic.png" alt=""></span>
 					</div>
 				</div>
+			</section>
+			<!-- Four -->
+			<section id="four" class="main style1 special">
+				<div class="container">
+					<header class="major">
+						<h2><strong>Electrical Systems Housing</strong></h2>
+					</header>
+						<p>Learn about where the electrical components live</p>
+					<div class="row gtr-150">
+							<div class="col-4 col-12-medium">
+								<span class="image fit"><img src="images/electricalPicRasPi.jpeg" alt=""></span>
+								<p style="text-align: center;">Our RasPi and motor drivers live fastened on a board, making it easy to keep them together. By keeping them together, we are able to stabilize wire connections, while also easily slotting them into the electrical housing box.</p>	
+							</div>
+							
+							<div class="col-4 col-12-medium">
+								<span class="image fit"><img src="images/electricalPicEsp32.jpeg" alt=""></span>
+								<p style="text-align: center;">Our ESP32 lives on a small breadboard, allowing it to connect to wires from the encoders that come down on the sides of the whiteboard. The breadboard also stands as a connection point for the power of the servos living on the device and is connected to the umbilical cord that hangs from the device. The small breadboard lives at the top of the housing box, giving it the longest possible length for the umbilical cord, allowing the Toddler Bot to reach all bounds of the board.</p>	
+							</div>
+							<div class="col-4 col-12-medium">
+								<span class="image fit"><img src="images/electricalPicImu.jpeg" alt=""></span>
+								<p style="text-align: center;">Our IMU, marker drum servos, and limit switch all live within the marker drum structure. This allows us to use the IMU to read the tilt of the device, while also having the necessary movement within the structure to rotate the drum and push out the marker.</p>	
+							</div>
+				</div>
+					<div class="col-2 col-12-medium">
+								<img src="images/electricalPicAll.jpeg" width="60%">
+								<p style="text-align: center;">Overall, all of the wiring comes down to the electrical housing box at the bottom left of the whiteboard. This placement allows the motors and encoders to live at the top of the board, while also giving us a shared connection point for everything else. The box allows for a concealed and managed wiring setup, optimizing organization and a clean look. </p>	
+							</div>
+
 			</section>
 
 		<!-- Five -->
