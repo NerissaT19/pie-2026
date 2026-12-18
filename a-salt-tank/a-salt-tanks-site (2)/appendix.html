@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Appendix · A-Salt Tanks</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Newsreader:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body>
+<header class="nav"><a class="brand" href="index.html">A-<span>SALT</span> TANKS</a>
+<a class="l" href="index.html">Home</a><a class="l" href="team.html">Team</a><a class="l" href="budget.html">Budget</a><a class="l" href="timeline.html">Timeline</a><a class="l" href="software.html">Software</a><a class="l" href="electrical.html">Electrical</a><a class="l" href="mechanical.html">Mechanical</a><a class="l on" href="appendix.html">Appendix</a></header>
+<main>
+<h1>Appendix</h1>
+<p class="lead">Circuit diagram, code and CAD files.</p>
+<h2 id="circuit">Circuit diagram</h2>
+<figure class="arch"><a href="images/circuit-diagram.png"><img src="images/circuit-diagram.png" width="978" height="1032" alt="Circuit diagram. An 18V battery goes through an E-stop switch to the +18V rail, and a 5V power bank powers both ESP32 boards. The main ESP32 DevKit connects by UART to the ESP32-CAM and drives three BTS7960 IBT-2 motor drivers for the right motor, left motor and auger motor, plus a 30A ESC that runs the brushless salt dispersal motor." loading="lazy"></a><figcaption>Full circuit diagram. Click the image to open it full size.</figcaption></figure>
+<dialog id="zoom" aria-label="Circuit diagram, full size"><button type="button" id="zoomx">Close</button><img src="images/circuit-diagram.png" alt="Circuit diagram, full size"></dialog>
+<h2 id="code">Code</h2>
+<p><a href="https://github.com/Ipeiper/A_Salt_Tanks">GitHub repository</a></p>
+<h2 id="cad">CAD files</h2>
+<table>
+<tr><th>File</th><th>What it is</th></tr>
+<tr><td><a href="files/first-iteration-assembly.stl" download>first-iteration-assembly.stl</a></td><td>First iteration assembly (4.6 MB)</td></tr>
+<tr><td><a href="files/final-assembly.stl" download>final-assembly.stl</a></td><td>Final CAD assembly (8 MB)</td></tr>
+</table>
+<p>Put downloadable files in a <code>files/</code> folder in the repo and link them as above.</p>
+</main>
+<footer><span>A-Salt Tanks</span><span>PIE final project / Fall 2026</span></footer>
+<script>
+(function(){
+  var d=document.getElementById("zoom"),a=document.querySelector(".arch a");
+  if(!d||!a||!d.showModal)return;
+  a.addEventListener("click",function(e){e.preventDefault();d.showModal();});
+  document.getElementById("zoomx").addEventListener("click",function(){d.close();});
+  d.addEventListener("click",function(e){if(e.target===d)d.close();});
+})();
+</script>
+</body></html>

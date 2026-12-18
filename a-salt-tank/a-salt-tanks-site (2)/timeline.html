@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Timeline · A-Salt Tanks</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Newsreader:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body>
+<header class="nav"><a class="brand" href="index.html">A-<span>SALT</span> TANKS</a>
+<a class="l" href="index.html">Home</a><a class="l" href="team.html">Team</a><a class="l" href="budget.html">Budget</a><a class="l on" href="timeline.html">Timeline</a><a class="l" href="software.html">Software</a><a class="l" href="electrical.html">Electrical</a><a class="l" href="mechanical.html">Mechanical</a><a class="l" href="appendix.html">Appendix</a></header>
+<main>
+<h1>Timeline</h1>
+<p class="lead">The project ran in three phases.</p>
+<ul class="timeline">
+<li><b>Phase 1</b><ul>
+<li><b>Establishing goals:</b> Sorting our goals into what’s possible as an MVP, what we think are stretch goals, and what we can realistically hope to produce given no emergencies or issues along the way. We made two tanks with camera vision and some form of awareness of each other using ESP-NOW with working salt dispersal the MVP, two tanks with functioning LiDAR mapping and spatial awareness (distance, orientation, destination) our desired final goal, and adding on A* Search for autonomous pathing as our stretch goal.</li>
+<li><b>Integration test:</b> With four ECEs, we focused on getting wireless remote connection to a battery before anything mechanical, so we hooked up a DC motor, that was connected to a sprocket with a chain, to an ESP32 through a motor driver and hosted a website that would allow us to turn the motor on or off. This integration test was one step closer toward proving our MVP was possible and established separation of roles and team collaboration.</li>
+<li><b>Salt dispersal model:</b> To show proof of concept of our salt dispersal, we decided to make a physical model of the salt dispersal out of cardboard to share with the team our current understanding and prospects of the salt dispersal.</li>
+<li><b>Small design review:</b> Combining these components and being able to test them as one functioning system highlighted the errors that we would then look for solutions to address them for the next iteration.</li>
+</ul></li>
+<li><b>Phase 2</b><ul>
+<li><b>Driveable rig:</b> Looking into suitable treads (whether to 3D print them, out of what material, just straight up buying them), first prototype 3D printing as CAD develops into final form, omitting any non essential features (tank lid, backpack, salt dispersal). The main focus was treads and getting those to work consistently with suspension and sprockets. We were also able to combine the controls into the camera website (where the camera feed was hosted) through a UART connection to the main board.</li>
+<li><b>Class design review:</b> With now a new method of hosting the website with consistent connection and controls, we were able to showcase the barebones of our tank, with having a functioning vehicle at the bare minimum.</li>
+<li><b>Documentation website start:</b> With tasks becoming more and more focused and separate from each other (mechanical, electrical, software (intermachine connection), and software (website/motor controls)), teammates started to lose track of what was happening amongst other subsystems and would be confused when it came to integration or the current state of any subsystem that wasn’t there. We began writing in a doc to keep track of any important decisions along with rationale to ensure that we would be able to explain ourselves to not only our teammates, but to be able to explain design decisions in the website.</li>
+</ul></li>
+<li><b>Phase 3</b><ul>
+<li><b>Second iteration of rig:</b> Entire tank made with metal and wood (laser cut) including salt dispersal.</li>
+<li><b>RSSI reaction with M2M connection:</b> Implementing RSSI reaction with M2M connection, where the tanks would react to being in proximity with each other by backing up (overriding any input controls).</li>
+<li>Testing and iteration for salt dispersal</li>
+<li>Cable management and organization of electronics bay</li>
+<li><b>Fixing issues that arose:</b> Drilling a hole for the bump on top of the dispersal motor, Loctite on the set screws on the motor shafts, battery mount connectivity issues</li>
+<li>Putting all documented design decisions into paragraph, well typed format for website, website finalizing.</li>
+<li>Control website hosted on ESP32-CAM</li>
+<li>Website finished</li>
+</ul></li>
+</ul>
+</main>
+<footer><span>A-Salt Tanks</span><span>PIE final project / Fall 2026</span></footer>
+</body></html>
