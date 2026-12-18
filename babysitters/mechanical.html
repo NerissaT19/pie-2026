@@ -40,7 +40,7 @@
   <img src="images/drawing.jpeg" alt="Whiteboard sketch of the drawing robot" width="300">
 </div>
 
-<p>The first prototype acted more as a testing rig. We wanted to get the drum spinning and the cam spinning, something we could program in arduino. With this prototype we found that it would be best to have a continuous motor on the drum, which meant finding a way to support the drum while not blocking the front. We also found that things needed more support, such as the drum and motors.</p>
+<p>The first prototype acted more as a testing rig. We wanted to get the drum and the cam spinning, something we could program in arduino. With this prototype we found that it would be best to have a continuous motor on the drum, which meant finding a way to support the drum while not blocking the front. We also found that things needed more support, such as the drum and motors.</p>
 
 <div class="mdip-row photos">
   <img src="images/drum_ideation.jpeg" alt="Marker sleeve idea">
@@ -49,7 +49,7 @@
   <img src="images/test_rig_2.jpeg" alt="Prototype 1, cam side">
 </div>
 
-<p>In the second prototype we implemented these changes and also improved the geometry. Another feature that was added were holes at the center of gravity for the wires to connect to. We learned this did not work as expected, so for the final prototype we devised a way to attach the wire to bearings so that the attachment point could rotate, allowing the device to align better with its predicted mathematical location. For the next prototype we also added a caster wheel in the center of the drum to touch the board at all times.</p>
+<p>In the second prototype we implemented these changes and also improved the geometry. Another feature that was added were holes at the center of gravity for the wires to connect to. We learned this did not work as expected, so for the final prototype we devised a way to attach the wire to bearings so that the attachment point could rotate, allowing the device to align better with its predicted mathematical location. For the next prototype we also added a caster wheel in the center of the drum to touch the board at all times while not erasing previous lines.</p>
 
 <div class="mdip-row photos">
   <img src="images/proto_2.jpeg" alt="Prototype 2">
@@ -67,7 +67,7 @@
   <img src="images/proto_3_1.jpeg" alt="Final prototype, close-up">
 </div>
 
-<p>What we initially hoped would be our final prototype, when tested, had friction somewhere in the system that made the drum rotate inconsistently halfway around. We fixed this by implementing a lot of small changes since we couldn't isolate one.</p>
+<p>What we initially hoped would be our final prototype, when tested, had friction somewhere in the system that made the drum rotate inconsistently halfway around. We fixed this by implementing a lot of small changes since we couldn't isolate just one issue.</p>
 
 <div class="mdip-split">
   <table border="1" cellpadding="8" cellspacing="0">
@@ -75,13 +75,14 @@
       <tr><th scope="col">Change</th><th scope="col">Reason for change</th></tr>
     </thead>
     <tbody>
-      <tr><td>Supporting the continuous servo on both sides by adding a hub to put on a metal shaft</td><td>Ensure gear engagement and rigidity</td></tr>
+      <tr><td>Supporting the continuous servo gear on both sides by adding a hub and metal shaft</td><td>Ensure gear engagement and rigidity</td></tr>
       <tr><td>Making the small gear thicker and changing the gear ratio to be 5:1 instead of 5.5:1</td><td>To increase speed slightly and increase the engagement of the gears</td></tr>
-      <tr><td>Increasing the thickness of the wood to ¼” for all the parts of the box</td><td>To decrease flexing</td></tr>
-      <tr><td>Creating a 3D brace to hold the box together</td><td>To decrease flexing while still allowing for easy disassembly and access to components</td></tr>
-      <tr><td>Increasing the height of the support wall by the continuous servo</td><td>To decrease flexing</td></tr>
-      <tr><td>Decreasing the holders of the drum to 1</td><td>To decrease friction and tolerance stack up</td></tr>
-      <tr><td>Adding frictionless tape around the drum where the support was</td><td>To decrease friction</td></tr>
+      <tr><td>Increasing the thickness of the wood to ¼” for all possible parts of the box</td><td>To decrease flexing</td></tr>
+      <tr><td>Creating a three 3D printed braces to hold the box together</td><td>To decrease flexing while still allowing for easy disassembly and access to components</td></tr>
+      <tr><td>Increasing the height of the support wall by the continuous servo</td><td>To increase structural rigidity by the continuous motor</td></tr>
+      <tr><td>Decreasing the circular wooden holders of the drum from 2 to 1</td><td>To decrease friction and tolerance stack up</td></tr>
+      <tr><td>Adding frictionless tape around the drum where the support was</td><td>To decrease friction and allow for the drum to spin more freely</td></tr>
+      <tr><td>Increase spacing between components in the casing</td><td>To avoid any interferences between parts that could be in the system</td></tr>
     </tbody>
   </table>
 </div>
@@ -93,7 +94,7 @@
   <img src="images/drum_exploded.png" width="70%">
 </div>
 
-<p>After manufacturing the final prototype we realized we still had to work on the center of gravity. To fix it we added a counter weight to the front by the caster wheel and moved the attachment to the wires farther back. The final prototype has a lot of improvements that can still be made, the center of gravity is a bit off from our predictions affecting marker contact with the board. If we had more time to continue working on this we would find a way to keep the contact with the board more consistent, exploring other methods like suction or fans.</p>
+<p>After manufacturing the final prototype we realized we still had to work on the center of gravity. To fix it we tried adding a counter weight to the front by the caster wheel and moved the attachment to the wires farther back. This pushed the center of gravity too far forward, so after adjusting and removing the counterweight we found that we were able to consistently get the marker to touch the board when deployed. The final prototype has a lot of improvements that can still be made, but it works as we we set out for it too. If we had more time to continue improving we would go back to the marker sleeve design. It took us 10 minutes to put in all 5 markers in order to demo because each marker required two bolts. Improving the process would save set up time and make demo smoother. Additionally the original idea behind the marker sleeves was so that we could have different sizes and shapes of markers, designing different ajustable sleeves would achieve this goal in the future.</p>
 <div class="mdip-row photos">
     <img src="images/final_drum_1.jpeg" alt="Final prototype pictures">
     <img src="images/final_drum_2.jpeg">
