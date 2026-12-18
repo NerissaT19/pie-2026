@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Software · Carnival Teddy</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <aside class="sidebar">
+    <a class="site-title" href="./">Carnival Teddy</a>
+
+    <p class="site-description">
+      Olin College · ENGR2110<br>
+      Fall 2026
+    </p>
+
+    <nav aria-label="Project pages">
+      <a href="./">1. Home</a>
+      <a href="Videos.html">2. Videos</a>
+      <a href="DesignProcess.html">3. Design Process</a>
+      <a href="System%20Diagrams.html">4. System Diagrams</a>
+      <a href="Electrical.html">5. Electrical Description</a>
+      <a href="Mechanical.html">6. Mechanical Description</a>
+      <a href="Software.html" aria-current="page">
+        7. Software Description
+      </a>
+      <a href="BOM.html">8. Final BOM</a>
+    </nav>
+  </aside>
+
+  <main>
+    <h1>Software Description</h1>
+
+    <section>
+      <h2>Software Architecture Diagram</h2>
+
+      <img
+        src="Software%20Arch%20Diagram.jpg"
+        alt="Software architecture diagram showing game selection and control flow">
+    </section>
+
+    <section>
+      <h2>Overview</h2>
+
+      <p>
+        The Software subteam worked very hard not only on making
+        the games that would be played on Teddy, but also on
+        making all the integrations with the electrical features.
+        All code was done in VS Code.
+      </p>
+
+      <p>
+        Our games are rock, paper, scissors, lizard, spock
+        (RPSLS), Tic-Tac-Toe, Simon Says, and trivia. The only
+        integrated game is RPSLS, but there is code for the
+        3 other games. The screen on Carnival Teddy displays
+        the games, and the 5 buttons on Teddy’s hands, feet,
+        and bowtie all control what happens on the screen.
+      </p>
+
+      <p>
+        The things controlled with code are the 5 buttons,
+        the lights in the buttons, Teddy’s waving arm, all
+        the games, the screen on Teddy’s stomach, and the main
+        loop that switches between screens, images, and what
+        the buttons do in each mode. It is controlled through
+        a Raspberry Pi.
+      </p>
+    </section>
+
+    <section>
+      <h2>Game Selection and Control Flow</h2>
+
+      <p>
+        The following describes the intended control flow
+        for all four games. RPSLS is the only game integrated
+        into the final prototype.
+      </p>
+
+      <p>
+        The flow of control is the user input to the screen,
+        where 4 buttons will pop up: the RPSLS button, the
+        Simon Says button, the Tic-Tac-Toe button, and the
+        Trivia button. From there, you can choose any of the
+        games using the yellow, green, red, and blue buttons
+        attached to Teddy. Colors in the schematic represent
+        actual button colors.
+      </p>
+
+      <h3>Rock, Paper, Scissors, Lizard, Spock</h3>
+
+      <p>
+        If button 1 from the home screen is chosen, it starts
+        RPSLS, which will automatically choose one of the
+        options Teddy will play and ask what the player would
+        like to play. Depending on what Teddy plays and what
+        the player plays, Teddy either wins or loses. If Teddy
+        wins, he will cheer for himself.
+      </p>
+
+      <h3>Simon Says</h3>
+
+      <p>
+        If button 2 from the home screen is chosen, it will
+        initiate Simon Says. From there, it will ask to start
+        the game, which will be pressed with the 5th white
+        button. After the 5th button is pressed, one of the
+        4 yellow, red, green, and or blue buttons will flash.
+        You will have to press that button. If the correct
+        button is pressed, it will choose another color to
+        flash after the first and will go on forever until
+        the player messes up.
+      </p>
+
+      <h3>Tic-Tac-Toe</h3>
+
+      <p>
+        If button 3 is pressed from the home screen, it will
+        initiate Tic-Tac-Toe. Buttons 1 and 3 control what
+        space to select, with button 1 moving the selected
+        space left and button 3 moving the selected space
+        right. Button 5 selects the space. Once the player
+        has selected a space, Teddy will select a space,
+        and the turn will switch back to the player.
+        If Teddy wins, he will cheer.
+      </p>
+
+      <h3>Trivia</h3>
+
+      <p>
+        If button 4 is pressed from the home screen, it will
+        initiate Trivia. A random trivia fact will pop up
+        with 4 different answers. The player will select
+        the answer they want with one of the four colored
+        buttons. Each answer on screen will have an indicated
+        color. If the right answer is chosen, Teddy will
+        cheer for you.
+      </p>
+    </section>
+
+    <section>
+      <h2>Code Repository</h2>
+
+      <p>
+        <a href="https://github.com/BaguetteTheBaguette/Carnival_Teddy">
+          View the Carnival Teddy source code on GitHub
+        </a>
+      </p>
+    </section>
+
+    <footer>
+      Carnival Teddy · Principles of Integrated Engineering ·
+      Olin College of Engineering · Fall 2026
+    </footer>
+  </main>
+</body>
+</html>

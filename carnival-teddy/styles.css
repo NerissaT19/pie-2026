@@ -291,3 +291,114 @@ footer {
     height: auto;
   }
 }
+/* Homepage goals table */
+.goals-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 28px 0 48px;
+}
+
+.goals-table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.goals-table th,
+.goals-table td {
+  padding: 16px;
+  border: 1px solid #dedee6;
+  text-align: left;
+  vertical-align: top;
+}
+
+.goals-table thead th {
+  background: #f5f6fa;
+}
+
+.goals-table tbody th {
+  width: 18%;
+  color: #6744d8;
+  background: #fafafe;
+}
+
+.goals-table td:nth-of-type(1) {
+  width: 27%;
+}
+/* Embedded demonstration videos */
+.demo-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 8px;
+  margin: 20px 0;
+  background: #000;
+}
+/* Compact horizontal team cards */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  margin: 28px 0 48px;
+}
+
+.team-card {
+  min-width: 0;
+  padding: 16px 12px;
+  overflow: hidden;
+  border: 1px solid #e5e5eb;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.team-card > img {
+  display: block;
+  width: 100%;
+  max-width: 140px;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 8px;
+}
+
+.team-card-content {
+  padding: 16px 0 0;
+}
+
+.team-card h3 {
+  margin: 0 0 8px;
+  font-size: 19px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.team-card .team-role {
+  margin: 0;
+  color: #6744d8;
+  font-size: 14px;
+  font-weight: normal;
+  line-height: 1.5;
+}
+
+@media (max-width: 1100px) {
+  .team-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 360px) {
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+}

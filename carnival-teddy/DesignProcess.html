@@ -18,6 +18,7 @@
 
     <nav aria-label="Project pages">
       <a href="./">1. Home</a>
+      <a href="Videos.html">2. Videos</a>
       <a href="DesignProcess.html" aria-current="page">
         3. Design Process
       </a>
@@ -111,7 +112,7 @@
         <figure>
           <img
             src="design-plush.png"
-            alt="Yellow and striped Carnival Teddy stuffed-animal prototype">
+            alt="Carnival Teddy stuffed-animal prototype">
         </figure>
       </div>
     </section>
@@ -131,9 +132,9 @@
         lots of space for electronic components; however, the
         trade-off was that wire management was more critical
         since there were no longer specific channels for wires
-        to run through. However, this was remedied with lots of
-        color coding and zip-tying wires together to prevent a
-        spaghetti mess.
+        to run through. However, this was remedied with lots
+        of color coding and zip-tying wires together to prevent
+        a spaghetti mess.
       </p>
 
       <div class="design-gallery housing-gallery">
@@ -175,7 +176,7 @@
         a simple 1:1:1 gear train was adopted to translate the
         circular motion of a servo to alternate arm movements.
         The trade-off for this design change was that gears
-        have to be implemented carefully to ensure proper
+        had to be implemented carefully to ensure proper
         contact and meshing. Luckily, the mechanical subteam
         had experience with gears previously, allowing for a
         simple design to work on the first try, therefore
@@ -195,6 +196,83 @@
             alt="CAD view of the gear-driven arm mechanism">
         </figure>
       </div>
+    </section>
+
+    <section>
+      <h2>Electrical Design Iteration</h2>
+
+      <p>
+        At first we wanted to use an Arduino but we realized
+        that it would not have the processing power for our
+        games, so we changed to a Raspberry Pi. We initially
+        designed to have both buttons and LEDs however we
+        pivoted to just buttons when some of the LEDs did
+        not work. We also initially wanted to power the Pi
+        with a battery but we decided against that because
+        we could not find a battery that met our specifications.
+        We also initially had two servos but we made one so
+        the arms would move in sync.
+      </p>
+    </section>
+
+    <section>
+      <h2>Software Design Iteration</h2>
+
+      <p>
+        The Software went through many iterations. We knew
+        that we needed to control a servo (or 2), a screen,
+        the 5 buttons, the lights in the buttons, and all
+        the games that would be played on the screen.
+      </p>
+
+      <p>
+        We started by getting the Raspberry Pi installed to
+        work with VS Code and Python. We then made rock,
+        paper, scissors, lizard, spock (RPSLS) to make sure
+        we had a game to test. We got all of the buttons
+        connected to the Raspberry Pi and all of the code
+        written for both making the buttons work and making
+        the lights in them work. We also got the screen
+        working and screen code written. Eventually, all
+        game code was written.
+      </p>
+
+      <p>
+        We had trouble with the screen malfunctioning/not
+        having enough voltage. We also had problems with the
+        buttons not lighting up. We also did not have enough
+        time to make all the screens for the games until it
+        was too late. We did not want to be working in the
+        terminal on the screen and would need to have a bunch
+        of images displayed on the screen for every button
+        press/mode, and we did not have enough time to make
+        all those screens.
+      </p>
+
+      <p>
+        For these reasons, only 3 buttons have their lights
+        working, and we stuck with the MVP where only RPSLS
+        works and all the buttons work; there are just no
+        lights in them. Teddy works very well; we just wish
+        we had time to make screens for every game mode and
+        that the electrical components didn’t slow us down.
+      </p>
+    </section>
+
+    <section>
+      <h2>Final Design Iteration</h2>
+
+      <p>
+        In the end, the final iteration for Carnival Teddy
+        took all the best products from each subteam to
+        create a final teddy bear that could house all
+        electronic and mechanical components to showcase
+        Teddy’s games and interactions. While there is
+        always room to improve in the future, Carnival
+        Teddy was a fun project to test the team’s
+        capabilities and provide an in-depth learning
+        experience to carry on to future applications.
+      </p>
     </section>
 
     <footer>
