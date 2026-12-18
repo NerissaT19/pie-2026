@@ -23,12 +23,24 @@
 			</section>
 
 		<!-- DIAGRAM AND OVERVIEW -->
-        <section id="one" class="main style1 special">
+        <section id="one" class="main style1">
             <div class="container">
                 <h2>Overview</h2>
                 <img src="images/software_diagram.jpg" width="70%">
 				<p>The ultimate goal is to convert an image to a drawing on a whiteboard. This consists of converting an image to a list of points, estimating its current position using data from our sensors, figuring out how to get to the next point, and using our motors to get us there.</p>
-				<p><a href="https://github.com/olincollege/Toddler-Bot-PIE">Look at our code here!</a></p>
+				<p><a href="https://github.com/olincollege/Toddler-Bot-PIE">Look at our code here!</a> The dependencies are as follows:</p>
+				<ul>
+					<li>numpy</li>
+					<li>gpiozero</li>
+					<li>RPi.GPIO</li>
+					<li>RpiMotorLib</li>
+					<li>smbus2</li>
+					<li>board</li>
+					<li>adafruit_lsm6ds</li>
+					<li>svg.py (only if not using the pre-processed svgs)</li>
+					<li>svg.path (only if not using the pre-processed svgs)</li>
+					<li>matplotlib (only for testing/debugging)</li>
+				</ul>
             </div>
         </section>
 
