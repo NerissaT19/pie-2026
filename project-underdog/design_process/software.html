@@ -1,0 +1,446 @@
+
+
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.28.1 by Michael Rose
+  Copyright 2013-2026 Michael Rose - mademistakes.com | @mmistakes
+  Copyright 2024-2026 iBug - ibugone.com | @iBug
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="en-US" class="no-js" dir="ltr">
+  <head>
+    
+<meta charset="utf-8">
+
+
+<!-- begin _includes/seo.html --><title>Software Design - Project UNDERDOG</title>
+<meta name="description" content="We are Project UNDERDOG (UNDer Engineered Robotic DOG), a student team building  a robot quadruped for the class Principles of Integrated Engineering at Olin College">
+
+
+  <meta name="author" content="AUTHOR NAME">
+  
+
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Project UNDERDOG">
+<meta property="og:title" content="Software Design">
+<meta property="og:url" content="https://olincollege.github.io/pie-2026/project-underdog/design_process/software">
+
+
+  <meta property="og:description" content="We are Project UNDERDOG (UNDer Engineered Robotic DOG), a student team building  a robot quadruped for the class Principles of Integrated Engineering at Olin College">
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+
+<link rel="canonical" href="https://olincollege.github.io/pie-2026/project-underdog/design_process/software">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  
+</script>
+
+<!-- For all browsers -->
+<link rel="stylesheet" href="/pie-2026/project-underdog/assets/css/main.css">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
+
+
+
+    <!-- start custom head snippets -->
+
+<!-- insert favicons. use https://realfavicongenerator.net/ -->
+
+<!-- end custom head snippets -->
+
+  </head>
+
+  <body class="layout--single">
+    
+<nav class="skip-links" aria-label="Skip links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+    
+
+
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav" aria-label="Primary navigation">
+        
+          <a class="site-logo" href="/pie-2026/project-underdog/"><img src="/pie-2026/project-underdog/assets/images/size88_logo.png" alt="Project UNDERDOG"></a>
+        
+        <a class="site-title" href="/pie-2026/project-underdog/">
+          Project UNDERDOG
+          
+        </a>
+        <ul class="visible-links"><li class="masthead__menu-item">
+              <a
+                href="/pie-2026/project-underdog/design_process"
+                
+                
+              >Design Process</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/pie-2026/project-underdog/team"
+                
+                
+              >Team</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/pie-2026/project-underdog/appendix"
+                
+                
+              >Appendix</a>
+            </li></ul>
+        
+        <button class="greedy-nav__toggle hidden" type="button">
+          <span class="visually-hidden">Toggle menu</span>
+          <div class="navicon"></div>
+        </button>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+
+    <div class="initial-content">
+      
+
+
+
+
+
+
+
+<div id="main" role="main">
+  
+
+  <div class="sidebar sticky">
+  
+  
+    
+      
+      
+      
+      
+    
+    
+      
+<nav class="nav__list">
+  
+  <input id="ac-toc" name="accordion-toc" type="checkbox" />
+  <label for="ac-toc">Toggle menu</label>
+  <ul class="nav__items">
+    
+      
+      
+        <li>
+          
+            <a href="/pie-2026/project-underdog/"><span class="nav__sub-title">Home</span></a>
+          
+
+          
+        </li>
+      
+        <li>
+          
+            <a href="/pie-2026/project-underdog/design_process"><span class="nav__sub-title">Design Process</span></a>
+          
+
+          
+          <ul>
+            
+              <li><a href="/pie-2026/project-underdog/design_process/mechanical">Mechanical</a></li>
+            
+              <li><a href="/pie-2026/project-underdog/design_process/electrical">Electrical</a></li>
+            
+              <li><a href="/pie-2026/project-underdog/design_process/software" class="active">Software</a></li>
+            
+          </ul>
+          
+        </li>
+      
+        <li>
+          
+            <a href="/pie-2026/project-underdog/team"><span class="nav__sub-title">Team</span></a>
+          
+
+          
+        </li>
+      
+        <li>
+          
+            <a href="/pie-2026/project-underdog/appendix"><span class="nav__sub-title">Appendix</span></a>
+          
+
+          
+        </li>
+      
+    
+  </ul>
+</nav>
+
+    
+  
+  
+  </div>
+
+
+
+  <article class="page h-entry" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="Software Design">
+    
+    
+    
+
+    <div class="page__inner-wrap">
+      
+        <header>
+          <h1 id="page-title" class="page__title p-name" itemprop="headline">
+            <a href="https://olincollege.github.io/pie-2026/project-underdog/design_process/software" itemprop="url">Software Design
+</a>
+          </h1>
+          
+
+
+
+        </header>
+      
+
+      <section class="page__content e-content" itemprop="text">
+        
+          <aside class="sidebar__right sticky">
+            <nav class="toc" aria-label="Table of contents">
+              <header><h4 class="nav__title"><i class="fas fa-file-alt"></i> On this page</h4></header>
+              <ul class="toc__menu"><li><a href="#high-level-code">High Level Code</a><ul><li><a href="#basic-functionality">Basic Functionality</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#additional-features">Additional Features</a></li></ul></li><li><a href="#low-level-code">Low Level Code</a><ul><li><a href="#inverse-kinematics-node">Inverse Kinematics Node</a></li><li><a href="#joint-angle-sender-and-servo-controller">Joint Angle Sender and Servo Controller</a></li></ul></li><li><a href="#source-code">Source Code</a><ul><li><a href="#dependencies">Dependencies</a></li></ul></li></ul>
+            </nav>
+          </aside>
+        
+        <style>
+    .full-width-svg a {
+        width: 100%;
+        height: auto;
+    }
+</style>
+
+<p>The software design for this project was split between high and low level code. The high level code executes autonomous behaviors and acts on user input to create a set of foot positions that define where the legs on the robot should be. The low level code is then in charge of converting these foot positions into leg and servo angles before sending those angles as PWM signals to the motors. The system architecture diagram below illustrates this.</p>
+
+<figure class="full-width-svg"><a href="/pie-2026/project-underdog/assets/design_process/software/Software%20Arch%20Diagram.svg" class="image-popup" title="Software Architecture Diagram
+"><img src="/pie-2026/project-underdog/assets/design_process/software/Software%20Arch%20Diagram.svg" alt="System Architecture Diagram" /></a><figcaption>
+      Software Architecture Diagram
+
+    </figcaption></figure>
+
+<h2 id="high-level-code">High Level Code</h2>
+
+<h3 id="basic-functionality">Basic Functionality</h3>
+
+<p>The purpose of the high level code is to control where each foot goes in space at any given time. Our goal for this was to translate foot positions from intuitive, human readable controls. We wanted to be able to give any new user control of the robot and have them understand what effect each variable had on it. As a minimum viable product, we wanted to be able to tell the robot to walk forwards or backwards at a variable velocity. Implementing this functionality, and deciding how to do it well, was our goal for the first sprint of the project.</p>
+
+<p>We decided on an open-loop controller, meaning we would take no input from sensors on the robot. With this methodology, we trust that moving the feet in a pre-defined pattern will cause the robot to move as we want it to. This means that, for any given command velocity, the feet cycle through a pre-defined path in space. To define this path we use Bezier curves. By using Bezier curves we are easily able to change the shape the feet trace out while maintaining two key characteristics. We wanted the feet to move in a straight horizontal line when in contact with the floor so the body remains at a constant height. We also wanted the velocity of the feet to be continuous, any jumps in the velocity of the feet would mean a rapid acceleration of the legs which could cause the robot to lose balance. The other foot trajectory options we considered were elliptical, and cycloidal. While simpler to define, these options would not have given us the level of customizability we wanted. Defining the foot trajectories with Bezier curves allowed us to select key points that the feet would need to pass through, and decide what shape the feet would trace out between each key point with little effect on the other sections of the trajectory. This made it possible to decide exactly where and when the feet would make contact with the floor, and how they would move when they were supporting the robot.</p>
+
+<figure class=""><a href="/pie-2026/project-underdog/assets/design_process/software/desmos_bezier.gif" class="image-popup" title="Desmos animation showing the path feet take
+"><img src="/pie-2026/project-underdog/assets/design_process/software/desmos_bezier.gif" alt="git showing gait path" /></a><figcaption>
+      Desmos animation showing the path feet take
+
+    </figcaption></figure>
+
+<p>For our foot trajectory, as seen above, we decided to use three cubic Bezier curves defined by nine points. Points on the trajectory, in blue, control key positions of the feet; the points between them, in orange, control the shape of the path between those key positions. We decided that on the final product we would use a trot gait where two feet, diagonally opposite from each other, would be in sync, while the other two would be half a cycle out of phase from them. This way, two feet would always be able to support the center of mass, and twice per cycle all four feet would be on the ground at the same time. As can be seen in the animation above, there is always one pair of feet on the ground and the other pair touches down as soon as it lifts up. We also implemented a crawling gait as a possible alternative, where there would always be three feet on the floor, but knew from the beginning that it would likely perform worse. It was naturally slower and while it would have had more feet down at any time, there would be no guarantee that all of them would be supporting the robot. After testing both on the final version we stuck with the trot gait.</p>
+
+<h3 id="architecture">Architecture</h3>
+
+<figure class=""><a href="/pie-2026/project-underdog/assets/design_process/software/sprint1_leg.gif" class="image-popup" title="Recording of our leg from sprint 1 walking controlled by an Arduino
+"><img src="/pie-2026/project-underdog/assets/design_process/software/sprint1_leg.gif" alt="git of sprint 1 leg walking" /></a><figcaption>
+      Recording of our leg from sprint 1 walking controlled by an Arduino
+
+    </figcaption></figure>
+
+<p>For the first sprint of the project we implemented our foot trajectory on a single, two degree of freedom leg, proving that it was a viable method to control the feet. As seen above, this first version operates smoothly in two dimensions. For this iteration we used an Arduino to control the servos, and as such it was written in the Arduino programming language. For the final version we wanted to use ROS2 to run the software of the robot. This gave us access to ROS’s tools for debugging and testing modular code. It allowed us to work independently from each other much more effectively than if we had stuck to a less modular architecture.</p>
+
+<p>For the second sprint of the project we rewrote all of the high level code in python as a ROS2 node. This node, named `step_controller`, takes in a command velocity and outputs foot positions. The way it applies this velocity to the foot trajectory we defined is by scaling it. It always cycles at the same frequency, so, when the position in each axis it outputs is multiplied by the velocity, the robot takes longer steps in the same amount of time, making it walk at different speeds. We chose this method because it has a few convenient effects: it works just the same with negative velocities, giving it a velocity of zero makes it stand in place, and when expanded to the third dimension, it can oscillate in any direction perpendicular to the ground, meaning, with a three degree of freedom leg, it can walk in any direction without needing to rotate itself.</p>
+
+<figure class=""><a href="/pie-2026/project-underdog/assets/design_process/software/sprint2_leg.gif" class="image-popup" title="Recording of our leg from sprint 2 demonstrating more complex walking
+"><img src="/pie-2026/project-underdog/assets/design_process/software/sprint2_leg.gif" alt="git of sprint 1 leg walking" /></a><figcaption>
+      Recording of our leg from sprint 2 demonstrating more complex walking
+
+    </figcaption></figure>
+
+<p>For the second sprint, we wanted the feet to move in such a way that they could make the robot walk in any direction and rotate simultaneously. To do this, we decided to scale the trajectory of each foot in the x, y, and z directions (forward, left, and up). By having one scalar for each dimension, the effect on each one from each desired motion can be summed to make the robot walk straight, rotate, or travel along an arc. To safely transition from one velocity to another, instead of setting the scalars of the trajectory directly, new command velocities set their target values. Then, each time step, we move the scalars closer to their target values at a constant rate. This way, there are no jumps in the position, or velocity of the feet. As seen above, the leg with three degrees of freedom can move in any direction and smoothly transition between them.</p>
+
+<figure class=""><a href="/pie-2026/project-underdog/assets/design_process/software/rviz_trot.gif" class="image-popup" title="All four feet walking forward, relative to the body, as they would on the robot once assembled
+"><img src="/pie-2026/project-underdog/assets/design_process/software/rviz_trot.gif" alt="Visualization in RViz showing published points trace out feet positions" /></a><figcaption>
+      All four feet walking forward, relative to the body, as they would on the robot once assembled
+
+    </figcaption></figure>
+
+<h3 id="additional-features">Additional Features</h3>
+
+<p>With the basic functionality of the four, three degree of freedom legs implemented, we decided to elevate the controls of the robot by writing a teleoperation (teleop) node. The way the step controller was designed, it can take a command velocity from any other ROS node. This could be from the user or potentially an autonomous mode. For the final version we wrote a teleop node that utilizes a video game controller. Had we decided to simply use a keyboard for user input, the buttons for moving in any direction would either be pressed or not, there would be no way to smoothly change speeds. With the use of joysticks, we are able to choose the velocity of the robot dynamically without pausing its operation to tweak the speed.</p>
+
+<p>Once the new teleop node was implemented, we still had time left for the project and wanted to add more actions for the robot. The first of these changes the angle of the robot’s body. We wanted the robot to be able to look up at people so we added a new variable to the controller — command pitch. This affects what angle the body is, and allows it to move its head up and down. We implemented it in a similar way as the foot trajectory scalars where it ramps towards a target angle to keep the foot positions continuous. We found that this was a great addition to the expressiveness of the robot and we shortly updated it to include rolling the body angle side to side. With this addition we combined both pitch and roll into a command angle to control the body.</p>
+
+<p>Inspired by other robot dogs, and how some of them dance, we decided to add a feature to the controller that causes the robot to do a dance of its own. This simply adds to the step trajectory’s vertical (z) scalar, making it play through a similar animation as trotting but without moving horizontally. Finally, we added a control that raises and lowers the height of the robot’s body. These additional behaviors, and how they can be used together, greatly increase how expressive the user can be when operating the robot. We chose these behaviors because they are all possible to execute in any combination with each other. This way there are a much larger set of unique possible states the robot can be in, allowing for more user creativity with the robot’s expression.</p>
+
+<h2 id="low-level-code">Low Level Code</h2>
+
+<p>The low level code starts with the inverse kinematics node consuming foot positions. The inverse kinematics node converts the foot positions set to joint angles then to servo angles. The servo angles are then sent over to the join angle sender node. This node is responsible for sending servo angles to a raspberry pi pico which actually sends the PWM signals to our servo motors. The motors are controlled on the RPi pico because it has PWM channels while the Jetson nano our ROS code is running on does not.</p>
+
+<figure class="full-width-svg"><a href="/pie-2026/project-underdog/assets/design_process/software/Low%20level%20software%20flow.svg" class="image-popup" title="Diagram showing the flow of information through the low level code
+"><img src="/pie-2026/project-underdog/assets/design_process/software/Low%20level%20software%20flow.svg" alt="diagram showing the flow of information through the low level code" /></a><figcaption>
+      Diagram showing the flow of information through the low level code
+
+    </figcaption></figure>
+
+<h3 id="inverse-kinematics-node">Inverse Kinematics Node</h3>
+
+<p>The inverse kinematics node is provided with foot positions by one of several potential sources. The main source comes from the step controller, but additional nodes can also output raw foot positions to enable more granular control if desired. Foot positions provided to inverse kinematics node are provided in a frame relative to the floor underneath each hip. To be used by the inverse kinematics node the first step is to convert these to a hip relative frame. Once the hip has been covered we can start the calculating inverse kinematics.</p>
+
+<p>We based our inverse kinematics on the documentation for inverse kinematics calculations done with the Unitree Go2 robot dog. This dog implements a similar leg mechanism to us so we are able to use very similar inverse kinematics The diagram below shows the placement of theta 1, 2 and 3. Which control the angle of the hip roll, pitch, and knee joint respectively. The lengths of the joins of our leg are also captured by the length L2, L3, and L4. Where these lengths are the length of the thigh, hip and the distance from the foot to the center of rotation parallel to the ground respectively.</p>
+
+<figure class=""><a href="/pie-2026/project-underdog/assets/design_process/software/ik_diagram.png" class="image-popup" title="Diagram showing the position of L1-4 and Theta 1-3
+"><img src="/pie-2026/project-underdog/assets/design_process/software/ik_diagram.png" alt="Diagram showing L1-4 and theta 1-3" /></a><figcaption>
+      Diagram showing the position of L1-4 and Theta 1-3
+
+    </figcaption></figure>
+
+<p>Once performing inverse kinematics we are left with values for thetas 1, 2 and 3. However, our actuators do not map perfectly to these angles, so once we have our theta values we compute angles for each servo motor. This process is when servo calibration and chirality of the legs comes into play. We went through the geometric calculations to determine what angle each servo should be at relative to its center point (approximately the middle of the servo’s ranges of motion). In an ideal world 90 degrees would be every servo, but in practice each servo horn cannot be perfectly aligned to this point. To account for this we perform servo calibration. This process involves getting each servo close by horn alignment then driving the leg so that it is at the center position (typically an angle within 5 degrees of 90). Once each leg is centered we record the angle which gets it to its center point. Output servo angles are based off of this center.</p>
+
+<figure class=""><a href="/pie-2026/project-underdog/assets/design_process/software/harlan_leg_math.jpg" class="image-popup" title="Image of Harlan calculating inverse kinematics with our sprint 1 leg
+"><img src="/pie-2026/project-underdog/assets/design_process/software/harlan_leg_math.jpg" alt="Image of Harlan looking at the math with a leg" /></a><figcaption>
+      Image of Harlan calculating inverse kinematics with our sprint 1 leg
+
+    </figcaption></figure>
+
+<p>We anticipated inverse kinematics would be a substantial challenge so we started working on it from the first stage of our project. Our first prototype of the leg system was made on an Arduino and included only inverse kinematics and an early prototype of the step controller. The inverse kinematics math has not changed since that early design iteration besides implementing it into a ROS node. Addressing this challenge early into the design process allowed us to test it with few other things getting in the way, and started us with a good foundation moving forward.</p>
+
+<h3 id="joint-angle-sender-and-servo-controller">Joint Angle Sender and Servo Controller</h3>
+
+<p>Once the servo angles are computed, they are passed to a final ROS node which communicates with the Raspberry Pi Pico servo controller. The Jetson doesn’t control the servos directly, since it doesn’t have the hardware for the 12 PWM channels required by the servos. Instead, it communicates with the Pico over USB serial connection, sending servo timing information and receiving voltage readings. Each servo angle packet is a <a href="https://en.wikipedia.org/wiki/Consistent_Overhead_Byte_Stuffing">consistent-overhead-byte-stuffing</a> (COBS) delimited frame with a CRC checksum. This allows for easy frame differentiation, since COBS makes all 0 bytes be exclusively frame boundaries, as well as providing error checking to make sure that no bit corruption occured during transmission. The Pico then decodes these packets, verifies the checksum, unpacks the servo values, and sets its PWM channels to the appropriate duty cycles. This communication link proved rock-solid and allowed the Jetson to handle the bulk of the computational work while taking advantage of the Pico’s specialized hardware.</p>
+
+<h2 id="source-code">Source Code</h2>
+
+<p>Our source code is available in our github repository here:<br />
+<a href="https://github.com/Project-UNDERDOG/underdog_ros">https://github.com/Project-UNDERDOG/underdog_ros</a></p>
+
+<p>The code on the servo controller is available at <a href="https://github.com/Project-UNDERDOG/underdog_servo_ctl">Project-UNDERDOG/underdog_servo_ctl</a>.</p>
+
+<h3 id="dependencies">Dependencies</h3>
+
+<p>Our main dependency that will need to be installed is Pixi, which is our package manager. All other ROS and Python dependencies are managed through Pixi and are installed automatically. However, a full list is still available below. (This list does not include the full list of dependencies of these packages.)</p>
+
+<ul>
+  <li><a href="https://pixi.prefix.dev/latest/">Pixi</a></li>
+  <li><a href="https://docs.ros.org/en/jazzy/About-ROS.html">ROS (Jazzy)</a></li>
+  <li><a href="https://pypi.org/project/pyserial/">pyserial</a></li>
+  <li><a href="https://pypi.org/project/pytest/">pytest</a></li>
+  <li><a href="https://pypi.org/project/cobs/">cobs</a></li>
+  <li><a href="https://pypi.org/project/inputs/">inputs</a></li>
+</ul>
+
+<p>Additionally, the servo controller uses the <a href="https://github.com/bakercp/PacketSerial/tree/master">PacketSerial</a> library for COBS.</p>
+
+        
+      </section>
+
+      <footer class="page__meta">
+        
+        
+
+  
+
+  
+
+
+        
+
+
+
+      </footer>
+
+      
+
+      
+
+
+    </div>
+
+    
+  </article>
+
+  
+  
+</div>
+
+      
+    </div>
+
+    
+
+    <div id="footer" class="page__footer">
+      <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        
+
+
+
+<div class="page__footer-copyright">&copy; 2026 <a href="https://olincollege.github.io">Project UNDERDOG</a>. Powered by <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/jekyll-themes/minimal-mistakes/" rel="nofollow">Minimal Mistakes</a>.</div>
+
+      </footer>
+    </div>
+
+    
+
+  <script src="/pie-2026/project-underdog/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+
+
+
+  </body>
+</html>

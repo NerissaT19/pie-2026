@@ -1,0 +1,384 @@
+
+
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.28.1 by Michael Rose
+  Copyright 2013-2026 Michael Rose - mademistakes.com | @mmistakes
+  Copyright 2024-2026 iBug - ibugone.com | @iBug
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="en-US" class="no-js" dir="ltr">
+  <head>
+    
+<meta charset="utf-8">
+
+
+<!-- begin _includes/seo.html --><title>Electrical Design - Project UNDERDOG</title>
+<meta name="description" content="We are Project UNDERDOG (UNDer Engineered Robotic DOG), a student team building  a robot quadruped for the class Principles of Integrated Engineering at Olin College">
+
+
+  <meta name="author" content="AUTHOR NAME">
+  
+
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Project UNDERDOG">
+<meta property="og:title" content="Electrical Design">
+<meta property="og:url" content="https://olincollege.github.io/pie-2026/project-underdog/design_process/electrical">
+
+
+  <meta property="og:description" content="We are Project UNDERDOG (UNDer Engineered Robotic DOG), a student team building  a robot quadruped for the class Principles of Integrated Engineering at Olin College">
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+
+<link rel="canonical" href="https://olincollege.github.io/pie-2026/project-underdog/design_process/electrical">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  
+</script>
+
+<!-- For all browsers -->
+<link rel="stylesheet" href="/pie-2026/project-underdog/assets/css/main.css">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
+
+
+
+    <!-- start custom head snippets -->
+
+<!-- insert favicons. use https://realfavicongenerator.net/ -->
+
+<!-- end custom head snippets -->
+
+  </head>
+
+  <body class="layout--single">
+    
+<nav class="skip-links" aria-label="Skip links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+    
+
+
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav" aria-label="Primary navigation">
+        
+          <a class="site-logo" href="/pie-2026/project-underdog/"><img src="/pie-2026/project-underdog/assets/images/size88_logo.png" alt="Project UNDERDOG"></a>
+        
+        <a class="site-title" href="/pie-2026/project-underdog/">
+          Project UNDERDOG
+          
+        </a>
+        <ul class="visible-links"><li class="masthead__menu-item">
+              <a
+                href="/pie-2026/project-underdog/design_process"
+                
+                
+              >Design Process</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/pie-2026/project-underdog/team"
+                
+                
+              >Team</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/pie-2026/project-underdog/appendix"
+                
+                
+              >Appendix</a>
+            </li></ul>
+        
+        <button class="greedy-nav__toggle hidden" type="button">
+          <span class="visually-hidden">Toggle menu</span>
+          <div class="navicon"></div>
+        </button>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+
+    <div class="initial-content">
+      
+
+
+
+
+
+
+
+<div id="main" role="main">
+  
+
+  <div class="sidebar sticky">
+  
+  
+    
+      
+      
+      
+      
+    
+    
+      
+<nav class="nav__list">
+  
+  <input id="ac-toc" name="accordion-toc" type="checkbox" />
+  <label for="ac-toc">Toggle menu</label>
+  <ul class="nav__items">
+    
+      
+      
+        <li>
+          
+            <a href="/pie-2026/project-underdog/"><span class="nav__sub-title">Home</span></a>
+          
+
+          
+        </li>
+      
+        <li>
+          
+            <a href="/pie-2026/project-underdog/design_process"><span class="nav__sub-title">Design Process</span></a>
+          
+
+          
+          <ul>
+            
+              <li><a href="/pie-2026/project-underdog/design_process/mechanical">Mechanical</a></li>
+            
+              <li><a href="/pie-2026/project-underdog/design_process/electrical" class="active">Electrical</a></li>
+            
+              <li><a href="/pie-2026/project-underdog/design_process/software">Software</a></li>
+            
+          </ul>
+          
+        </li>
+      
+        <li>
+          
+            <a href="/pie-2026/project-underdog/team"><span class="nav__sub-title">Team</span></a>
+          
+
+          
+        </li>
+      
+        <li>
+          
+            <a href="/pie-2026/project-underdog/appendix"><span class="nav__sub-title">Appendix</span></a>
+          
+
+          
+        </li>
+      
+    
+  </ul>
+</nav>
+
+    
+  
+  
+  </div>
+
+
+
+  <article class="page h-entry" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="Electrical Design">
+    
+    
+    
+
+    <div class="page__inner-wrap">
+      
+        <header>
+          <h1 id="page-title" class="page__title p-name" itemprop="headline">
+            <a href="https://olincollege.github.io/pie-2026/project-underdog/design_process/electrical" itemprop="url">Electrical Design
+</a>
+          </h1>
+          
+
+
+
+        </header>
+      
+
+      <section class="page__content e-content" itemprop="text">
+        
+          <aside class="sidebar__right sticky">
+            <nav class="toc" aria-label="Table of contents">
+              <header><h4 class="nav__title"><i class="fas fa-file-alt"></i> On this page</h4></header>
+              <ul class="toc__menu"><li><a href="#design-process">Design Process</a><ul><li><a href="#criteria-and-constraints">Criteria and Constraints</a></li><li><a href="#actuators">Actuators</a></li><li><a href="#power">Power</a></li><li><a href="#computation">Computation</a></li></ul></li><li><a href="#results">Results</a></li></ul>
+            </nav>
+          </aside>
+        
+        <figure class=""><a href="/pie-2026/project-underdog/assets/design_process/electrical/underdog-electrical-schem-v1.png" class="image-popup" title="Electrical system diagram for the robot.
+"><img src="/pie-2026/project-underdog/assets/design_process/electrical/underdog-electrical-schem-v1.png" alt="Electrical system diagram" /></a><figcaption>
+      Electrical system diagram for the robot.
+
+    </figcaption></figure>
+
+<h2 id="design-process">Design Process</h2>
+
+<h3 id="criteria-and-constraints">Criteria and Constraints</h3>
+
+<p>The first step of the electrical design process was to identify the criteria and constraints for the system.
+Our most significant constraint was cost - we had a budget of $250-$350 in new parts. We were also highly constrained by timeline, as we had only 8 weeks total for the project and wanted to have several iteration cycles in that time. Our criteria were that the electrical system had to be able to power the actuators and computation, be battery powered, and avoid imposing significant constraints on the mechanical design (e.g. mass, language/computing power).</p>
+
+<h3 id="actuators">Actuators</h3>
+
+<p>We started by speccing out the actuators we’d use, which would use the majority of our budget and determine both the power the rest of the electrical system would need to provide as well as the mechanical ability of the robot. The priorities for this selection were cost, then torque, then speed. Because we need 12 actuators (3 per leg), each actuator would need to cost less than ~$20, which places brushless DC motors well out of reach and limits us to hobby servo motors. After a lot of research, we settled on the <a href="https://www.amazon.com/gp/product/B0H368XN82">DS3420</a> 40kg-cm servos, which some back-of-the-napkin math suggested would be enough to support a 2-4kg body, which is enough mass allowance to prevent the mechanical subteam from having to lightweight everything.</p>
+
+<figure class=""><a href="/pie-2026/project-underdog/assets/design_process/electrical/servo_testing_2.jpg" class="image-popup" title="Testing the pulse timing of the DS3420 servos.
+"><img src="/pie-2026/project-underdog/assets/design_process/electrical/servo_testing_2.jpg" alt="Testing the pulse timing of the DS3420 servos." /></a><figcaption>
+      Testing the pulse timing of the DS3420 servos.
+
+    </figcaption></figure>
+
+<h3 id="power">Power</h3>
+
+<p>We wanted to be wireless, so we needed a battery. Due to the high currents drawn by the servos, we chose a LiPo battery for its low cost and high current output. We selected a 2S LiPo battery as it was the lowest voltage that was still high enough for all components, and 5200mAh size as a balance of cost, size, and capacity.</p>
+
+<p>Our servos are picky about their voltage and want 4.8-6.8V, which doesn’t overlap with the LiPo’s range of 7.4-8.4V, so we needed buck converters to step down the voltage. One option for this and the rest of the electrical system would have been to design a custom PCB. This would have been more compact, less likely to break, and given us more control over components choice. However, using a PCB would have meant waiting weeks between electrical iterations and holding up the rest of the team, or paying far more than was in our budget. Instead, we decided to use off-the-shelf breakout boards for the buck converters and other components. The best value buck converters we found were <a href="https://www.amazon.com/EC-Buying-XL4005-Adjustable-Applications/dp/B0GW8JSBN9">these</a>, rated for 5A max and costing $2 each. Based on early testing, each leg draws 1-3A when in use. We used one buck converter per leg, which is within spec as long as nothing stalls.</p>
+
+<h3 id="computation">Computation</h3>
+
+<p>The servos need something to control them. For sending PWM signals to the servos directly, we chose the Raspberry Pi Pico, since we were familiar with the RP2040 chip that powers it. It has enough PWM channels to drive all the servos, as long as we were intentional with our pin assignments. We mounted the Pico on a protoboard to balance resilience with ease of assembly.</p>
+
+<figure class=""><a href="/pie-2026/project-underdog/assets/design_process/electrical/servo_ctrl_schem.png" class="image-popup" title="Diagram of the protoboard with the Pico on it. Power to each trio of leg servos comes in from the offboard buck converters. The back-left leg’s servo voltage is monitored through a voltage divider to know when the battery is low.
+"><img src="/pie-2026/project-underdog/assets/design_process/electrical/servo_ctrl_schem.png" alt="Diagram of the protoboard with the Pico on it." /></a><figcaption>
+      Diagram of the protoboard with the Pico on it. Power to each trio of leg servos comes in from the offboard buck converters. The back-left leg’s servo voltage is monitored through a voltage divider to know when the battery is low.
+
+    </figcaption></figure>
+
+<p>However, we didn’t want to write all our code on the Pico. All of our software team members were also learning ROS in the Computational Robotics course, and ROS was the natural choice for a project of this complexity. It allowed for better collaboration, testing, and developer experience than writing directly for the Pico would have. This meant we needed some form of single-board computer (SBC) on the robot. A Raspberry Pi would have worked, but one of our team members had a Jetson Nano on hand, and we chose that because it was the most powerful SBC we had available and we had hopes of using its GPU for computer vision tasks. The Jetson Nano requires 5V at a few amps, so it gets its own buck converter.</p>
+
+<p>To connect the Jetson Nano to the Pico, we used USB, which is easy to use and also carries power, avoiding the need for additional wires for SPI, UART, I2C, etc. We also added two cooling fans, powered by the Jetson Nano’s buck converter. We didn’t expect anything to get <em>too</em> hot, but the amperage rating of the buck converters comes from their thermal constraints, so active cooling gives us a bit more headroom.</p>
+
+<p>We had planned to include a Zed Mini stereo camera for computer vision tasks, but didn’t have time to integrate it. See our <a href="https://project-underdog.github.io/comprobo_final">Computational Robotics final project</a> for the progress we made on that front.</p>
+
+<h2 id="results">Results</h2>
+
+<p>This electrical system, once implemented, met our criteria without violating our constraints. We built the system iteratively over the sprints, starting with the servos, adding the Jetson and buck converters, and finally adding the fans. The only time something didn’t work as planned was when one of our buck converters went bad and we had to replace it.</p>
+
+<figure class=""><a href="/pie-2026/project-underdog/assets/design_process/electrical/electronics_five_bucks.jpg" class="image-popup" title="The electrical system, outside of the dog, without fans.
+"><img src="/pie-2026/project-underdog/assets/design_process/electrical/electronics_five_bucks.jpg" alt="The electrical system, outside of the dog, without fans." /></a><figcaption>
+      The electrical system, outside of the dog, without fans.
+
+    </figcaption></figure>
+
+<figure class=""><a href="/pie-2026/project-underdog/assets/design_process/electrical/completed_top_view.jpg" class="image-popup" title="The completed robot from the top, showing the electrical system integrated below the top cover.
+"><img src="/pie-2026/project-underdog/assets/design_process/electrical/completed_top_view.jpg" alt="The completed robot from the top, showing the electrical system integrated below the top cover." /></a><figcaption>
+      The completed robot from the top, showing the electrical system integrated below the top cover.
+
+    </figcaption></figure>
+
+        
+      </section>
+
+      <footer class="page__meta">
+        
+        
+
+  
+
+  
+
+
+        
+
+
+
+      </footer>
+
+      
+
+      
+
+
+    </div>
+
+    
+  </article>
+
+  
+  
+</div>
+
+      
+    </div>
+
+    
+
+    <div id="footer" class="page__footer">
+      <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        
+
+
+
+<div class="page__footer-copyright">&copy; 2026 <a href="https://olincollege.github.io">Project UNDERDOG</a>. Powered by <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/jekyll-themes/minimal-mistakes/" rel="nofollow">Minimal Mistakes</a>.</div>
+
+      </footer>
+    </div>
+
+    
+
+  <script src="/pie-2026/project-underdog/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+
+
+
+  </body>
+</html>
