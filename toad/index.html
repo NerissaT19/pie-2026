@@ -21,6 +21,8 @@
 <header class="site">
   <a class="home" href="../">PIE Fall 2026</a>
   <nav aria-label="Sections">
+    <a href="#demo">Demo</a>
+    <a href="#design-process">Design</a>
     <a href="#prototype">MVP</a>
     <a href="#mechanical">Mechanical</a>
     <a href="#electrical">Electrical</a>
@@ -50,10 +52,34 @@
   </div>
 </section>
 
+<section id="demo" class="demo">
+  <h2>Tracking in action</h2>
+  <div class="demo-videos">
+    <figure>
+      <video src="media/tracking-smooth.mp4" poster="media/tracking-smooth.jpg" width="1280" height="720" controls muted loop playsinline autoplay preload="metadata"></video>
+      <figcaption>What the camera records while the gimbal tracks its subject.</figcaption>
+    </figure>
+    <figure>
+      <video src="media/tracking-external.mp4" poster="media/tracking-external.jpg" width="540" height="960" controls muted loop playsinline autoplay preload="metadata"></video>
+      <figcaption>The gimbal from the outside.</figcaption>
+    </figure>
+  </div>
+</section>
+
 <section class="intro">
   <h2>Introduction</h2>
   <div class="prose">
-    <p>Our goal is to create a three-axis gimbal that stabilizes film and photography using live tracking from the camera's video feed. By controlling the camera's roll, pitch, and yaw, we ensure smooth footage without jitter and help center targets. Using the camera's video output is a novel approach unused by any tracking gimbal. All other commercially available gimbals use a separate webcam for tracking. Our decision to use the camera's video feed lets us track things much farther away and smaller because the camera records at higher resolution and has a zoom lens. That means it can track things in finer detail and farther away. The tradeoff stems from our camera: significant buffering occurs between compression and decompression of the video signal, which makes it difficult to achieve a low response time.</p>
+    <p>Our goal is to create a three-axis gimbal that stabilizes film and photography using live tracking from the camera's video feed. By controlling the camera's roll, pitch, and yaw, we ensure smooth footage without jitter and help center targets. Using the camera's video output is a novel approach that we could not find in any other tracking gimbal. All other commercially available gimbals use a separate webcam for tracking. Our decision to use the camera's video feed lets us track smaller things in finer detail and much farther away, because the camera records at higher resolution and has a zoom lens. The tradeoff stems from our camera: significant buffering occurs between compression and decompression of the video signal, which makes it difficult to achieve a low response time.</p>
+  </div>
+</section>
+
+<section id="design-process">
+  <h2>Design Process</h2>
+  <div class="prose">
+    <p>Our design process had three main phases: brainstorming, MVP, and final product.</p>
+    <p>The main decision we made during brainstorming was that we wanted to do something novel by making a tracking gimbal that uses the video feed on the camera itself. We looked into existing tracking gimbals and found that they all required an external camera for a tracking module, rather than just adding an HDMI output. Additionally, this allows for much finer precision at farther distances. The video feed from an actual camera is much higher quality than a basic webcam, and it can be zoomed in optically from the lens. The main tradeoff is latency: since the library's cameras are not built for livestreaming, there is a substantial latency just to get the frames from the camera to the Nano.</p>
+    <p>In the MVP, the main design decision we made was to pivot from tracking sports to tracking people. Since our MVP couldn't get low enough latency to track a basketball, we decided to track people walking around rather than sports, which simply have too much acceleration. This made us lose part of our initial vision for what the product should be, but it helped us create a more realistic vision for what we could make.</p>
+    <p>When we moved to the final product with all three axes, we had to decide whether to buy three new motors, or buy only two and accept motors of unequal strength. We chose to buy two new, bigger motors, and keep the smaller motor we had for the wrist (pitch) axis, which has the lowest moment of inertia. That let us get the best possible motors for the shoulder and elbow, and minimized any downside, since the smaller motor is strong enough to move the pitch axis.</p>
   </div>
 </section>
 
@@ -104,6 +130,25 @@
       <p>While testing our design, we found that the gimbal motors (especially the wrist) heated up intensely; this was because the thermal model assumed clean airflow around the metal motor body. To remedy this, we created a final iteration which dropped the motor baffling completely, exposing the metal of the motor to the cool air.</p>
     </li>
   </ol>
+
+  <div class="prose">
+    <p>Adapting from one axis created some design questions. We needed three motors in total, but already had one. Rather than getting three new motors of equal strength, we decided to get two stronger motors, and keep the weaker motor we had for the wrist (pitch) axis, which requires the least torque.</p>
+    <p>We aligned motors with the yaw and pitch axes, and set the roll motor off-axis, which distributes the forces more evenly. It also lets the stand fold into a transportable mode: the beams align in a single plane, so the gimbal can be placed in a small case or pack.</p>
+    <p>The handle lets the user hold the gimbal clear of the motors and camera, while also mounting all the other necessary components, like the touchscreen and electronics. We engineered both the handle and the arms to have a factor of safety of 15 or higher against the highest load case: someone holding the camera sideways, extended all the way from its base.</p>
+    <p>With such a complex system, there are many wires to route. Each motor has its own power and encoder wires. The IMU connects to the Nano, the camera uses HDMI, and the Nano connects to the Teensy over micro-USB. The ESCs are powered by a barrel jack and the Nano by USB-C. The touchscreen uses USB and HDMI, and connecting from a laptop needs the Ethernet port.</p>
+    <p>To improve wire management, there are slots in the arms. We also used zip ties and coils to keep the wires organized. Even so, the sheer number of cables made spacing the electronics mounting and board difficult. We settled on a two-tiered PLA case: the Nano sits on the lowest level and connects up to the Teensy with its USB cable, which is zip-tied short. Most of the Nano's connectors have enough space on its left side for the necessary cables, and they don't interfere with the Teensy's wiring.</p>
+    <p>As the base of the handles, we used two square carbon fiber rods. We clamp onto them with a bolt-tightened friction fit: tightening the bolt closes the gap around the carbon fiber, so it grips the rod tightly.</p>
+  </div>
+  <div class="photos fea">
+    <figure>
+      <img src="media/von_Mises_stress_isometric.jpg" width="1600" height="1236" loading="lazy" alt="Finite element plot of von Mises stress on the gimbal arm under the sideways load case.">
+      <figcaption>Von Mises stress under the worst-case load.</figcaption>
+    </figure>
+    <figure>
+      <img src="media/displacement_isometric.jpg" width="1600" height="1236" loading="lazy" alt="Finite element plot of displacement on the gimbal arm under the sideways load case.">
+      <figcaption>Displacement under the same load.</figcaption>
+    </figure>
+  </div>
 
   <h3 class="view-title" id="assembly">System Diagram</h3>
   <p class="prose">This is our CAD. Drag to turn it, move the joints, or pull it apart. The colored ring at each joint is the motor's rotor, the part that spins; the dashed line is the axis it spins about.</p>
@@ -178,8 +223,8 @@
   <div class="split photo-right">
     <div class="prose">
       <p>Our electrical system can be separated into compute-heavy processing &amp; user interaction, and high-frequency motor control.</p>
-      <p>On the processing side, we have a Jetson Nano connected to a screen, camera, and IMU to provide information on the gimbal's orientation relative to its target and current heading. This passes information to a Teensy 4.0, which produces 9 independent PWM signals for each motor’s phase and interprets the encoder feedback from each joint. The two lower joints use large GM5208 brushless motors driven by a SimpleFOC Mini, with their encoder exposed as raw hall effect data via a general input pin. The wrist joint is driven by an FIT1036, also sourced through a SimpleFOC Mini, but with an I2C-enabled encoder.</p>
-      <p>Our motor control and processing pipelines are also divided physically. The Teensy 4.0 has an independent protoboard routing it to the ESCs and encoders, while the Jetson Nano uses its general development carriage and communicates with the Teensy via USB.</p>
+      <p>On the processing side, we have a Jetson Nano connected to a screen, camera, and IMU to provide information on the gimbal's orientation relative to its target and current heading. This passes information to a Teensy 4.1, which produces 9 independent PWM signals for each motor’s phase and interprets the encoder feedback from each joint. The two lower joints use large GM5208 brushless motors driven by a SimpleFOC Mini, with their encoder exposed as raw hall effect data via a general input pin. The wrist joint is driven by an FIT1036, also driven by a SimpleFOC Mini, but with an I2C-enabled encoder.</p>
+      <p>Our motor control and processing pipelines are also divided physically. The Teensy 4.1 has an independent protoboard routing it to the ESCs and encoders, while the Jetson Nano uses its development carrier board and communicates with the Teensy via USB.</p>
       <p>We have separate power supplies for logic and motor drives. We supply our logic boards with 5V at 2A, and our motors each receive 20V, with a cumulative 2.2A.</p>
       <table class="joints">
         <caption>What drives each joint</caption>
@@ -210,8 +255,12 @@
     <div class="prose">
       <p>The computer subsystem implements a real-time computer vision and predictive control pipeline for autonomous object tracking. It uses YOLO26s for object detection, ByteTrack and BoT-SORT for object tracking on the Jetson Nano and laptop, respectively, and TensorRT for GPU-accelerated inference on the Jetson Nano.</p>
       <p>Camera calibration, lens distortion correction, and coordinate transformation convert image-space detections into base-frame target angles. A constant-velocity Kalman filter estimates and predicts target motion, while innovation gating, adaptive rate correction, and soft deadband compensation improve tracking stability.</p>
-      <p>The host generates continuous ramp-based position and velocity setpoints and communicates with the STM32H7 microcontroller through a bidirectional serial interface.</p>
+      <p>The host generates continuous ramp-based position and velocity setpoints and communicates with the Teensy 4.1 microcontroller through a bidirectional serial interface.</p>
       <p>Latency is minimized through GPU-accelerated preprocessing, pipelined computation, and region-of-interest inference.</p>
+      <p>Using full vision tracking on every frame is far too computationally intensive, even for a Jetson Nano, so we employed several techniques to reduce processing time. The first was to only look at frames at 30fps rather than 60fps. Then, for those frames, rather than doing object identification, we use a cheaper point tracking algorithm. If we know where the object we're tracking was in the last frame, we can track its points over time and estimate where it likely is without needing to classify the entire screen. Then, every 5 frames, instead of running detection over the entire screen, we take a kernel of pixels around the location where the object is likely to be.</p>
+      <p class="note"><em>We used coding agents to assist in our software design process. All primary motivation and thoughts were still ours, and we only used it to help research or put thoughts into software when the method to do that was unfamiliar.</em></p>
+      <p>While we didn't have a specific benchmark that we needed to hit, the main considerations for all software changes were latency and overshoot. If we made the gimbal completely reactive, it would jerk around substantially and make footage unusable, even if the target was very close to the center. As such, we used the time until the object is within 4 degrees of center and the number of oscillations as the two primary metrics for deciding on changes.</p>
+      <p>Our code is on GitHub: <a href="https://github.com/leoliao0606-creator/The-Toad">github.com/leoliao0606-creator/The-Toad</a></p>
     </div>
     <figure>
       <a href="media/software-pipeline.webp"><img src="media/software-pipeline.webp" width="1416" height="2048" loading="lazy" alt="Flowchart of the pan-axis pipeline in five stages: camera and capture, detect and track, pan planner on the host, serial link, and STM32H7 firmware, with the motor angle fed back to the planner."></a>
@@ -233,7 +282,7 @@
       <tr><th scope="row">Adafruit LSM6DS3</th><td class="num">1</td><td class="num">$9.95</td><td class="num">$9.95</td><td><a href="https://www.adafruit.com/product/4503">Adafruit</a></td></tr>
       <tr><th scope="row">NVIDIA Jetson Orin</th><td class="num">1</td><td class="num">$399.00</td><td class="num">$399.00</td><td><a href="https://www.sparkfun.com/nvidia-jetson-orin-nano-developer-kit.html">SparkFun</a></td></tr>
       <tr><th scope="row">UGREEN 2k HDMI capture card</th><td class="num">1</td><td class="num">$19.99</td><td class="num">$19.99</td><td><a href="https://www.amazon.com/dp/B0DT9DY312">Amazon</a></td></tr>
-      <tr><th scope="row">Elecro 5in display</th><td class="num">1</td><td class="num">$42.99</td><td class="num">$42.99</td><td><a href="https://www.amazon.com/dp/B0CYKXCM8J">Amazon</a></td></tr>
+      <tr><th scope="row">Elecrow 5in display</th><td class="num">1</td><td class="num">$42.99</td><td class="num">$42.99</td><td><a href="https://www.amazon.com/dp/B0CYKXCM8J">Amazon</a></td></tr>
       <tr><th scope="row">Carbon fiber square tubes, 18in</th><td class="num">2</td><td class="num">$8.00</td><td class="num">$16.00</td><td></td></tr>
     </tbody>
     <tfoot><tr><th scope="row" colspan="3">Total</th><td class="num">$771.79</td><td></td></tr></tfoot>
