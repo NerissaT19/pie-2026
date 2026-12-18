@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Evil Incorporated — PIE Fall 2026</title>
     <link rel="stylesheet" href="styles.css">
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>        
 </head>
 <body>
 
@@ -25,37 +24,255 @@
     <nav>
       <ul>
         <li><a href="#homepage">Homepage</a></li>
-        <li><a href="#budget-breakdown">Budget Breakdown</a></li>
-        <li><a href="#data-energy-flow">Data and Energy Flow</a></li>
-        <li><a href="#software">Software</a></li>
-        <li><a href="#electrical">Electrical</a></li>
+        <li><a href="#design-process">Design Process</a></li>
+        <li><a href="#system-diagrams">System Diagrams</a></li>
         <li><a href="#mechanical">Mechanical</a></li>
-        <li><a href="#prototype">Prototype</a></li>
+        <li><a href="#electrical">Electrical</a></li>
+        <li><a href="#software">Software</a></li>
+        <li><a href="#budget-breakdown">Budget</a></li>
       </ul>
     </nav>
     <div class="led-strip" id="led-strip" aria-hidden="true"></div>
     </div>
   </header>
-  
+
 
 <section id="homepage">
-    <h2>Homepage (High-Level Overview)</h2>
-    <h3>Project Title</h3>
-    <blockquote>PIE Example</blockquote>
-    
+    <h2>The FUN Machine</h2>
+    <img class="hero" src="media/fun-machine.jpg" alt="The FUN Machine: an MDF cabinet with a CRT monitor, LED matrix, punching glove and pointing hand inside, a red lever on the side, and a metal control panel with the big red button, sliders, rotary switch and keypad">
+
     <h3>Team Members</h3>
+    <p class="team-names"><span>Kai</span><span>Anika</span><span>Derek</span><span>Sam</span><span>Murray</span></p>
+
+    <h3>Objective</h3>
+    <p>We designed the <strong>FUN Machine</strong> as an interactive, arcade-style novel intended to bring joy and laughter. Our approach centers on a personified enclosure that attempts to avoid self-destruction. Users advance through a branching sequence of physical and screen-based prompts. These include a warning button, a detachable lever, a dollar eater, an armed button, a punching glove, and sliders. The gags escalate from pranks to a final reconciliation. Technically, we aim to integrate low-latency microcontroller I/O, multi-modal media playback, and modular mechanical gags into a reliable, self-recovering installation.</p>
+
+    <h3>Summary</h3>
+    <p>Laughter and joy bring people together, and we believe that Olin is nothing without the people we meet and the community we build. To reflect this core belief, our primary goal of this PIE final project was to spark joy and laughter in the people we connect with through our project.</p>
+    <p>We built an interactive novel in the style of an arcade machine. In our story, our box is personified into a man trying to save himself from self-destructing and shutting down forever. The user has to go through a series of actions to turn off the self-destruct but runs into more and more issues as components fall off, have unintended outcomes, and require more effort than expected. The user goes from being pranked and even sabotaged to a final reconciliation where the machine has a change of heart.</p>
+    <p>There are 6 different mechanical components that get interacted with: a &lsquo;warning&rsquo; button, a lever that falls off, a dollar eater, an armed button, a punching glove, and sliders, which all get electrically connected to a Teensy microcontroller and Raspberry Pi. Using pre-recorded video clips, we prompt specific inputs from the user, turning the story effectively into a game.</p>
+    <p>Throughout building and testing, we have bonded so much as a team and with our peers. Our goal of joy has already been achieved and we hope that future sections of PIE will not only find joy in our project through this site but also inspire future students to pursue a joy project even when there's pressure to build a more &lsquo;useful&rsquo; one. Not every project has to move around or be particularly helpful; joy is a powerful part of humanity and, in our opinion, what brings purpose to life.</p>
+
+    <h3>The FUN Machine in Action</h3>
+    <figure>
+        <div class="video-frame">
+            <iframe src="https://www.youtube-nocookie.com/embed/FMTHfkDN-xA" title="FUN Machine Playthrough" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+    </figure>
+    <figure>
+        <img src="media/crowd-playing.jpg" alt="Students playing the FUN Machine while a crowd watches and laughs">
+    </figure>
+    <figure>
+        <img src="media/crowd-watching.jpg" alt="A large crowd of students gathered around the FUN Machine">
+    </figure>
+</section>
+
+<hr>
+
+<section id="design-process">
+    <h2>Design Process</h2>
+
+    <p>We scoped the FUN Machine based on a modular, story-driven arcade concept that matched our team&rsquo;s strengths in software, mechanical, and electrical or project manager coordination. During early brainstorming, we prioritized mechanical gags, audio and video reactivity, and hardware complexity so that subteams could build in parallel under project management and electrical oversight. This approach reduced integration bottlenecks. Our key trade-offs focused on manufacturability and durability. We selected <strong>MDF</strong> with laser-cut joints and brackets for uniform machining and clean seams instead of plywood and gluing. We used <strong>aluminum</strong> for the front control panel instead of heat-bent acrylic or raw conductive steel near controls. For high-load moving elements like the scissor lift punching arm, we chose steel with M3 hardware over plastics. We adapted a <strong>5 V motor</strong> on the salvaged dollar-eater assembly for electrical compatibility.</p>
+
+    <p>Though we were set on the idea of an arcade style project, we had differing ideas of how to implement it. In order to come to a common idea, we all brainstormed what systems, or &lsquo;gags&rsquo; we wanted in our final product and how much mechanical, software, and electrical needs it would have. We discussed among us that we have 2 people comfortable with software, 2 with mechanical, and 1 with electrical.</p>
+
+    <h4>Table 1: Initial Brainstorming</h4>
+    <table>
+        <thead>
+            <tr><th>Project</th><th>Mechanical</th><th>Software</th><th>Electrical</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Heckling Voice</td><td>10%</td><td>80%</td><td>10%</td></tr>
+            <tr><td>Dollar Eating</td><td>70%</td><td>10%</td><td>20%</td></tr>
+            <tr><td>Marble Run</td><td>95%</td><td>0%</td><td>5% (lights)</td></tr>
+            <tr><td>Scissor Lift Punching Glove</td><td>100%</td><td>0%</td><td>0%</td></tr>
+            <tr><td>Propeller Hat</td><td>95%</td><td>0%</td><td>5% (lights)</td></tr>
+            <tr><td>Lever that falls off when you pull it</td><td>80%</td><td>10%</td><td>10%</td></tr>
+            <tr><td>Talking TV</td><td>10%</td><td>20%</td><td>70%</td></tr>
+            <tr><td>Screen that responds to movement and face</td><td>5%</td><td>90%</td><td>5%</td></tr>
+            <tr><td>Big lever for activation</td><td>80%</td><td>10%</td><td>10%</td></tr>
+        </tbody>
+    </table>
+
+    <p>Considering our skills and timeline, we decided to have a modular build that would be centered around a main storyline of saving our personified box. The &lsquo;man&rsquo; in our box would have to be saved through inputs from the user.</p>
+
+    <h3>Team Structure</h3>
+    <p>After this initial decision and agreed upon overall framework, our software and mechanical subteams split to complete their parts while being guided by our Electrical team member who acted as our PM. We chose this model over a more collaborative and reliant structure because the mechanical components were intrinsically distinct from each other and did not require software to tie them together. This style of project allowed us to work in parallel while the components were built. By choosing this method, we gave each subteam a lot of autonomy which made their progress faster by reducing their need to check in with everyone and needing to keep up with the progress of each other, but also ran the risk of going in differing directions, working at vastly different paces, or running into unforeseen issues while integrating.</p>
+    <p>Though not perfect, we relied on our project manager to keep us on track and working in <em>parallel</em> rather than in a <em>silo</em>. We each individually and as a subteam checked in with our PM who guided our timelines and direction. It worked out well for us that the team member we wanted as PM was also our electrical lead which meant he was also physically connecting our mechanical components and software.</p>
+    <figure>
+        <img src="media/team-structure.jpg" alt="Team structure: two mechanical and two software members, each connected to the PM, who is also the electrical lead">
+    </figure>
+
+    <h3>Mechanical Design Decisions</h3>
+    <p>Our mechanical subteam had 4 main components they were responsible for: the main frame box (including a front panel for button housing), a magnetic lever, a lever connected to a scissor lift punching glove, and a dollar eater.</p>
+    <p>Our frame is built out of &frac34; inch MDF with laser cut joints and some supporting brackets. We chose MDF due to its uniform grain for ease of manufacturing and because we liked how it looked more than plywood. We also cut laser joints because we wanted to avoid gluing, bolting, or otherwise inaccurate methods of construction. We then added supporting brackets as an extra measure of security.</p>
+    <figure>
+        <img class="portrait" src="media/box-frame.jpg" alt="A team member sitting inside the assembled MDF frame">
+    </figure>
+    <p>Our front panel for button housing also had quite a lot of thought put into it and required a couple of team discussions. Metal allowed us to have smooth edges and a cohesive look with other metal components, but we worried it would interfere with electrical components due to its conductivity. We discussed heat-bendable plastic, like ABS, but decided against it as a large sheet of aluminum was easy to source on campus from our shops. As for acrylic, though it is also accessible on campus, heat bending options available to us weren&rsquo;t capable of giving us as clean of a look as metal due to bubbling, warping, and clouding of material under tension. Due to these reasons, we decided that aluminum was the best option.</p>
+    <p>Our magnetic lever was modeled, then prototyped and made on the 3D printer due to its unique shape and need to interface with pre-existing magnets.</p>
+    <p>The other lever and scissor lift mechanism required a few more design decisions. The lever itself was made out of an acrylic rod because we found a nice piece of stock (looking back we&rsquo;re unsure if the idea for the lever came first or the stock), then 3D printed a handle for the top due to convenience. It was important to us that it was bright red, so we found communal spray paint in the LPB and made it bright red. Additionally, we added shopbotted cogs to the outside (shopbotted because we needed them to be thick and had left over stock from our frame). We added them because we wanted the added resistance of the friction while pulling the lever for that &lsquo;ka-chunk&rsquo; feel we were looking for. As for the scissor lift punching glove, although we diverted from our original idea of making the punching glove be actuated directly from the lever, the linear actuator we used instead, for software connection purposes, results in the same movement of the mechanism. Because it&rsquo;s a moving part, we decided to use metal pieces which took more time and effort to manufacture but gave us a part that holds up better over time compared to plastic.</p>
+    <p>Finally, for the dollar eater, we decided on a prototype and iteration heavy designing style due to the small intricacies of how the motor, rollers, and touch sensor interacted. This made 3D printing the easiest method of manufacturing. For this part, we took apart a used children&rsquo;s piggy bank that had the components of a dollar eater within it. In order to use it with our electrical setup, we had to switch to a 5 V motor from the existing 3.3 V motor.</p>
+    <p>Additionally, the mechanical team mounted buttons, sliders, and a keypad, though they didn&rsquo;t warrant any notable design decisions.</p>
+
+    <h3>Electrical Design Decisions</h3>
+    <p>We designed the electrical architecture to divide real-time input and output, as well as high-current actuation, between a <strong>Teensy 4.1</strong> and a <strong>Raspberry Pi 4B</strong> connected via USB serial. The Teensy manages low-level polling, debouncing, noise filtering, PWM and driver outputs, and motor or actuator timeout failsafes, which isolates fault risk from the Raspberry Pi. The Raspberry Pi coordinates high-level media, displays, and audio. We distribute power from a shared 12 V and 5 V supply with dedicated drivers and switches for each load class, matching the schematic.</p>
+
+    <h3>Software Design Decisions</h3>
+    <p>We concluded at the beginning of this project that the primary challenge would be building a system that could handle complex logic while still being easy to change and tune. Although we had all worked to write out a full script of the machine&rsquo;s interactions, we knew that small details and edge cases would never be thought of without having something to test on, and that feedback would inevitably lead us to want to modify behaviors. With this in mind, we prioritized hardware abstraction and modularity in our software design. We knew that we wanted strong separation between the code controlling the peripherals (audio, LED matrix, buttons, etc.) and the code that made decisions. We considered several implementations that would achieve this. We thought about simply writing our code as one large C++ program, and using an interface architecture to first define the inputs and outputs of a peripheral, and then create and sub-in multiple interface implementations that could control real or simulated hardware. However, we also knew that, due to the size of our project, making everything into one compiled program would mean we would have to build a new executable for every change we wanted to make, and we couldn&rsquo;t easily tune values live or run only parts of the full program. For this reason, we decided to use ROS.</p>
+    <p>ROS allows multiple modular &ldquo;node&rdquo; programs to communicate with each other via a publisher-subscriber network, which served us very well. Not only were we still able to define hardware interfaces through .msg files, and then implement both simulated and real implementations, but we were also able to write each node as separate programs completely decoupled from each other, and even in different languages if we wanted. The node structure of ROS also provided us with a very clear guiding path for development. We could work on one hardware node at a time, and then easily test it through the terminal, throwaway bash scripts, or standard ROS GUI tools. This system also allowed us to have every input and output to the machine be available in a standard format, meaning that no one had to understand anything about our code architecture in order to control the machine because they could just look at the available ROS messages.</p>
+    <p>The main downside of ROS for us was the added compilation time. Although building our system with ROS does theoretically allow us to only compile the small chunks that we changed, many of our modifications ended up needing to be made across many different nodes at once, and so most of the codebase would need to be recompiled. This is still fine when running it on any of our laptops, but on the Pi it often took around 5-10 minutes or longer. We did various optimizations, including better thermal management and fan cooling for the Pi, and changes to ensure that the build would run with high priority and get as much CPU space as possible, but it still ended up being much slower than we would have liked. Although this did end up feeling like a serious downside, we are still happy that we went with ROS, due to the flexibility, modularity, and existing ecosystem of tools and features. The added code complexity and build time was worth being able to fully decouple the different components of our system.</p>
+</section>
+
+<hr>
+
+<section id="system-diagrams">
+    <h2>System Diagrams</h2>
+
+    <h3>Hardware Photo Diagram</h3>
+    <figure>
+        <a href="media/hardware-photo-diagram.png" title="Open full size">
+            <img src="media/hardware-photo-diagram.png" alt="FUN Machine electrical system: the 12 V and 5 V supply, Teensy 4.1 and Raspberry Pi 4 with every input, driver board and output they connect to">
+        </a>
+        <figcaption><span class="diagram-note">Click the diagram to open it full size.</span></figcaption>
+    </figure>
+
+    <h4>Teensy 4.1 Wiring</h4>
+    <figure>
+        <a href="media/teensy-wiring.jpg" title="Open full size">
+            <img src="media/teensy-wiring.jpg" alt="Teensy 4.1 pinout showing which button, sensor, motor driver and light each pin connects to">
+        </a>
+    </figure>
+
+    <h4>Raspberry Pi 4 Wiring</h4>
+    <figure>
+        <a href="media/pi-wiring.jpg" title="Open full size">
+            <img src="media/pi-wiring.jpg" alt="Raspberry Pi 4 header pinout showing the LED matrix and button LED connections">
+        </a>
+    </figure>
+
+    <h3>System Architecture</h3>
+    <figure>
+        <a href="media/system-architecture.png" title="Open full size">
+            <img src="media/system-architecture.png" alt="System architecture: physical inputs go to the Teensy 4.1, which talks over USB serial to the Raspberry Pi 4 running ROS 2; the Pi's brain drives the clip player, button lights and LED matrix, and the Teensy drives the motors, actuators, lamps, LED strip, magnet and solenoid">
+        </a>
+    </figure>
+
+    <h3>Brain Structure</h3>
+    <figure>
+        <a href="media/brain-structure.png" title="Open full size">
+            <img src="media/brain-structure.png" alt="Brain structure: input events go to the scene manager, which passes them to the current scene; the scene's requests go through the output layer to the hardware">
+        </a>
+    </figure>
+
+    <h3>Scene Flow</h3>
+    <figure>
+        <a href="media/scene-flow.png" title="Open full size">
+            <img src="media/scene-flow.png" alt="Scene flow: Opening (Intro, Press the Button, Startup Sequence), Middle (A Big Problem, AUGHHH, Dollar Eater, Armed Button) and Ending (The Punch, Sliders, Reconciliation, Lil' Jokes)">
+        </a>
+    </figure>
+
+    <h3>Interaction Sequence</h3>
+    <figure>
+        <a href="media/interaction-sequence.png" title="Open full size">
+            <img src="media/interaction-sequence.png" alt="Sequence diagram: a visitor presses the big red button, the Teensy sends it over serial to the Teensy bridge, the brain switches to the Startup Sequence and sends an orange LED chase back to the Teensy">
+        </a>
+    </figure>
+</section>
+
+<hr>
+
+<section id="mechanical">
+    <h2>Mechanical Design</h2>
+
+    <h3>Box CAD</h3>
+    <figure>
+        <img src="media/box-cad.png" alt="CAD of the box">
+    </figure>
+
+    <p>The overall system is either contained in or directly attached to the main housing, which is made of &frac34; inch MDF. The housing was cut out on the CNC router, and put together with friction fit laser joints. The main body of the housing is 28 &times; 25 &times; 36 inches, with a front popout that holds the control panel. There is a cutout on the front face for viewing of the systems and a latched access door on the rear for access to components. Inside the housing, L brackets are used as extra fastening to hold the pieces together. An aluminum sheet front panel was cut out on the plasma cutter and bent to fit the front of the frame, so buttons could be mounted. Finally, 2 pieces of 80/20 aluminum extrusion were bolted across the inside to hold up the monitor.</p>
+    <p>The lever is the other mechanical part, connected to the punching arm. The lever is attached to an acetal hub that screws into the wooden cogs. The wooden cogs were used to give the lever a satisfying level of resistance upon being pulled. One cog has a magnet on the back side that is used to set off a Hall effect sensor mounted to the frame. That sensor communicates to a linear actuator to extend and it sends out the scissor lift boxing glove. The scissor is made with steel and bolted together with M3 hardware.</p>
+</section>
+
+<hr>
+
+<section id="electrical">
+    <h2>Electrical Design</h2>
+
+    <p>The circuit is split into two halves: a Teensy 4.1 and a Raspberry Pi 4B.</p>
+    <p>The Raspberry Pi is in charge of scene control, audio, video, the LED matrix, and the multicolor button LEDs. It sends and receives data to and from the Teensy over USB, giving it high-level control of the machine. We chose to use a Pi because it was the simplest way to get the compute power we needed and we were able to get one for free from the RoboRoom. The button LEDs were originally moved to the Pi because the Teensy had a hard time handling multiple NeoPixel instances at once.</p>
+    <p>The Teensy is in charge of the lower level hardware reading and control. This includes all of the buttons, sliders, motors, Hall effect sensors, single color LEDs, and the NeoPixel LED strip around the inner border of the machine. We chose to do this because we needed more GPIO pins than the Raspberry Pi could provide and we already had the Teensy on hand. A benefit to this approach is that if a GPIO pin is shorted, the Teensy dies instead of the Pi. It also meant that low level processing like button debounce didn&rsquo;t have to be run by the Pi.</p>
+    <p>In order to control higher voltage devices like the linear actuators and electromagnet, the Teensy used a variety of interface boards. For the dollar eater motor a simple bi-directional DC motor driver was used (DRV8871). The two linear actuators were also functionally DC motors but they required a driver that could handle more power. For this we used a pair of BTS7960 H-bridge drivers. All other high voltage devices (solenoid, electromagnet, single-color LEDs) were controlled through MOSFET boards.</p>
+    <p>Powering the machine is an enclosed DC power supply. The one we chose has 3 voltage lines: 5 V, 12 V, and 24 V. In the final machine we didn&rsquo;t end up using the 24 V line. One thing to note is that the Raspberry Pi is powered by a separate USB-C connector. This was done because we weren&rsquo;t confident in wiring it to the power supply and didn&rsquo;t want to exceed the current limit on the 5 V line.</p>
+    <p>See the <a href="#system-diagrams">System Diagrams</a> for the full hardware diagram and the Teensy and Pi wiring.</p>
+</section>
+
+<hr>
+
+<section id="software">
+    <h2>Software and Firmware Design</h2>
+
+    <p><strong>Code Repository:</strong> <a href="https://github.com/samjackson24816/Olin-FUN-Machine-Final">github.com/samjackson24816/Olin-FUN-Machine-Final</a></p>
+
+    <p>The Olin FUN Machine is controlled by a Raspberry Pi, which acts as the brain and runs all of the interaction logic and high level outputs. The Pi communicates with a Teensy 4.1 microcontroller, which manages most of the buttons, sliders, and other interactive components. This division of responsibility allows us to isolate and test each component of our system, and abstract as much as possible so that interaction logic can be written simply.</p>
+    <p>We used ROS on the Pi to break our code down into nodes that communicate with each other via topics that they can publish and subscribe to. We created nodes for each peripheral (including one for the Teensy) and abstracted away the hardware specific logic so that the entire system could be controlled by publishing clean ROS commands. That gave us the ability to completely swap out the interaction logic that dictated the machine&rsquo;s behavior without needing to reimplement any hardware control. Due to the wide-ranging feature set of ROS we were able to control peripherals via the terminal, simple bash scripts, and python code to test their functionality before we built the full brain of the system.</p>
+    <p>To communicate with the Teensy we developed a simple plaintext serial protocol, with the ability to send commands, like LED brightnesses, and receive values, like slider positions. Our goal was to keep the serial protocol as simple as possible, and so we handled low-level signal processing like button debouncing and sensor noise on the Teensy, only sending the cleaned values to the Pi. We developed this protocol early on in the project, and took care to document it thoroughly and stick to it. We added several failsafes, such as a version check that validated both sides of the communication were updated to the same protocol iteration, error lines to report an unknown command or value, and safety measures to stop motors, actuators, or other physically moving components after a timeout, so that a lost communication line wouldn&rsquo;t keep a component moving forever.</p>
+    <p>The brain of our machine is structured as a Finite State Machine that runs through Scenes one by one. A Scene is a series of interactions with a definite start and end point, that can be reordered or modified if needed. Examples of Scenes are &ldquo;Armed Button&rdquo; where our machine prompts the user to click to move a hand towards a green button, or &ldquo;Sliders&rdquo; where the user has to move the three sliders to the right combination of positions. We worked to break our script (which we wrote out in full before tackling any logic code) into as many definite scenes as possible, so that we could work independently on each scene, and build trimmed-down scene loops to experiment with before we had all the hardware and logic ready. The entire brain only interacts with the hardware through ROS commands, which means that it can be fully tested without any hardware, and it is very easy to build simulated versions of the peripherals and test it without changing its interface at all.</p>
+    <p>In addition to the buttons, sliders, sensors, and lights connected to the Teensy, our system has several other more complex peripherals, which are attached to the Pi. We included a vintage CRT screen as the focal point, where the machine&rsquo;s character would appear. We also included speakers, a camera, a 16&times;32 LED matrix, and a series of NeoPixel LEDs for lighting up several of the buttons on command. All these were implemented as separate ROS nodes that can be commanded by the brain, or swapped out for simulated versions.</p>
+    <p>The voice and video clip playing system was one of the most complex parts of our project. This system is implemented in &ldquo;clip_player_node&rdquo;. It receives a clip ID (via a ROS action that returns a &ldquo;finished&rdquo; signal when the clip finishes playing), and works to match the clip ID with a file, select a random take if there are multiple takes, load the file from memory, and play it on screen. Because we do this process every few seconds and expect a close-to-seamless transition between clips, we had to work a lot to optimize this system. We use mpv player to open and play video/audio clips, which on the Raspberry Pi&rsquo;s limited CPU takes several seconds to launch. We determined the best solution was to launch several mpv sessions and direct clips or audio tracks that might need to overlap to these different long-running sessions which could play over each other seamlessly. Several other optimizations were made to ensure that the video and audio never lagged or got out of sync, such as dropping the videos to 10 frames per second (which was acceptable because it added to the retro aesthetic), and changing the encoding of our clips so that they could be decoded via hardware (H.264) on the Pi, freeing up a lot of CPU space. We encountered the fact that our USB audio adapter would go to sleep after long periods of silence, and then cut off the beginning of a sound when waking up again. We fixed this by playing a very low background sound whenever the machine is on.</p>
+    <p>We also implemented visitor-detection, which the machine responds to by trying to call someone over, or yelling to stop them from leaving. We did this with a USB camera and a node that ran a YOLOX-Nano person detector with OpenCV. The node measures how far away the person is based on how much of the frame their bounding box fills. It classifies this value into three levels: &ldquo;Nobody&rdquo;, &ldquo;Nearby&rdquo;, or &ldquo;At Machine&rdquo;. This presence level is what is published to ROS, allowing full abstraction of the vision and algorithm specifics. Since this is a compute-intensive process, it runs on a separate thread and is minimized to only run twice a second and only in the scenes where the camera is used.</p>
+    <p>Before coding, we wrote design documents and put them in the repo. The script describes every scene, and the protocol document defines each message between the Raspberry Pi and the Teensy. We also wrote a README with all the build and run commands. So when a teammate wanted to use a part made by another person, they could read it first.</p>
+    <p>For each feature, we discussed it face to face, and then one person wrote it and pushed the code. Some bigger features, like the camera, were made in a separate branch and merged with a pull request. Then we tried it on the real machine, talked about what felt wrong, and changed it again.</p>
+    <p>In short, our design is based on a few simple ideas. The Raspberry Pi is the brain and makes all the decisions. The Teensy only reads the inputs and moves the parts, and they talk with short text messages which people can also read. The story is separated into scenes, and only one scene runs at a time. When a scene ends, its timers are cleared and the motors stop, so an old scene cannot disturb the next one.</p>
+    <p>Safety is also part of the design. Every motor command has a time limit, so nothing keeps moving even if the Pi crashes. Finally, the machine can take care of itself. It starts the show program when the power turns on, and holding one button for 5 seconds updates and restarts everything. These ideas made the software easier to change, to test and to fix.</p>
+
+    <h3>AI Usage</h3>
+    <p>We experimented with using AI to healthily assist our testing and development throughout this process, and we learned some valuable lessons. The primary place where we found AI tools to be helpful, and not conflict with our learning goals or class policies, was guidance on how to validate and simulate various components of our systems. Claude seems quite good at coming up with ideas of how to test and understand what is going on with a block of code, and with the ability to run read-only commands in the development environment it can often make very specific and useful recommendations. We also often found value in having Claude build us one-off throwaway interactive tools to help us visualize and understand messages, log files, or other data.</p>
+
+    <h3>Dependencies</h3>
+    <h4>Platform and environment</h4>
     <ul>
-        <li><strong>PIE Instructors</strong> - webpage design</li>
-        <li><strong>PIE CAs</strong> - webpage support</li>
+        <li>ROS 2 Lyrical</li>
+        <li>RoboStack and conda-forge</li>
+        <li>Pixi (environment manager and task runner)</li>
+        <li>Raspberry Pi OS (Debian)</li>
     </ul>
-
-    <h3>Project Summary</h3>
-    <p>This page is available for students who need to learn how CSS and html pages work in GitHub Pages folders.</p>
-
-    <h3>Final Product Image</h3>
-    <div class="image-container">
-        <img src="media/pie-time.jpg" alt="Final Product Image">
-    </div>
+    <h4>Libraries</h4>
+    <ul>
+        <li>OpenCV 5.1.0, headless build (the camera's person detection)</li>
+        <li>YOLOX-Nano ONNX model (Megvii, Apache 2.0): the person detector</li>
+        <li>rpi_ws281x (jgarff): drives the button NeoPixels from the Pi</li>
+        <li>rpi-rgb-led-matrix (hzeller): drives the 16&times;32 HUB75 LED matrix</li>
+    </ul>
+    <h4>Media and audio</h4>
+    <ul>
+        <li>mpv: plays the voice lines, videos and sound effects</li>
+        <li>PipeWire and WirePlumber: audio output</li>
+        <li>FFmpeg: keeps the USB audio device awake</li>
+    </ul>
+    <h4>ROS 2 packages</h4>
+    <ul>
+        <li>rclcpp, rclcpp_action (C++ nodes)</li>
+        <li>std_msgs, builtin_interfaces, action_msgs</li>
+        <li>rosidl_default_generators, rosidl_default_runtime (custom messages and the action)</li>
+        <li>ament_index_cpp, ros2launch</li>
+    </ul>
+    <h4>Build and test</h4>
+    <ul>
+        <li>C/C++ compilers (C++20)</li>
+        <li>CMake 4.4.5, Ninja 1.13.2, pkg-config</li>
+        <li>colcon (colcon-common-extensions 0.3.0), ament_cmake 2.8.8</li>
+    </ul>
+    <h4>Teensy 4.1 firmware</h4>
+    <ul>
+        <li>Arduino core for Teensy (Teensyduino)</li>
+        <li>Adafruit_NeoPixel</li>
+        <li>arduino-cli: compiles and uploads the firmware</li>
+    </ul>
+    <h4>Development and deployment</h4>
+    <ul>
+        <li>Git and GitHub</li>
+    </ul>
 </section>
 
 <hr>
@@ -82,7 +299,7 @@
         <tbody>
             <tr>
                 <td>Pi Power Supply</td>
-                <td>5V USB-C power supply for the Raspberry Pi, with inline switch</td>
+                <td>5 V USB-C power supply for the Raspberry Pi, with inline switch</td>
                 <td><span class="pill buy"><a href="https://www.amazon.com/Raspberry-Supply-iUniker-Switch-Listed/dp/B097P2NLVH/">Amazon</a></span></td>
                 <td></td>
                 <td>$10.00</td>
@@ -127,7 +344,7 @@
             </tr>
             <tr>
                 <td>DC Motor Driver</td>
-                <td>DRV8871-based H-bridge DC brushed motor driver module, 6.5-45V, 3.6A peak, PWM control with adjustable current limit</td>
+                <td>DRV8871-based H-bridge DC brushed motor driver module, 6.5-45 V, 3.6 A peak, PWM control with adjustable current limit</td>
                 <td><span class="pill buy"><a href="https://www.amazon.com/DRV8871-H-Bridge-Control-Circuit-upports/dp/B0G4C4KKTB/">Amazon</a></span></td>
                 <td><a href="https://www.ti.com/product/DRV8871">Datasheet</a></td>
                 <td>$12.00</td>
@@ -162,7 +379,7 @@
                 <td>$9.40</td>
             </tr>
             <tr>
-                <td>4&#x27;x8&#x27; MDF Board</td>
+                <td>4&#x27; &times; 8&#x27; MDF Board</td>
                 <td>4 ft x 8 ft MDF sheet, used for the machine enclosure/structure</td>
                 <td><span class="pill buy">Home Depot</span></td>
                 <td></td>
@@ -171,8 +388,8 @@
                 <td>$106.00</td>
             </tr>
             <tr>
-                <td>12v Solenoid</td>
-                <td>12V DC push/pull solenoid, salvaged</td>
+                <td>12 V Solenoid</td>
+                <td>12 V DC push/pull solenoid, salvaged</td>
                 <td><span class="pill salvage">Found in Trash</span></td>
                 <td></td>
                 <td>$10.00</td>
@@ -181,7 +398,7 @@
             </tr>
             <tr>
                 <td>Teensy 4.1</td>
-                <td>PJRC Teensy 4.1 microcontroller board: NXP iMXRT1062 Cortex-M7 @ 600 MHz, 3.3V logic; main real-time controller</td>
+                <td>PJRC Teensy 4.1 microcontroller board: NXP iMXRT1062 Cortex-M7 @ 600 MHz, 3.3 V logic; main real-time controller</td>
                 <td><span class="pill owned">Pre-Owned</span></td>
                 <td><a href="https://www.pjrc.com/store/teensy41.html">Datasheet</a></td>
                 <td>$35.00</td>
@@ -189,8 +406,8 @@
                 <td>$35.00</td>
             </tr>
             <tr>
-                <td>Mini 12v motor</td>
-                <td>Small 12V DC motor, salvaged</td>
+                <td>Mini 12 V Motor</td>
+                <td>Small 12 V DC motor, salvaged</td>
                 <td><span class="pill salvage">Found in Trash</span></td>
                 <td></td>
                 <td>$5.00</td>
@@ -217,7 +434,7 @@
             </tr>
             <tr>
                 <td>Linear Actuator</td>
-                <td>Linear actuator, salvaged from RoboRoom 12V</td>
+                <td>Linear actuator, salvaged from RoboRoom, 12 V</td>
                 <td><span class="pill free">Free from RoboRoom</span></td>
                 <td></td>
                 <td>$35.00</td>
@@ -234,8 +451,8 @@
                 <td>$15.00</td>
             </tr>
             <tr>
-                <td>GearMotor</td>
-                <td>DC gearmotor, salvaged from RoboRoom 12V</td>
+                <td>Gearmotor</td>
+                <td>DC gearmotor, salvaged from RoboRoom, 12 V</td>
                 <td><span class="pill free">Free from RoboRoom</span></td>
                 <td></td>
                 <td>$30.00</td>
@@ -243,7 +460,7 @@
                 <td>$90.00</td>
             </tr>
             <tr>
-                <td>Pi4</td>
+                <td>Raspberry Pi 4</td>
                 <td>Raspberry Pi 4 Model B single-board computer (BCM2711 quad-core Cortex-A72 @ 1.5 GHz)</td>
                 <td><span class="pill free">Free from RoboRoom</span></td>
                 <td><a href="https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-datasheet.pdf">PDF</a></td>
@@ -262,7 +479,7 @@
             </tr>
             <tr>
                 <td>4-channel Level Shifter</td>
-                <td>4-channel bidirectional logic level shifter (3.3V &lt;-&gt; 5V) between the Teensy and 5V peripherals</td>
+                <td>4-channel bidirectional logic level shifter (3.3 V &lt;-&gt; 5 V) between the Teensy and 5 V peripherals</td>
                 <td><span class="pill salvage">Found in Trash</span></td>
                 <td></td>
                 <td>$4.00</td>
@@ -280,7 +497,7 @@
             </tr>
             <tr>
                 <td>Breadboard</td>
-                <td>Standard size bread board used to wire together all the components</td>
+                <td>Standard size breadboard used to wire together all the components</td>
                 <td><span class="pill owned">Pre-Owned</span></td>
                 <td></td>
                 <td>$3.00</td>
@@ -306,7 +523,7 @@
                 <td>$30.00</td>
             </tr>
             <tr>
-                <td>8020 Aluminum Extrusion</td>
+                <td>80/20 Aluminum Extrusion</td>
                 <td>4ft of aluminum extrusion used to support the monitor, obtained via the free shop pile</td>
                 <td><span class="pill free">Shop Supply</span></td>
                 <td></td>
@@ -315,8 +532,8 @@
                 <td>$20.00</td>
             </tr>
             <tr>
-                <td>14 Gauge steel sheet</td>
-                <td>3 ft² used for the front pannel, obtained via the free shop pile</td>
+                <td>Aluminum Sheet</td>
+                <td>3 ft² of aluminum sheet used for the front panel, obtained via the free shop pile</td>
                 <td><span class="pill free">Shop Supply</span></td>
                 <td></td>
                 <td>$30.00</td>
@@ -325,7 +542,7 @@
             </tr>
             <tr>
                 <td>Addressable PTH LED</td>
-                <td>Neopixel LEDs used in the buttons, salvaged from RoboRoom</td>
+                <td>NeoPixel LEDs used in the buttons, salvaged from RoboRoom</td>
                 <td><span class="pill free">Free from RoboRoom</span></td>
                 <td><a href="https://cdn.sparkfun.com/datasheets/Components/LED/COM-12877.pdf">PDF</a></td>
                 <td>$0.95</td>
@@ -333,8 +550,8 @@
                 <td>$3.80</td>
             </tr>
             <tr>
-                <td>4x4 Keypad</td>
-                <td>4x4 keypad with numbers and letters, given by teaching team (it was in the back of the room and they let us have it)</td>
+                <td>4&times;4 Keypad</td>
+                <td>4&times;4 keypad with numbers and letters, given by teaching team (it was in the back of the room and they let us have it)</td>
                 <td><span class="pill free">From PIE</span></td>
                 <td></td>
                 <td>$6.00</td>
@@ -352,7 +569,7 @@
             </tr>
             <tr>
                 <td>Misc Wires and Connectors</td>
-                <td>Pre-owned wires, stock from PIE, and salvaged usb cables are used with dupont connectors added to the ends</td>
+                <td>Pre-owned wires, stock from PIE, and salvaged USB cables are used with Dupont connectors added to the ends</td>
                 <td><span class="pill owned">Multi</span></td>
                 <td></td>
                 <td>$20.00</td>
@@ -375,105 +592,6 @@
     <p><strong>Total value: $706.86</strong></p>
 
 </section>
-
-<hr>
-
-<section id="data-energy-flow">
-  <h2>Data and Energy Flow</h2>
-
-  <h3>Data and Energy Flow Diagram</h3>
-  <figure>
-    <a href="media/system-architecture.png" title="Open full size">
-      <img src="media/system-architecture.png" alt="System architecture: physical inputs go to the Teensy 4.1, which talks over USB serial to the Raspberry Pi 4 running ROS 2; the Pi's brain drives the clip player, button lights and LED matrix, and the Teensy drives the motors, actuators, lamps, LED strip, magnet and solenoid">
-    </a>
-    <figcaption>
-      Full data flow, with Raspberry Pi brain running ROS2 nodes that interface with hardware, both through the Pi GPIO pins and via serial commands sent to a Teensy microcontroller
-      <span class="diagram-note">Click the diagram to open it full size.</span>
-    </figcaption>
-  </figure>
-</section>
-
-
-<hr>
-
-<section id="software">
-    <h2>Evolution of the Code</h2>
-    
-    <ol>
-        <li>
-            <strong>Initial Logic:</strong>
-            <ul>
-                <li>Ghost moves toward player.</li>
-                <li>Ghost runs from player powered up by a power pellet.</li>
-            </ul>
-        </li>
-        <li>
-            <strong>Second Iteration:</strong>
-            <ul>
-                <li>Ghost hides when it is not "it".</li>
-                <li>Ghost seeks when it is "it".</li>
-            </ul>
-        </li>
-        <li>
-            <strong>Final Iteration:</strong>
-            <ul>
-                <li>Ghost opens arms and waits.</li>
-                <li>When player approaches ghost, they hug and become friends.</li>
-            </ul>
-        </li>
-    </ol>
-
-    <h3>Final Code Design Elements</h3>
-    <br />
-    <p><strong>Code Repository:</strong> <a href="https://github.com/">GitHub Link</a></p>
-    <br />
-</section>
-
-<section id="electrical">
-    <h3>Circuit Design</h3>
-    <p>The circuit has been eated by a ghost.</p>
-
-    <h3>System Diagrams</h3>
-    <h4>Circuit Design</h4>
-    <p><strong>Description:</strong> The circuit tried to fry the ghost.</p>
-    <p><strong>Diagram:</strong></p>
-    <img src="media/red-ghost.png" alt="Circuit Diagram">
-</section>
-
-<hr>
-
-<section id="mechanical">
-    <h2>Mechanical Aspects</h2>
-  
-    <article id="ghost-box">
-      <h3>Box</h3>
-      <p><strong>Design Concepts:</strong></p>
-      <div class="image-container">
-        <img src="media/pink-ghost.png" alt="box">
-      </div>
-    </article>
-      
-  </section>
-  
-
-<hr>
-
-<section id="prototype">
-    <h2>Prototype</h2>
-    
-    <p>
-      It all came together.
-    </p>
-       
-    <h3>Key Features</h3>
-  
-    <h3>Prototype Gallery</h3>
-    <div class="image-container">
-      <img src="media/ghosts.png" alt="prototype">
-    </div>
-  
-  </section>
-  
 
 <script src="leds.js"></script>
 </body>
