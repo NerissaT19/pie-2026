@@ -633,3 +633,6 @@ section figure img {
   border: 0;
   border-radius: 4px;
 }
+
+/* Lever photo: 30% smaller than the other portrait images */
+section img.portrait.small { max-width: 294px; }

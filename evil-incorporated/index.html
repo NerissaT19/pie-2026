@@ -112,7 +112,13 @@
     <p>Our front panel for button housing also had quite a lot of thought put into it and required a couple of team discussions. Metal allowed us to have smooth edges and a cohesive look with other metal components, but we worried it would interfere with electrical components due to its conductivity. We discussed heat-bendable plastic, like ABS, but decided against it as a large sheet of aluminum was easy to source on campus from our shops. As for acrylic, though it is also accessible on campus, heat bending options available to us weren&rsquo;t capable of giving us as clean of a look as metal due to bubbling, warping, and clouding of material under tension. Due to these reasons, we decided that aluminum was the best option.</p>
     <p>Our magnetic lever was modeled, then prototyped and made on the 3D printer due to its unique shape and need to interface with pre-existing magnets.</p>
     <p>The other lever and scissor lift mechanism required a few more design decisions. The lever itself was made out of an acrylic rod because we found a nice piece of stock (looking back we&rsquo;re unsure if the idea for the lever came first or the stock), then 3D printed a handle for the top due to convenience. It was important to us that it was bright red, so we found communal spray paint in the LPB and made it bright red. Additionally, we added shopbotted cogs to the outside (shopbotted because we needed them to be thick and had left over stock from our frame). We added them because we wanted the added resistance of the friction while pulling the lever for that &lsquo;ka-chunk&rsquo; feel we were looking for. As for the scissor lift punching glove, although we diverted from our original idea of making the punching glove be actuated directly from the lever, the linear actuator we used instead, for software connection purposes, results in the same movement of the mechanism. Because it&rsquo;s a moving part, we decided to use metal pieces which took more time and effort to manufacture but gave us a part that holds up better over time compared to plastic.</p>
+    <figure>
+        <img class="portrait small" src="media/lever-gears.png" alt="The acrylic lever and wooden gears on the side of the machine">
+    </figure>
     <p>Finally, for the dollar eater, we decided on a prototype and iteration heavy designing style due to the small intricacies of how the motor, rollers, and touch sensor interacted. This made 3D printing the easiest method of manufacturing. For this part, we took apart a used children&rsquo;s piggy bank that had the components of a dollar eater within it. In order to use it with our electrical setup, we had to switch to a 5 V motor from the existing 3.3 V motor.</p>
+    <figure>
+        <img class="portrait" src="media/dollar-eater-cad.png" alt="CAD of the dollar eater mechanism">
+    </figure>
     <p>Additionally, the mechanical team mounted buttons, sliders, and a keypad, though they didn&rsquo;t warrant any notable design decisions.</p>
 
     <h3>Electrical Design Decisions</h3>
@@ -191,6 +197,9 @@
     </figure>
 
     <p>The overall system is either contained in or directly attached to the main housing, which is made of &frac34; inch MDF. The housing was cut out on the CNC router, and put together with friction fit laser joints. The main body of the housing is 28 &times; 25 &times; 36 inches, with a front popout that holds the control panel. There is a cutout on the front face for viewing of the systems and a latched access door on the rear for access to components. Inside the housing, L brackets are used as extra fastening to hold the pieces together. An aluminum sheet front panel was cut out on the plasma cutter and bent to fit the front of the frame, so buttons could be mounted. Finally, 2 pieces of 80/20 aluminum extrusion were bolted across the inside to hold up the monitor.</p>
+    <figure>
+        <img class="portrait" src="media/box-front-panel-cad.png" alt="CAD of the housing with the front control panel">
+    </figure>
     <p>The lever is the other mechanical part, connected to the punching arm. The lever is attached to an acetal hub that screws into the wooden cogs. The wooden cogs were used to give the lever a satisfying level of resistance upon being pulled. One cog has a magnet on the back side that is used to set off a Hall effect sensor mounted to the frame. That sensor communicates to a linear actuator to extend and it sends out the scissor lift boxing glove. The scissor is made with steel and bolted together with M3 hardware.</p>
 </section>
 
