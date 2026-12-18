@@ -1,0 +1,40 @@
+/* =====================================================
+   THEME: change colors, fonts and text sizes here.
+   ===================================================== */
+
+/* To use different fonts: pick them at fonts.google.com, replace this link
+   with the new one, then change the three font names below. */
+@import url('https://fonts.googleapis.com/css2?family=Blinker:wght@400;600;700&family=Bungee&family=Bungee+Inline&display=swap');
+
+:root {
+  /* Colors */
+  --color-primary: #D41079;      /* pink */
+  --color-secondary: #34282F;    /* dark text */
+  --color-tertiary: #FFFFFF;     /* white */
+  --color-box: #F0F0F0;          /* light gray boxes */
+  --color-placeholder: #D9D9D9;  /* empty photo spaces */
+  --color-placeholder-dark: #A4A4A4; /* empty banner spaces */
+
+  /* Fonts */
+  --font-h1: 'Bungee Inline', sans-serif;  /* logo and subsystem buttons */
+  --font-heading: 'Bungee', sans-serif;   /* titles */
+  --font-body: 'Blinker', sans-serif;
+
+  /* Text sizes: size / line height */
+  --h1-size: 64px;    --h1-line: 60px;
+  --h2-size: 36px;    --h2-line: 45px;
+  --h3-size: 24px;    --h3-line: 30px;
+  --body-size: 24px;  --body-line: 32px;
+  --caption-size: 18px;
+}
+
+/* Smaller text on phones */
+@media (max-width: 700px) {
+  :root {
+    --h1-size: 44px;    --h1-line: 44px;
+    --h2-size: 26px;    --h2-line: 33px;
+    --h3-size: 18px;    --h3-line: 24px;
+    --body-size: 18px;  --body-line: 24px;
+    --caption-size: 15px;
+  }
+}
