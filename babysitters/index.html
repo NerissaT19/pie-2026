@@ -12,6 +12,14 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+		<style>
+  			.mdip-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin: 1rem 0; }
+  			.mdip-row img { max-width: 100%; height: auto; }
+  			.mdip-row.photos img { width: 260px; }
+  			.mdip-row img.cad { width: 420px; }
+  			.mdip-split { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-start; margin: 1rem 0; }
+  			.mdip-split table { flex: 1 1 420px; }
+		</style>
 	</head>
 	<body class="is-preload">
 		<nav></nav>
@@ -44,6 +52,11 @@
         					loading="lazy"></iframe>
 							<p>Move your mouse over the board to drive Toddler Bot. Pick a marker color, or hold space to lift the marker.</p>
 						</div>
+						<div class="mdip-row photos">
+  							<img src="images/final_image_2.jpeg">
+							<img src="images/final_image_1.jpeg">
+							<img src="images/final_image_3.jpeg">
+						</div>
 					</div>
 				</div>
 			</section>
@@ -61,14 +74,14 @@
 								<img src = "images/ben_toddler.JPEG" alt = "Ben Meyer">
 							</span>
 							<h3>Ben Meyer</h3>
-							<p>Ben wrote most of the code for the Toddler Bot. He did the math to figure out how to predict the Toddler Bot's position based on sensor readings, and wrote the code to get it moving reliably around the whiteboard.</p>
+							<p>Ben led the software for the robot. He did the math to figure out how to predict the Toddler Bot's position based on sensor readings, and wrote the code to get it moving reliably around the whiteboard.</p>
 						</div>
 						<div class="col-4 col-6-medium col-12-small">
 							<span class = "image fit">
 								<img src = "images/liam_headshot.JPG" alt = "Liam Brennan">
 							</span>
 							<h3>Liam Brennan</h3>
-							<p>Liam designed and created the motor attachments at the top corners of the board. He worked hard to get the 3D print extruder motors working and wrote code to control the stepper motors, and read the encoder position with an ESP-32 then send it to the Raspberry-Pi.</p>
+							<p>Liam designed and created the motor attachments at the top corners of the board. He worked hard to get the 3D print extruder motors working and develop a way to track the angle of the wire to triangulate drum location.</p>
 						</div>
 						<div class="col-4 col-6-medium col-12-small">
 							<span class = "image fit">
