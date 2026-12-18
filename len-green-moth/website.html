@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RC Butterfly Ornithopter</title>
-<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fff;--panel:#f1f9ec;--ink:#24452f;--muted:#527360;--accent:#2f7d46;--wing:#8fce6a;--line:#a9d49a;color-scheme:light}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.6 "Patrick Hand",cursive}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 Nunito,system-ui,sans-serif}
 h1,h2,h3{font-family:"Gochi Hand",cursive;line-height:1.15}
 nav{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:4px 22px;padding:14px 24px;background:var(--panel);border-bottom:1px solid var(--line)}
 nav a{color:var(--muted);text-decoration:none;font-weight:700;border-bottom:3px solid transparent}
@@ -19,12 +19,8 @@ a{color:var(--accent)}
 h2{font-size:2.4rem;margin:0 0 24px}
 h3{margin:36px 0 8px;font-size:1.35rem}
 .hero{position:relative;min-height:80vh;display:grid;place-items:center;text-align:center;overflow:hidden;background:#101a3d;color:#fff}
-#bg{position:absolute;inset:0}
-#bg img,#bg video{width:100%;height:100%;object-fit:cover}
-.hero.has-media::after{content:"";position:absolute;inset:0;background:rgba(8,14,38,.45)}
 .title{position:relative;z-index:1;padding:24px}
 .title h1{font-size:clamp(2.4rem,7vw,5rem);margin:0}
-#slot{position:absolute;bottom:16px;left:16px;right:16px;z-index:1;border:2px dashed var(--wing);padding:10px;font-size:.9rem}
 .team{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px;text-align:center}
 .ph{display:grid;place-items:center;min-height:220px;border:2px dashed var(--line);border-radius:12px;color:var(--muted);padding:16px;text-align:center}
 .team .ph{width:100%;min-height:0;aspect-ratio:1;border-radius:50%}
@@ -33,10 +29,7 @@ table{width:100%;border-collapse:collapse;background:var(--panel)}
 th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
 tfoot td{font-weight:700}
 html{scroll-behavior:smooth}
-.hero{min-height:85vh;display:flex;flex-direction:column;justify-content:center;align-items:center;background:var(--panel);color:var(--ink)}
-.hero.has-media::after{background:rgba(255,255,255,.65)}
-#slot{border-radius:20px 8px 18px 10px}
-#heart{position:relative;z-index:1;width:min(800px,100%);overflow:visible}
+.hero{min-height:60vh;display:flex;flex-direction:column;justify-content:center;align-items:center;background:var(--panel);color:var(--ink)}
 .wing{animation:flap .3s ease-in-out infinite alternate;transform-origin:0 0}
 @keyframes flap{to{transform:scaleX(.35)}}
 h2{text-decoration:underline wavy var(--wing) 3px;text-underline-offset:10px;transform:rotate(-1deg)}
@@ -49,51 +42,73 @@ nav a{font-size:1.15rem}
 .face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:3px solid var(--line);border-radius:24px 10px 28px 12px;padding:18px;background:var(--panel)}
 .back{transform:rotateY(180deg);display:grid;place-content:center}
 .card.flipped .inner{transform:rotateY(180deg)}
+.dd{position:relative;display:flex;align-items:center}
+.caret{background:none;border:0;font:inherit;color:var(--muted);cursor:pointer;padding:0 0 0 4px}
+.menu{display:none;position:absolute;top:100%;left:0;min-width:170px;padding:8px;background:var(--panel);border:3px solid var(--line);border-radius:16px 8px 18px 10px;z-index:6}
+.dd:hover .menu,.dd:focus-within .menu,.dd.open .menu{display:block}
+.menu a{display:block;padding:6px 10px;border:0;border-radius:8px}
+.menu a:hover{background:var(--line);color:var(--ink)}
+.choices{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px;padding-top:70px}
+.choice{display:grid;place-items:center;gap:6px;padding:36px 16px;text-align:center;text-decoration:none;color:var(--ink);font:1.7rem "Gochi Hand",cursive;background:var(--panel);border:3px solid var(--line);border-radius:30px 12px 34px 14px;transition:transform .3s,border-color .3s}
+.choice{min-height:240px;align-content:end;background-color:var(--panel);background-image:var(--img,none);background-size:cover;background-position:center}
+.choice span{background:rgba(255,255,255,.88);padding:2px 20px;border-radius:14px}
+.choice:hover,.choice:focus-visible{transform:rotate(-2deg) scale(1.05);border-color:var(--accent)}
+#mini{position:absolute;left:0;top:0;width:70px;pointer-events:none;z-index:2;transition:left 1.6s cubic-bezier(.5,-.4,.4,1.3),top 1.6s cubic-bezier(.5,-.4,.4,1.3)}
+.hops{display:flex;flex-wrap:wrap;gap:14px;margin-top:48px}
+.hop{padding:10px 20px;text-decoration:none;color:var(--ink);background:var(--wing);border:3px solid var(--ink);border-radius:24px 10px 26px 12px;font:1.2rem "Gochi Hand",cursive;transition:transform .2s}
+.hop:hover{transform:rotate(-2deg) scale(1.06)}.hop.back{background:var(--panel)}
+@media (prefers-reduced-motion:reduce){#mini{transition:none}}
 .fade{opacity:0;translate:0 36px;transition:opacity .8s ease,translate .8s ease}
 .fade.seen{opacity:1;translate:0 0}
 @media (prefers-reduced-motion:reduce){.fade{opacity:1;translate:none;transition:none}.wing{animation:none}.inner{transition:none}html{scroll-behavior:auto}}
+h4{font-family:"Gochi Hand",cursive;font-size:1.3rem;margin:28px 0 6px}
+#cursor{position:fixed;left:0;top:0;width:38px;pointer-events:none;z-index:100;opacity:0;transition:opacity .3s}
+@media (hover:none){#cursor{display:none}}
+body{background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='260'%20height='260'%20fill='none'%20stroke='%23c9e3bd'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M24%2046q10-14%2020%200t20%200t20%200'/%3E%3Cpath%20d='M180%2034l5%2012h13l-10%208%204%2013-12-8-12%208%204-13-10-8h13z'/%3E%3Cpath%20d='M52%20176c8-32%2040-34%2052-22-8%2028-30%2040-52%2022zM52%20176l44-20'/%3E%3Cpath%20d='M196%20176c-14%200-14%2018%200%2018s14-26-8-26-26%2036%204%2038'/%3E%3Cpath%20d='M130%20112c-7-11-22-1-11%2011l11%2011%2011-11c11-12-4-22-11-11z'/%3E%3Cpath%20d='M214%20118l8%208m0-8l-8%208'/%3E%3Ccircle%20cx='20'%20cy='128'%20r='4'/%3E%3Ccircle%20cx='104'%20cy='232'%20r='4'/%3E%3C/svg%3E"),radial-gradient(#d9ecd0 1.4px,transparent 1.6px);background-size:260px 260px,24px 24px}
+#progress{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--line);pointer-events:none}
+#pfill{display:block;height:100%;width:0;background:var(--accent)}
+#leaves{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:4}
+.leaf{position:absolute;top:-40px;animation:fall linear infinite}
+.leaf svg{display:block;animation:sway ease-in-out infinite alternate}
+@keyframes fall{to{transform:translateY(calc(100vh + 80px))}}
+@keyframes sway{from{transform:translateX(-24px) rotate(-35deg)}to{transform:translateX(24px) rotate(35deg)}}
+.avatar{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:var(--panel);border:3px solid var(--line);border-radius:46% 54% 50% 50%}
+.final{display:block;width:100%;aspect-ratio:16/9;background:var(--panel);border:3px solid var(--line);border-radius:30px 12px 34px 14px}
 </style>
 </head>
 <body>
+<svg id="cursor" viewBox="-45 -40 90 70" aria-hidden="true"><g stroke="#24452f" stroke-width="2.5"><g class="wing"><path fill="#8fce6a" d="M0 0C-12-34-42-28-32-6C-28 2-12 2 0 0ZM0 2C-28 0-30 28-12 24C-4 21 0 10 0 2Z"/></g><g class="wing"><path fill="#8fce6a" d="M0 0C12-34 42-28 32-6C28 2 12 2 0 0ZM0 2C28 0 30 28 12 24C4 21 0 10 0 2Z"/></g><path fill="none" stroke-linecap="round" d="M0-8V16M0-8L-7-19M0-8L7-19"/></g></svg>
 <nav>
-  <a href="#/">Home</a>
-  <a href="#/design">Design</a>
-  <a href="#/process">Process</a>
-  <a href="#/budget">Budget</a>
-  <a href="#/learnings">Learnings</a>
-  <a href="#/docs">Docs</a>
+  <a class="top" href="#/">Home</a>
+  <a class="top" href="#/design">Design</a>
+  <div class="dd"><a class="top" href="#/process">Process</a><button class="caret" type="button" aria-label="Process menu" aria-expanded="false">&#9662;</button>
+  <div class="menu"><a href="#/process/mechanical">Mechanical</a><a href="#/process/electrical">Electrical</a><a href="#/process/software">Software</a></div></div>
+  <a class="top" href="#/budget">Budget</a>
+  <a class="top" href="#/docs">Docs</a>
+  <div id="progress" aria-hidden="true"><i id="pfill"></i></div>
 </nav>
+<div id="leaves" aria-hidden="true"></div>
 
 <main>
 <section class="page" id="home">
   <div class="hero">
-    <div id="bg"></div>
-    <svg id="heart" viewBox="0 0 800 280" aria-hidden="true">
-      <defs><mask id="reveal" maskUnits="userSpaceOnUse" x="0" y="0" width="800" height="280"><path id="pen" fill="none" stroke="#fff" stroke-width="14"/></mask></defs>
-      <path id="trail" mask="url(#reveal)" fill="none" stroke="#2f7d46" stroke-width="3" stroke-dasharray="9 10" stroke-linecap="round" d="M20 190C120 280 280 270 400 230C300 170 250 120 270 70C295 20 375 25 400 80C425 25 505 20 530 70C550 120 500 170 400 230C520 275 660 230 760 120"/>
-      <g id="fly" stroke="#24452f" stroke-width="2.5">
-        <g class="wing"><path fill="#8fce6a" d="M0 0C-12-34-42-28-32-6C-28 2-12 2 0 0ZM0 2C-28 0-30 28-12 24C-4 21 0 10 0 2Z"/></g>
-        <g class="wing"><path fill="#8fce6a" d="M0 0C12-34 42-28 32-6C28 2 12 2 0 0ZM0 2C28 0 30 28 12 24C4 21 0 10 0 2Z"/></g>
-        <path fill="none" stroke-linecap="round" d="M0-8V16M0-8L-7-19M0-8L7-19"/>
-      </g>
-    </svg>
     <div class="title">
       <h1>Len Green Moth</h1>
-      <p>A remote-controlled ornithopter that flaps its way around. Scroll down to meet us!</p>
+      <p>A remote-controlled ornithopter (somewhat) modeled after a lunar moth. Click through to see our process!</p>
     </div>
-    <div id="slot">Background animation goes here. Add butterfly.gif to the same folder as this page.</div>
   </div>
   <div class="wrap">
     <h2>About the project</h2>
-    <p>Describe your goal, why you chose a butterfly, and what it can do.</p>
-    <div class="ph">Photo or video of the finished butterfly</div>
+    <p>The objective of this project was to create a moth-inspired ornithopter. Our stretch goal was a moth capable of self-sustained flight and remote control, with enough maneuverability to perform flips and other tricks. Our MVP goal was a moth that produces lift through the flapping of its wings. </p>
+    <p>Within the overall project’s objectives, there were smaller objectives that needed to be achieved. First, none of us have had much experience with aerodynamics as a whole, let alone insect flight. Since flight is the main goal of this project, we placed a lot of emphasis on studying research papers and experimentally testing our iterations. Second, we wanted each member to explore topics that they were interested in, while also working closely alongside the others. This is reflected in the roles that each member fills on the team.</p>
+    <video class="final" controls playsinline preload="metadata" poster="media/poster_m4z7q.jpg"><source src="media/video_x93kd.mp4" type="video/mp4">Your browser can't play this video.</video>
     <h2 style="margin-top:56px">Meet the team (tap to flip cards)</h2>
     <div class="team">
-      <button class="card" type="button" aria-pressed="false"><span class="inner"><span class="face"><span class="ph">Photo</span><h3>Nuha</h3>Electrical</span><span class="face back">A fun fact and what you worked on</span></span></button>
-      <button class="card" type="button" aria-pressed="false"><span class="inner"><span class="face"><span class="ph">Photo</span><h3>Eric</h3>Mech & Software Integration</span><span class="face back">A fun fact and what you worked on</span></span></button>
-      <button class="card" type="button" aria-pressed="false"><span class="inner"><span class="face"><span class="ph">Photo</span><h3>Zion</h3>Mech & Electrical Integration</span><span class="face back">A fun fact and what you worked on</span></span></button>
-      <button class="card" type="button" aria-pressed="false"><span class="inner"><span class="face"><span class="ph">Photo</span><h3>Becca</h3>Mechanical</span><span class="face back">A fun fact and what you worked on</span></span></button>
-      <button class="card" type="button" aria-pressed="false"><span class="inner"><span class="face"><span class="ph">Photo</span><h3>Florence</h3>Software</span><span class="face back">A fun fact and what you worked on</span></span></button>
+      <button class="card" type="button" aria-pressed="false"><span class="inner"><span class="face"><img class="avatar" src="media/nuha.jpeg" alt="Nuha"><h3>Nuha</h3>Electrical</span><span class="face back">I won third place in a three-person competition and I worked on the electrical integration.</span></span></button>
+      <button class="card" type="button" aria-pressed="false"><span class="inner"><span class="face"><img class="avatar" src="media/eric.jpeg" alt="Eric"><h3>Eric</h3>Mech & Software Integration</span><span class="face back">I have a car and I worked on the controls and wings</span></span></button>
+      <button class="card" type="button" aria-pressed="false"><span class="inner"><span class="face"><img class="avatar" src="media/zion.jpeg" alt="Zion"><h3>Zion</h3>Mech & Electrical Integration</span><span class="face back">I have four dogs and I worked on the CAD and fabrication of the moth body</span></span></button>
+      <button class="card" type="button" aria-pressed="false"><span class="inner"><span class="face"><img class="avatar" src="media/becca.jpeg" alt="Becca"><h3>Becca</h3>Mechanical</span><span class="face back">I'm tuff and I worked on the wing design, fabrication, and testing</span></span></button>
+      <button class="card" type="button" aria-pressed="false"><span class="inner"><span class="face"><img class="avatar" src="media/florence.jpeg" alt="Florence"><h3>Florence</h3>Software</span><span class="face back">I'm locked in and I worked on the UI design and other software integration </span></span></button>
     </div>
   </div>
 </section>
@@ -112,12 +127,131 @@ nav a{font-size:1.15rem}
 
 <section class="page" id="process"><div class="wrap">
   <h2>Process</h2>
-  <h3>Sprint 1: research and concepts</h3><p>What you studied, sketched, and decided.</p>
-  <div class="ph">Early sketches</div>
-  <h3>Sprint 2: first prototype</h3><p>What you built, tested, and changed.</p>
-  <div class="ph">Prototype photo</div>
-  <h3>Sprint 3: flight testing</h3><p>Test results and the fixes that followed.</p>
-  <div class="ph">Test flight video</div>
+  <p>Pick a subsystem to see how we built it.</p>
+  <div class="choices" id="choices">
+    <svg id="mini" viewBox="-45 -40 90 70" aria-hidden="true"><g stroke="#24452f" stroke-width="2.5"><g class="wing"><path fill="#8fce6a" d="M0 0C-12-34-42-28-32-6C-28 2-12 2 0 0ZM0 2C-28 0-30 28-12 24C-4 21 0 10 0 2Z"/></g><g class="wing"><path fill="#8fce6a" d="M0 0C12-34 42-28 32-6C28 2 12 2 0 0ZM0 2C28 0 30 28 12 24C4 21 0 10 0 2Z"/></g><path fill="none" stroke-linecap="round" d="M0-8V16M0-8L-7-19M0-8L7-19"/></g></svg>
+    <a class="choice" href="#/process/mechanical">Mechanical</a>
+    <a class="choice" href="#/process/electrical">Electrical</a>
+    <a class="choice" href="#/process/software">Software</a>
+  </div>
+</div></section>
+
+<section class="page" id="process-mechanical"><div class="wrap">
+  <h2>Mechanical</h2>
+  <img src="media/1.png" alt="Photo of the finished moth on the floor" style="max-width:300px">
+  <img src="media/2.png" alt="Render of the green wings with the body" style="max-width:400px">
+  <p>When considering the mechanical design of the moth, the main goal we focused on was maintaining the smallest mass possible. The moth can be split into two main subassemblies: the body and the wings.</p>
+
+  <h3>The body</h3>
+  <img src="media/3.png" alt="CAD of the body: housing, battery mount, carbon fiber rods" style="max-width:400px">
+  <p>The body contains all the electronics and therefore the majority of the moth’s mass. After we specced out our electronics, the only places to save on weight were the 3D printed housing and battery mount. This can be seen in the various cutouts located in the aforementioned parts. Additionally, we used carbon fiber rods within the body for their low mass and to maintain material consistency with the wings.</p>
+
+  <h3>The wings</h3>
+  <p>For the moth’s wings, we wanted to achieve three goals: sustain flight by generating translational and rotational lift, be lightweight (at or below 10 grams each), and match the aesthetic appearance of a moth in nature.</p>
+  <p>To design the wings, we traced a real-life wing image and added construction lines in CAD where we would place supportive carbon-fiber spars, akin to a moth’s wing veins. We placed the spars at structural strategic locations such as at the uppermost and rightmost tangents to the wing. We designed a lightweight 3D print at the spars’ intersection to hold the spars’ angles and mount the wing onto the servo horn. Our early iterations on the mount focused on tight tolerances and spar angles, and our final iterations focused on lightweightedness.</p>
+  <img src="media/4.png" alt="Photo of the wing mount iterations" style="max-width:400px">
+  <img src="media/5.png" alt="CAD of the final wing mount" style="max-width:400px">
+  <img src="media/6.png" alt="CAD sketch of the wings with spar construction lines" style="max-width:400px">
+
+  <h3>Wing materials and size</h3>
+  <p>We manufactured the wings out of lightweight compost bags fastened across the carbon fiber rods. We also tested wings made of 3M plastic and ripstop nylon fabric: the 3M plastic was lightweight but difficult to source in reasonable amounts, and the nylon fabric was durable but several grams heavier than the plastics. We also considered plastic garbage bags, produce bags, and saran wrap before settling on the compost bags for their superior durability. Plus, the green compost bags matched our lunar moth color theme.</p>
+  <p>We also iterated on the wings’ size. We made our first wing 40cm across, which was far too large for the servos to handle. After further research on existing bionic butterflies, we decided to make our next two wing iterations 26cm across (these were the 3M and nylon pairs of wings). The servos were able to flap these and our moth generated visible lift, but wasn’t able to sustain flight for even short distances. After experimenting with these wings on the test stand and in flight tests and not achieving satisfactory results, we decided to increase the wingspan to 30cm for our final pair of wings.</p>
+  <img src="media/7.png" alt="Photo of the wing sizes side by side" style="max-width:400px">
+  <img src="media/8.png" alt="Photo of the three wing materials" style="max-width:400px">
+
+  <h3>Lift analysis</h3>
+  <p>Finally, we analyzed the moth’s lift based on its flight parameters, namely its flapping frequency, flapping amplitude, wing mid-position angle and pitch angle. We created a model in conjunction with our Thermal-fluids class and derived a governing lift equation based on the research of Liu et al (<a href="https://www.mdpi.com/2076-3417/15/3/1606" target="_blank" rel="noopener">source</a>). We then ran experiments on the test stand to measure the moth’s vertical lift at different parameter values and compared our results to our model’s predictions. We found that the moth generated greater lift at high flapping amplitudes, and that lift levels out between 3 Hz and 5 Hz. We also found that a neutral angle between 10 and 20 degrees led to the greatest magnitude of lift generated on the downstroke vs. on the upstroke.</p>
+  <img src="media/9.png" alt="MATLAB graph: downstroke average force vs. amplitude and frequency" style="max-width:400px">
+
+  <h3>Flight testing</h3>
+  <p>Finally, based on the parameter ranges that we found in our experiments, we tested different sets of parameters in real flight tests and observed the moth’s performance. For three days straight, we experimented with combinations of parameters and attempted to understand each combination’s effect on the moth’s flight. Finally, we found a set of parameters that generated the most stable, sustained flight: 90° (maximum) amplitude, 15° neutral angle, 4.8 hz overall flapping frequency, and a 4:5 downstroke-to-upstroke frequency ratio.</p>
+  <p>One of our biggest takeaways was that the flapping amplitude has a greater effect than frequency on stable flight. To increase the amplitude of the downstroke without doing the same for the upstroke, we set a high upstroke-to-downstroke frequency ratio and a high overall frequency. The high upstroke frequency prevented the upstroke from reaching the full amplitude and effectively increased the downstroke’s amplitude, without greatly decreasing the moth’s overall flapping frequency.</p>
+
+  <img src="media/10.png" alt="Photo of the test stand with the load cell" style="max-width:400px">
+
+  <div class="hops"><a class="hop back" href="#/process">&larr; All subsystems</a><a class="hop" href="#/process/electrical">Go to Electrical &rarr;</a><a class="hop" href="#/process/software">Go to Software &rarr;</a></div>
+</div></section>
+
+<section class="page" id="process-electrical"><div class="wrap">
+  <h2>Electrical</h2>
+  <img src="media/11.png" alt="Photo of the test stand electronics, labeling the ADC converter and the Arduino" style="max-width:400px">
+
+  <h3>Power</h3>
+  <p>The electrical subsystem was developed with two goals in mind: to safely and effectively send power to the necessary parts while keeping the body weight low and wiring clean. First, we listed out what we needed to power and their respective voltage/current ratings. Since we don’t require many components, we only really needed two power rails: 5V and 7-8.4V (our standard battery voltage). 5V, which we would step from from the 2S lipo batteries with a buck converter, would power the microcontroller, and the battery would directly power the servos.</p>
+
+  <h3>Microcontroller</h3>
+  <p>We chose our microcontroller, the Seeed Studio XIAO nRF52840, first based on its small form factor. Seeed Studio also makes ESP32, STM32, and other microcontrollers with the same small form factor, but since Zion already had the nRF52840 laying around, we opted to use it to quickly develop our wireless bluetooth architecture.</p>
+
+  <h3>Servos</h3>
+  <p>We chose our servos based upon the same principle of small form factor, with high torque and speed considerations. The smallest reasonable servo form factor is the 9 gram size, but these servos often use plastic gears which limit its torque and speed capabilities. From papers and other projects making RC butterflies and adjacent ornithopters using two servos, we decided that we needed servos with at least a speed of 0.08s/60° in order to give us a fighting shot at flight. As a result, we chose the ServoMy SDS1601 servos, which boast a speed of 0.07s/60° and 7.5kgf.cm at 8.4V, while still being lightweight at 16g per servo.</p>
+
+  <h3>Batteries</h3>
+  <img src="media/12.png" alt="Image comparing the battery packs" style="max-width:400px">
+  <p>We want the servos to perform at their best, so we try to power them at their max voltage rating (around 8.4 V). We rotated between two battery packs we made: one would be charging and the other would be used to test the butterfly’s flight. We chose to make our own 2S LiPo battery packs out of 1S cells as a way of saving weight. We also omitted having a main power lead in favor of charging through just the balance lead, saving more weight.</p>
+
+  <h3>Wiring</h3>
+  <img src="media/13.png" alt="Image of a soldering job" style="max-width:400px">
+  <p>All components share a ground. This is to give the signals a complete loop with a shared reference. The biggest challenge was simply soldering the connections. We didn’t create a custom pcb—connections between multiple wires required janky wiring and heatshrinks to keep them electrically insulated. Keeping the connections simple and short helps reduce weight and complexity, leaving most of the challenge to the mechanical and software subsystems.</p>
+
+  <div class="hops"><a class="hop back" href="#/process">&larr; All subsystems</a><a class="hop" href="#/process/mechanical">Go to Mechanical &rarr;</a><a class="hop" href="#/process/software">Go to Software &rarr;</a></div>
+</div></section>
+
+<section class="page" id="process-software"><div class="wrap">
+  <h2>Software</h2>
+
+  <h3>1. System Architecture Overview</h3>
+  <p>The Len-Green-Moth control system uses a two-tier Bluetooth Low Energy architecture designed for low-latency remote flight control of a robotic ornithopter without requiring a native mobile app installation:</p>
+  <ol>
+    <li>Embedded Firmware (C++ / PlatformIO): Runs on a Seeed Studio XIAO nRF52840, managing real-time wing kinematics, servo actuation, safety bounds validation, and a custom Bluetooth Low Energy (BLE) GATT peripheral server.</li>
+    <li>Client Web Controller: A single-page web application (index.html) that communicates directly with the microcontroller using the W3C Web Bluetooth API.</li>
+  </ol>
+  <p>We chose BLE over the traditional ELRS RX and TX architecture traditionally used for long range drones due to easier assembly and packaging when having a ELRS RX module on the moth. Without a large antenna, it does leave the electrical system with less risk of breaking when falling. BLE’s main fault is its inability to transmit and receive large packets of data, but we planned to largely preset flight parameters with minimal active control besides a steering system, so we believed that we could work around this limitation.</p>
+
+  <h3>2. Firmware Design</h3>
+  <p>Our firmware is split up into two main parts: wing motion/controls, and bluetooth parsing and communication. We first developed wing motion and a serial monitor script (serial_config.h/.cpp) to be able to do basic flapping adjustment for the wings of our moth before developing a bluetooth architecture to update flapping parameters wirelessly.</p>
+  <p>Wing_motion.cpp stored all of the functions to control flight, which is done by changing the servo’s position in a sinusoidal or triangular wave pattern to mimic the flapping patterns of a moth. Controls-wise, wing_motion.cpp is also where quick return is programmed, which allows the frequencies between the upstroke and downstroke to be adjusted.</p>
+  <p>All the flight parameters themselves are stored in the WING_CONFIG struct, which is populated initially in wing_config.cpp in order to be adjustable throughout the firmware. Wing_config.h also stores other parameters, like servo pin outs and pulse ranges, deadband ranges, and minimum and maximum flapping parameter values.</p>
+  <p>wing_params.cpp/.h and ble_control.cpp/.h dictate bluetooth and user input. Wing_params defines functions like getParameter() and setParameter() in order to obtain and change the state of the WING_CONFIG struct. Ble_control contains the setup to start a bluetooth low energy service, its read, write, and notify characteristics in order to communicate with another device, and the ability to parse packets into changes executed using functions from wing_params.</p>
+  <p>For testing the bluetooth, the nRF Connect app was used to send packets to the microcontroller in order to change flight parameters. For the full website implementation, flight is emergency stopped upon a bluetooth disconnection.</p>
+  <p>The full list of all the adjustable parameters defined in WING_CONFIG are as follows:</p>
+  <ul>
+    <li>LEFT/RIGHT_NEUTRAL_ANGLE: the mid position angle of the servo for waveform generation, in degrees.</li>
+    <li>FLAP_FREQUENCY: the frequency of the waveform of servo position, which translates to flapping frequency, in Hz.</li>
+    <li>FLAP_AMPLITUDE: the amplitude of the waveform of servo position, which defines the range at which the wing can flap up and down until, in degrees.</li>
+    <li>MAX_FLAP_AMPLITUDE: the limiter for how far the wings can flap, in degrees.</li>
+    <li>STEERING: the steering factor for flight, with 0 meaning no steering, -1 meaning maximum turning to the left, and 1 meaning maximum turning to the right.</li>
+    <li>FLAP_WAVEFORM: the shape of the waveform of servo position, sine or triangle.</li>
+    <li>LEFT/RIGHT_AMPLITUDE_MULTIPLIER:</li>
+    <li>QUICK_RETURN: the state of the quick return feature, on or off.</li>
+    <li>ON_OFF: the state of flapping, on or off.</li>
+    <li>DOWN_FRACTION: the fraction of the period which the downstroke takes up during quick return, which allows for adjustment of upstroke and downstroke frequencies separately, between 0 and 1.</li>
+    <li>LEFT/RIGHT_START_ANGLE: the resting position of the servos and the position from which servo motion starts, in degrees.</li>
+  </ul>
+  <div class="scroll"><table>
+    <thead><tr><th>File</th><th>Role</th></tr></thead>
+    <tbody>
+      <tr><td>main.cpp</td><td>Initializes and runs the main loop for moth control.</td></tr>
+      <tr><td>wing_config.h/.cpp</td><td>Hardware constants (servo pins 0 and 1, 0–180° angle range, 600–2400 µs pulse range), control constants (deadband values, minimum and maximum values), and the WING_CONFIG struct holding all 14 live time adjustable values with their defaults.</td></tr>
+      <tr><td>wing_params.h/.cpp</td><td>The shared layer for reading and changing parameters. It defines the parameter IDs, a validated setParameter(), getParameter(), emergencyStop(), and a changed-callback.</td></tr>
+      <tr><td>ble_control.cpp/.h</td><td>The BLE service. It parses incoming packets, publishes state, notifies changes, and handles connect and disconnect events.</td></tr>
+      <tr><td>serial_config.cpp/.h</td><td>The serial monitor setup. It was mainly used in early programming and debugging before shifting to battery power.</td></tr>
+      <tr><td>wing_motion.cpp/.h</td><td>The motion controller. It is never modified, but its input parameters from WING_CONFIG are changed outside of these files.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>3. Web Controller &amp; UI Design</h3>
+  <p>We built the frontend (index.html) for both Android/Chrome and IOS using Bluefy to allow us to control the moth on our phones. To connect to the moth, the page uses the Web Bluetooth API and searches specifically for the ornithopter's unique Service ID. Once connected, the web app reads an 14-part status message from the microcontroller so the screen immediately matches the moth's current settings. Afterwards, every parameter change sends a notification package back to the website to ensure that the page is updated properly.</p>
+  <h4>Flight Controls &amp; Telemetry:</h4>
+  <ul>
+    <li>Frequency &amp; Amplitude Sliders: Adjust flapping rate (Hz) and stroke angle (°) with live numeric readouts.</li>
+    <li>Steering Wheel: The user can steer by rotating the dial; the code calculates the touch angle relative to the center, limits rotation to 90 degrees left or right, converts it into a -1 to 1 steering value, and automatically springs the wheel back to center when released.</li>
+    <li>Real-Time 3D Wing Visualizer: An animated 3D moth icon in the center of the screen would dynamically update its animation properties (--flap-speed and --flap-angle) in real time to mirror the commanded frequency and amplitude .</li>
+    <li>START / STOP Toggle: Sends an on/off command to the microcontroller and centers steering.</li>
+    <li>Waveform and Quick Return: Uses drop down menus to change the waveform between sine and triangle and quick return between on and off.</li>
+    <li>Wing Setting Dropdown: Contains text boxes to adjust the values of all other parameters in WING_CONFIG.</li>
+  </ul>
+
+  <div class="hops"><a class="hop back" href="#/process">&larr; All subsystems</a><a class="hop" href="#/process/mechanical">Go to Mechanical &rarr;</a><a class="hop" href="#/process/electrical">Go to Electrical &rarr;</a></div>
 </div></section>
 
 <section class="page" id="budget"><div class="wrap">
@@ -145,63 +279,40 @@ nav a{font-size:1.15rem}
   </table></div>
 </div></section>
 
-<section class="page" id="learnings"><div class="wrap">
-  <h2>Learnings</h2>
-  <h3>What worked</h3><p>Add your successes.</p>
-  <h3>What was hard</h3><p>Add challenges, such as weight, lift, or linkage problems.</p>
-  <h3>What we would do next</h3><p>Add future improvements.</p>
-</div></section>
-
 <section class="page" id="docs"><div class="wrap">
   <h2>Docs</h2>
   <p>Replace each # with a link to your file.</p>
   <ul>
-    <li><a href="#">CAD files</a></li>
-    <li><a href="#">Code repository</a></li>
-    <li><a href="#">Wiring diagram</a></li>
-    <li><a href="#">Bill of materials</a></li>
+    <li><a href=" https://github.com/florence-hui/Len-Green-Moth">Complete Source Code Repository</a></li>
+    <li><a href="https://eric-a-le.github.io/Len-Green-Moth/">Live Web Controller (GitHub Pages)</a></li>
   </ul>
 </div></section>
 </main>
 
 <script>
-// Change this to your file name. Works with .gif, .mp4 or .webm
-const BACKGROUND = "butterfly.gif";
-
-const isVideo = /\.(mp4|webm)$/i.test(BACKGROUND);
-const media = document.createElement(isVideo ? "video" : "img");
-if (isVideo) { media.autoplay = media.loop = media.muted = media.playsInline = true; }
-else media.alt = "";
-media.addEventListener(isVideo ? "loadeddata" : "load", () => {
-  document.querySelector(".hero").classList.add("has-media");
-  document.getElementById("slot").remove();
-});
-media.src = BACKGROUND;
-document.getElementById("bg").appendChild(media);
-
-const trail = document.getElementById("trail"), pen = document.getElementById("pen"), fly = document.getElementById("fly");
-const len = trail.getTotalLength();
-pen.setAttribute("d", trail.getAttribute("d"));
-pen.style.strokeDasharray = len + " " + len;
-function draw(t) {
-  const d = len * t, p = trail.getPointAtLength(d);
-  pen.style.strokeDashoffset = len - d;
-  fly.setAttribute("transform", `translate(${p.x} ${p.y}) rotate(${Math.sin(t * 25) * 15})`);
-}
-if (matchMedia("(prefers-reduced-motion: reduce)").matches) draw(1);
-else requestAnimationFrame(function tick(now) {
-  draw(Math.min((now % 10000) / 8000, 1)); // 8s flight, 2s pause
-  requestAnimationFrame(tick);
-});
-
 const watcher = new IntersectionObserver(items => items.forEach(i => i.target.classList.toggle("seen", i.isIntersecting)), { rootMargin: "-60px 0px -20px 0px" });
 document.querySelectorAll(".wrap > *").forEach(el => { el.classList.add("fade"); watcher.observe(el); });
 
 document.querySelectorAll(".card").forEach(c => c.onclick = () => c.setAttribute("aria-pressed", c.classList.toggle("flipped")));
 
+const mini = document.getElementById("mini"), cards = [...document.querySelectorAll(".choice")];
+let spot = 0, hold = false;
+function perch(i) {
+  const box = document.getElementById("choices").getBoundingClientRect(), c = cards[i].getBoundingClientRect();
+  mini.style.left = (c.left - box.left + c.width / 2 - 35) + "px";
+  mini.style.top = (c.top - box.top - 55) + "px";
+}
+cards.forEach((c, i) => { for (const ev of ["mouseenter", "focus"]) c.addEventListener(ev, () => { hold = true; perch(i); }); for (const ev of ["mouseleave", "blur"]) c.addEventListener(ev, () => { hold = false; }); });
+setInterval(() => { if (!hold && mini.offsetParent) { spot = (spot + 1) % cards.length; perch(spot); } }, 2400);
+addEventListener("resize", () => perch(spot));
+
+const dd = document.querySelector(".dd");
+dd.querySelector(".caret").onclick = e => { e.stopPropagation(); dd.querySelector(".caret").setAttribute("aria-expanded", dd.classList.toggle("open")); };
+document.addEventListener("click", () => dd.classList.remove("open"));
+
 function route() {
   const name = location.hash.replace(/^#\/?/, "");
-  const page = document.querySelector('.page[id="' + name + '"]') || document.getElementById("home");
+  const page = document.querySelector('.page[id="' + name.replace("/", "-") + '"]') || document.getElementById("home");
   document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p === page));
   document.querySelectorAll("nav a").forEach(a => {
     const on = a.getAttribute("href") === (page.id === "home" ? "#/" : "#/" + page.id);
@@ -212,6 +323,46 @@ function route() {
 document.querySelectorAll('#docs a[href="#"]').forEach(a => a.onclick = e => e.preventDefault());
 addEventListener("hashchange", route);
 route();
+
+const cur = document.getElementById("cursor");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let mx = innerWidth / 2, my = innerHeight / 2, cx = mx, cy = my, ang = 0;
+addEventListener("mousemove", e => { mx = e.clientX; my = e.clientY; cur.style.opacity = 1; });
+document.addEventListener("mouseleave", () => cur.style.opacity = 0);
+requestAnimationFrame(function follow() {
+  const dx = mx - cx, dy = my - cy, k = calm ? 1 : 0.12;
+  cx += dx * k; cy += dy * k;
+  ang += (Math.max(-35, Math.min(35, dx * 0.4)) - ang) * 0.15;
+  const bob = calm ? 0 : Math.sin(performance.now() / 180) * 5;
+  cur.style.transform = `translate(${cx + 4}px, ${cy + 4 + bob}px) rotate(${ang}deg)`;
+  requestAnimationFrame(follow);
+});
+
+const pfill = document.getElementById("pfill");
+function progress() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  const p = max > 0 ? Math.min(1, scrollY / max) : 0;
+  pfill.style.width = p * 100 + "%";
+}
+addEventListener("scroll", progress, { passive: true });
+addEventListener("resize", progress);
+addEventListener("hashchange", () => setTimeout(progress, 60));
+addEventListener("load", progress);
+progress();
+
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const colors = ["#8fce6a", "#a9d49a", "#6fb35a", "#c5e6a6"], box = document.getElementById("leaves");
+  for (let i = 0; i < 12; i++) {
+    const size = 16 + Math.random() * 16, leaf = document.createElement("div");
+    leaf.className = "leaf";
+    leaf.style.left = Math.random() * 100 + "%";
+    leaf.style.animationDuration = 16 + Math.random() * 14 + "s";
+    leaf.style.animationDelay = -Math.random() * 30 + "s";
+    leaf.style.opacity = 0.45 + Math.random() * 0.3;
+    leaf.innerHTML = `<svg viewBox="0 0 24 28" width="${size}" style="animation-duration:${3 + Math.random() * 3}s"><path d="M12 2C20 6 22 16 12 26C2 16 4 6 12 2ZM12 5V26" fill="${colors[i % 4]}" stroke="#2f7d46" stroke-width="1.2"/></svg>`;
+    box.appendChild(leaf);
+  }
+}
 </script>
 </body>
 </html>
