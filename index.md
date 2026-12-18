@@ -4,19 +4,19 @@ Click on a link below to visit the website for that team's project.
 
 [Example project page using CSS](https://olincollege.github.io/pie-2026/example-css-page/)
 
-[A-salt Tank](https://olincollege.github.io/pie-2026/a-salt-tank)
+[A-salt Tank](https://olincollege.github.io/pie-2026/a-salt-tank/HTML/)
 
 [Wall Street](https://olincollege.github.io/pie-2026/wall-street)
 
-[The House](https://olincollege.github.io/pie-2026/the-house)
+[The House](https://olincollege.github.io/pie-2026/the-house/docs/)
 
-[Len Green Moth](https://olincollege.github.io/pie-2026/len-green-moth)
+[Len Green Moth](https://olincollege.github.io/pie-2026/len-green-moth/website.html)
 
 [Babysitters](https://olincollege.github.io/pie-2026/babysitters)
 
-[Autonomous wRestling Machine](https://olincollege.github.io/pie-2026/-)
+[Autonomous wRestling Machine](https://olincollege.github.io/pie-2026/autonomous-wrestling-machine/)
 
-[Tau Ceti](https://olincollege.github.io/pie-2026/tau-ceti)
+[Tau Ceti](https://olincollege.github.io/pie-2026/tau-ceti/example-css-page/)
 
 [AATV](https://olincollege.github.io/pie-2026/aatv)
 
@@ -34,7 +34,7 @@ Click on a link below to visit the website for that team's project.
 
 [Project Underdog](https://olincollege.github.io/pie-2026/project-underdog)
 
-[Three Quarters](https://olincollege.github.io/pie-2026/three-quarters)
+[Three Quarters](https://olincollege.github.io/pie-2026/three-quarters/example-css-page/)
 
 [Five Girls](https://olincollege.github.io/pie-2026/five-girls)
 

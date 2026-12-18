@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design Process · Carnival Teddy</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <aside class="sidebar">
+    <a class="site-title" href="./">Carnival Teddy</a>
+
+    <p class="site-description">
+      Olin College · ENGR2110<br>
+      Fall 2026
+    </p>
+
+    <nav aria-label="Project pages">
+      <a href="./">1. Home</a>
+      <a href="DesignProcess.html" aria-current="page">
+        3. Design Process
+      </a>
+      <a href="System%20Diagrams.html">4. System Diagrams</a>
+      <a href="Electrical.html">5. Electrical Description</a>
+      <a href="Mechanical.html">6. Mechanical Description</a>
+      <a href="Software.html">7. Software Description</a>
+      <a href="BOM.html">8. Final BOM</a>
+    </nav>
+  </aside>
+
+  <main>
+    <h1>Design Process</h1>
+
+    <section>
+      <h2>Initial Design Iteration</h2>
+
+      <p>
+        In the beginning stages of this project, the team knew
+        we wanted to create an interactive animatronic that an
+        individual could play games with. At first, we thought
+        projections could be fun, like those floor games you
+        could see at aquariums or other places where kids could
+        play digital soccer. Therefore, for the initial designs,
+        we thought having a drone that could project games to
+        the ground would be interactive and fun.
+      </p>
+
+      <div class="design-gallery">
+        <figure>
+          <img
+            src="design-drone.png"
+            alt="Initial sketches of the game-projecting drone">
+        </figure>
+
+        <figure>
+          <img
+            src="design-projection.png"
+            alt="Reference image of an interactive floor projection game">
+        </figure>
+      </div>
+
+      <p>
+        However, after further discussion, it was realized that
+        a drone alone can be a daunting task, but also trying
+        to make sure the projections would be visible outside
+        was another challenge. Therefore, the team pivoted to
+        having a more stationary animatronic with a screen
+        display for kids to play simple games on.
+      </p>
+
+      <div class="design-gallery">
+        <figure>
+          <img
+            src="design-flat-sketch.png"
+            alt="Initial sketch of the flat bear design">
+        </figure>
+
+        <figure>
+          <img
+            src="design-flat-body.png"
+            alt="Flat bear prototype with an opening for the display">
+        </figure>
+
+        <figure>
+          <img
+            src="design-flat-screen.png"
+            alt="Flat bear prototype with the display installed">
+        </figure>
+      </div>
+
+      <p>
+        This first pass at the bear design was simplistic and
+        flat, which is easy to do and later became one of our
+        MVPs, but the team wanted to have more enticing visuals
+        for kids and also more emphasis on mechanical parts.
+        So the third pass of the initial design iteration put
+        an emphasis on making an actual stuffy for Carnival
+        Teddy, and this design then became our final initial
+        design where the more specific iterations are emphasized
+        in the following sections.
+      </p>
+
+      <div class="design-gallery">
+        <figure>
+          <img
+            src="design-plush-sketch.png"
+            alt="Sketch for the stuffed-animal version of Carnival Teddy">
+        </figure>
+
+        <figure>
+          <img
+            src="design-plush.png"
+            alt="Yellow and striped Carnival Teddy stuffed-animal prototype">
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>Mechanical Design Iteration</h2>
+
+      <p>
+        One of the primary focuses for the mechanical design
+        iteration was for Teddy’s internal housing. Initially,
+        it was meant to be exact shells of electronic components
+        so the space was optimized to the best of its ability;
+        however, issues arose in tolerancing and fine-tuning,
+        but it was realized in order to make it perfect, a lot
+        of materials would be wasted, so instead a more open
+        shell design was adopted. This new design allowed for
+        lots of space for electronic components; however, the
+        trade-off was that wire management was more critical
+        since there were no longer specific channels for wires
+        to run through. However, this was remedied with lots of
+        color coding and zip-tying wires together to prevent a
+        spaghetti mess.
+      </p>
+
+      <div class="design-gallery housing-gallery">
+        <figure>
+          <img
+            src="design-housing-1.png"
+            alt="First CAD view of Teddy’s internal housing">
+        </figure>
+
+        <figure>
+          <img
+            src="design-housing-2.png"
+            alt="Second CAD view of Teddy’s internal housing">
+        </figure>
+
+        <figure>
+          <img
+            src="design-housing-3.png"
+            alt="CAD view of the housing with the arm mechanism">
+        </figure>
+
+        <figure>
+          <img
+            src="design-housing-4.png"
+            alt="Exterior CAD view of the housing and arm">
+        </figure>
+      </div>
+
+      <p>
+        Another avenue of mechanical system iteration and
+        trade-offs was for the mechanical system that would
+        actually move Teddy’s arms for the victory cheer.
+        Initially, it was discussed to have a linkage as they
+        are easier to fix and fine-tune without the risk of
+        using excess materials. However, after multiple design
+        sketches, it was realized that a linkage to move two
+        arms up and down along the path of an arch was overall
+        complex and the wrong approach for a linkage. Instead,
+        a simple 1:1:1 gear train was adopted to translate the
+        circular motion of a servo to alternate arm movements.
+        The trade-off for this design change was that gears
+        have to be implemented carefully to ensure proper
+        contact and meshing. Luckily, the mechanical subteam
+        had experience with gears previously, allowing for a
+        simple design to work on the first try, therefore
+        conserving materials.
+      </p>
+
+      <div class="design-gallery">
+        <figure>
+          <img
+            src="design-arm-1.png"
+            alt="Diagram showing the direction of Teddy’s arm movement">
+        </figure>
+
+        <figure>
+          <img
+            src="design-housing-4.png"
+            alt="CAD view of the gear-driven arm mechanism">
+        </figure>
+      </div>
+    </section>
+
+    <footer>
+      Carnival Teddy · Principles of Integrated Engineering ·
+      Olin College of Engineering · Fall 2026
+    </footer>
+  </main>
+</body>
+</html>
