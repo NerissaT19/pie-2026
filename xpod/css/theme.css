@@ -16,16 +16,16 @@
   --color-placeholder-dark: #A4A4A4; /* empty banner spaces */
 
   /* Fonts */
-  --font-h1: 'Bungee Inline', sans-serif;
-  --font-heading: 'Bungee', sans-serif;   /* H2 and H3 */
+  --font-h1: 'Bungee Inline', sans-serif;  /* logo and subsystem buttons */
+  --font-heading: 'Bungee', sans-serif;   /* titles */
   --font-body: 'Blinker', sans-serif;
 
   /* Text sizes: size / line height */
   --h1-size: 64px;    --h1-line: 60px;
   --h2-size: 36px;    --h2-line: 45px;
   --h3-size: 24px;    --h3-line: 30px;
-  --body-size: 20px;  --body-line: 25px;
-  --caption-size: 16px;
+  --body-size: 24px;  --body-line: 32px;
+  --caption-size: 18px;
 }
 
 /* Smaller text on phones */

@@ -1,1 +1,0 @@
-Put your photos and videos in this folder, then point to them in js/content.js, for example images/robot.jpg
